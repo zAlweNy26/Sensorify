@@ -1,3 +1,5 @@
+import pkg from './package.json'
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   compatibilityDate: 'latest',
@@ -15,6 +17,27 @@ export default defineNuxtConfig({
   ],
 
   css: ['~/assets/main.css'],
+
+  runtimeConfig: {
+    public: {
+      appVersion: pkg.version,
+    },
+  },
+
+  fonts: {
+    families: [
+      {
+        name: 'IBM Plex Sans',
+        provider: 'google',
+        weights: [400, 500, 600, 700],
+      },
+      {
+        name: 'IBM Plex Mono',
+        provider: 'google',
+        weights: [400, 500, 600],
+      },
+    ],
+  },
 
   eslint: {
     config: {

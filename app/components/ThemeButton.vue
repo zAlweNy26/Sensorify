@@ -1,5 +1,6 @@
 <script setup lang="ts">
 const colorMode = useColorMode()
+const { t } = useI18n()
 
 const nextTheme = computed(() =>
   colorMode.value === 'dark'
@@ -12,7 +13,8 @@ function switchTheme() {
 }
 
 function startViewTransition(event: MouseEvent) {
-  if (!document.startViewTransition) {
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (!document.startViewTransition || reducedMotion) {
     switchTheme()
     return
   }
@@ -29,7 +31,6 @@ function startViewTransition(event: MouseEvent) {
   })
 
   transition.ready.then(() => {
-    const duration = 600
     document.documentElement.animate(
       {
         clipPath: [
@@ -38,7 +39,7 @@ function startViewTransition(event: MouseEvent) {
         ],
       },
       {
-        duration,
+        duration: 600,
         easing: 'cubic-bezier(.76,.32,.29,.99)',
         pseudoElement: '::view-transition-new(root)',
       },
@@ -49,10 +50,16 @@ function startViewTransition(event: MouseEvent) {
 
 <template>
   <UButton
-    :aria-label="`Switch to ${nextTheme} mode`"
-    :icon="`i-lucide-${nextTheme === 'dark' ? 'sun' : 'moon'}`"
+    type="button"
     color="neutral"
-    variant="subtle"
+    variant="outline"
+    square
+    size="md"
+    class="size-9 justify-center rounded-[10px] p-0 text-muted hover:text-default"
+    :ui="{ leadingIcon: 'size-4' }"
+    :icon="nextTheme === 'dark' ? 'i-ph-moon' : 'i-ph-sun'"
+    :aria-label="t('theme.toggle')"
+    :title="t(`theme.${nextTheme}`)"
     @click="startViewTransition"
   />
 </template>
@@ -67,6 +74,7 @@ function startViewTransition(event: MouseEvent) {
 ::view-transition-new(root) {
   z-index: 9999;
 }
+
 ::view-transition-old(root) {
   z-index: 1;
 }

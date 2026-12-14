@@ -1,59 +1,383 @@
 {
-  "aria": {
-    "toggle": "Umschalten",
-    "more": "Mehr",
-    "copy": "In die Zwischenablage kopieren",
-    "window": {
-      "minimize": "Minimieren",
-      "maximize": "Maximieren",
-      "close": "Schließen"
-    }
+  "app": {
+    "name": "Sensorify"
+  },
+  "nav": {
+    "home": "Start",
+    "missing": "Fehlend",
+    "settings": "Einstellungen",
+    "back": "Zurück",
+    "primary": "Hauptnavigation",
+    "skip": "Zum Inhalt springen"
   },
   "theme": {
-    "light": "Heller Modus",
-    "dark": "Dunkler Modus",
-    "toggle": "@:aria.toggle Thema"
+    "toggle": "Design wechseln",
+    "light": "Helles Design",
+    "dark": "Dunkles Design"
   },
-  "language": {
-    "toggle": "@:aria.toggle Sprache"
+  "units": {
+    "secShort": "s",
+    "minShort": "min",
+    "hourShort": "h",
+    "steps": "Schritte"
   },
-  "navigation": {
-    "search": "Suchen...",
-    "links": "Links",
-    "discover": "Entdecken",
-    "recent": "Kürzlich",
-    "favorites": "Favoriten",
-    "playlists": "Wiedergabelisten",
-    "feedback": "Feedback",
-    "help": "Hilfe und Support"
+  "common": {
+    "now": "jetzt",
+    "retry": "Wiederholen",
+    "errorTitle": "Etwas ist schiefgelaufen",
+    "permissionDenied": "Berechtigung verweigert",
+    "permissionHint": "Erlaube den Zugriff auf Sensordaten und versuche es erneut.",
+    "unavailable": "Nicht verfügbar",
+    "pause": "Pausieren",
+    "resume": "Fortsetzen"
   },
-  "user": {
-    "account": "Konto",
-    "settings": "Einstellungen",
-    "appearance": "Aussehen",
-    "logout": "Abmelden"
+  "status": {
+    "battery": "Akku",
+    "network": "Netzwerk",
+    "storage": "Speicher"
   },
-  "dashboard": {
-    "discover": {},
-    "recent": {},
-    "favorites": {},
-    "playlists": {}
+  "home": {
+    "sensors": "Sensoren",
+    "availableCount": "{available} von {total} verfügbar",
+    "unavailableCount": "Auf diesem Gerät nicht verfügbar: {count}",
+    "noSensors": "Keine Sensoren gemeldet",
+    "noSensorsHint": "Dieses Gerät oder dieser Browser stellt keine Sensordaten bereit. Probiere die App auf einem Smartphone aus."
+  },
+  "groups": {
+    "motion": "Bewegung",
+    "position": "Position",
+    "environment": "Umgebung",
+    "activity": "Aktivität",
+    "other": "Sonstige"
+  },
+  "sensors": {
+    "accelerometer": {
+      "title": "Beschleunigungssensor",
+      "description": "Beschleunigung auf drei Achsen"
+    },
+    "gyroscope": {
+      "title": "Gyroskop",
+      "description": "Drehrate auf drei Achsen"
+    },
+    "linearAcceleration": {
+      "title": "Lineare Beschleunigung",
+      "description": "Beschleunigung ohne Schwerkraft"
+    },
+    "gravity": {
+      "title": "Schwerkraft",
+      "description": "Schwerkraftvektor auf drei Achsen"
+    },
+    "rotationVector": {
+      "title": "Rotationsvektor",
+      "description": "Ausrichtung als Quaternion"
+    },
+    "gameRotationVector": {
+      "title": "Spiele-Rotationsvektor",
+      "description": "Ausrichtung ohne Magnetometer"
+    },
+    "geomagneticRotationVector": {
+      "title": "Geomagnetische Rotation",
+      "description": "Ausrichtung aus dem Magnetfeld"
+    },
+    "magnetometer": {
+      "title": "Magnetometer",
+      "description": "Magnetfeld auf drei Achsen"
+    },
+    "proximity": {
+      "title": "Näherung",
+      "description": "Abstand zum nächsten Objekt"
+    },
+    "absoluteOrientation": {
+      "title": "Absolute Ausrichtung",
+      "description": "Ausrichtung relativ zur Erde"
+    },
+    "relativeOrientation": {
+      "title": "Relative Ausrichtung",
+      "description": "Ausrichtung relativ zum Gerät"
+    },
+    "ambientLight": {
+      "title": "Umgebungslicht",
+      "description": "Beleuchtungsstärke in Lux"
+    },
+    "temperature": {
+      "title": "Temperatur",
+      "description": "Umgebungstemperatur"
+    },
+    "pressure": {
+      "title": "Luftdruck",
+      "description": "Atmosphärischer Druck"
+    },
+    "relativeHumidity": {
+      "title": "Luftfeuchtigkeit",
+      "description": "Relative Luftfeuchtigkeit"
+    },
+    "stepCounter": {
+      "title": "Schrittzähler",
+      "description": "Schritte seit dem Start"
+    },
+    "stepDetector": {
+      "title": "Schrittdetektor",
+      "description": "Ein Ereignis pro Schritt"
+    },
+    "significantMotion": {
+      "title": "Signifikante Bewegung",
+      "description": "Wird bei Bewegungsbeginn ausgelöst"
+    },
+    "motionDetector": {
+      "title": "Bewegungsmelder",
+      "description": "Erkennt Gerätebewegung"
+    },
+    "stationaryDetector": {
+      "title": "Ruheerkennung",
+      "description": "Erkennt, wenn das Gerät still liegt"
+    },
+    "heartRate": {
+      "title": "Herzfrequenz",
+      "description": "Schläge pro Minute"
+    },
+    "heartBeat": {
+      "title": "Herzschlag",
+      "description": "Ein Ereignis pro Herzschlag"
+    },
+    "pose6Dof": {
+      "title": "Pose 6DOF",
+      "description": "Position und Ausrichtung im Raum"
+    }
+  },
+  "sensor": {
+    "title": "Sensor",
+    "value": "Wert",
+    "resultant": "Resultierende",
+    "window": "Zeitfenster",
+    "stats": "Statistik",
+    "min": "Min",
+    "max": "Max",
+    "avg": "Mittel",
+    "specs": "Technische Daten",
+    "vendor": "Hersteller",
+    "version": "Version",
+    "power": "Leistungsaufnahme",
+    "resolution": "Auflösung",
+    "range": "Maximalbereich",
+    "minDelay": "Min. Verzögerung",
+    "maxDelay": "Max. Verzögerung",
+    "waiting": "Warten auf Daten",
+    "live": "Live",
+    "paused": "Pausiert",
+    "unavailable": "Sensor nicht verfügbar",
+    "unavailableHint": "Dieses Gerät meldet diesen Sensor nicht.",
+    "preview": "Vorschaudaten",
+    "chartAria": "Zeitdiagramm für {series}"
   },
   "system": {
     "title": "System",
-    "description": "Software-/Hardwareinformationen"
+    "resources": "Ressourcen",
+    "device": "Gerät",
+    "software": "Software",
+    "processor": "Prozessor",
+    "features": "Funktionen",
+    "ram": "Arbeitsspeicher",
+    "storage": "Interner Speicher",
+    "sd": "SD-Karte",
+    "brand": "Marke",
+    "model": "Modell",
+    "modelCode": "Modellcode",
+    "manufacturer": "Hersteller",
+    "board": "Hauptplatine",
+    "deviceId": "Geräte-ID",
+    "timezone": "Zeitzone",
+    "os": "Betriebssystem",
+    "osVersion": "Betriebssystemversion",
+    "sdk": "SDK",
+    "securityPatch": "Sicherheitspatch",
+    "uiVersion": "UI-Version",
+    "bootloader": "Bootloader",
+    "abis": "Unterstützte ABIs",
+    "locales": "Sprachen",
+    "cpu": "CPU",
+    "cores": "Kerne",
+    "cluster": "Kerncluster"
   },
   "battery": {
-    "title": "Schlagzeug",
-    "description": "Details zum Geräteakku"
+    "title": "Akku",
+    "level": "Akkustand",
+    "status": "Status",
+    "healthLabel": "Zustand",
+    "stateLabel": "Status",
+    "chargeMode": "Lademodus",
+    "chargingTime": "Ladezeit",
+    "dischargingTime": "Restlaufzeit",
+    "batteryInfo": "Akku",
+    "designCapacity": "Nennkapazität",
+    "currentCapacity": "Aktuelle Kapazität",
+    "technology": "Technologie",
+    "temperature": "Temperatur",
+    "voltage": "Spannung",
+    "current": "Stromstärke",
+    "power": "Leistung",
+    "charging": "Wird geladen",
+    "discharging": "Wird entladen",
+    "full": "Voll",
+    "timeToFull": "{time} bis voll",
+    "timeToEmpty": "Noch {time}",
+    "noBattery": "Kein Akku erkannt",
+    "noBatteryHint": "Dieses Gerät meldet keine Akkudaten.",
+    "state": {
+      "unknown": "Unbekannt",
+      "not_charging": "Nicht am Laden",
+      "discharging": "Wird entladen",
+      "charging": "Wird geladen",
+      "full": "Voll"
+    },
+    "health": {
+      "unknown": "Unbekannt",
+      "cold": "Kalt",
+      "dead": "Verschleißt",
+      "good": "Gut",
+      "overheat": "Überhitzt",
+      "over_voltage": "Überspannung",
+      "failure": "Defekt"
+    },
+    "mode": {
+      "unknown": "Unbekannt",
+      "none": "Keiner",
+      "ac": "Netzteil",
+      "usb": "USB",
+      "dock": "Dockingstation",
+      "wireless": "Kabellos"
+    }
   },
   "connection": {
     "title": "Verbindung",
-    "description": "Details zu WLAN und Mobilfunknetz"
-  },
-  "sections": {
-    "connection": {
-      "title": "Verbindung"
+    "wifi": "WLAN",
+    "cellular": "Mobilfunk",
+    "link": "Verbindung",
+    "traffic": "Datenverkehr",
+    "sinceBoot": "Seit dem Start",
+    "sims": "SIM-Karten",
+    "sim": "SIM {index}",
+    "slot": "Steckplatz {slot}",
+    "ssid": "SSID",
+    "signal": "Signal",
+    "frequency": "Frequenz",
+    "linkSpeed": "Verbindungsgeschwindigkeit",
+    "standard": "Standard",
+    "security": "Sicherheit",
+    "bssid": "BSSID",
+    "hidden": "Verstecktes Netz",
+    "operator": "Betreiber",
+    "operatorCode": "Betreibercode",
+    "generation": "Generation",
+    "country": "Land",
+    "ipv4": "IPv4",
+    "ipv6": "IPv6",
+    "interface": "Schnittstelle",
+    "dns": "DNS",
+    "mtu": "MTU",
+    "proxy": "Proxy",
+    "received": "Empfangen",
+    "transmitted": "Gesendet",
+    "mobileReceived": "Mobilfunk empfangen",
+    "mobileTransmitted": "Mobilfunk gesendet",
+    "carrier": "Anbieter",
+    "state": "Status",
+    "online": "Online",
+    "offline": "Offline",
+    "verified": "Verifiziert",
+    "metered": "Abrechnung nach Volumen",
+    "roaming": "Roaming",
+    "captivePortal": "Captive Portal",
+    "dataSaver": "Datensparmodus",
+    "airplaneMode": "Flugmodus",
+    "permissionHint": "Für WLAN-Details wird die Berechtigung für Geräte in der Nähe oder den Standort benötigt.",
+    "noSim": "Keine SIM-Karten gemeldet.",
+    "type": {
+      "bluetooth": "Bluetooth",
+      "cellular": "Mobilfunk",
+      "ethernet": "Ethernet",
+      "none": "Offline",
+      "vpn": "VPN",
+      "wifi": "WLAN",
+      "wimax": "WiMAX",
+      "other": "Sonstiges",
+      "unknown": "Unbekannt"
+    },
+    "simState": {
+      "unknown": "Unbekannt",
+      "absent": "Fehlt",
+      "pin_required": "PIN erforderlich",
+      "puk_required": "PUK erforderlich",
+      "network_locked": "Netzsperre",
+      "ready": "Bereit",
+      "not_ready": "Nicht bereit",
+      "permanently_disabled": "Dauerhaft deaktiviert",
+      "io_error": "E/A-Fehler",
+      "restricted": "Eingeschränkt"
     }
+  },
+  "missing": {
+    "title": "Fehlende Sensoren",
+    "description": "Diese Sensoren sind Teil des Katalogs, werden von diesem Gerät aber nicht gemeldet. Die Verfügbarkeit hängt von der Hardware und der Android- oder iOS-Version ab.",
+    "unavailable": "Nicht verfügbar",
+    "allAvailable": "Alle Sensoren verfügbar",
+    "allAvailableHint": "Alle Sensoren des Katalogs sind auf diesem Gerät verfügbar."
+  },
+  "settings": {
+    "title": "Einstellungen",
+    "appearance": "Darstellung",
+    "system": "System",
+    "light": "Hell",
+    "dark": "Dunkel",
+    "language": "Sprache",
+    "about": "Info",
+    "version": "Version",
+    "review": "Sensorify bewerten",
+    "credits": "Danksagungen",
+    "privacy": "Datenschutz"
+  },
+  "credits": {
+    "title": "Danksagungen",
+    "tagline": "Ein präzises Messinstrument für die Sensoren deines Telefons.",
+    "builtWith": "Erstellt mit",
+    "plugins": "Capacitor-Plugins",
+    "pluginsNote": "Der native Sensorzugriff stammt aus den Capacitor-Plugins von Danyalwe.",
+    "author": "Autor",
+    "authorNote": "Gestaltet und entwickelt von Danyalwe.",
+    "thanks": "Dank",
+    "thanksNote": "Danke an die Nuxt-, Capacitor- und Open-Source-Community."
+  },
+  "privacy": {
+    "title": "Datenschutz",
+    "intro": "Sensorify ist ein Messinstrument, das auf dem Gerät arbeitet. Diese Seite erklärt, was die App liest und was damit geschieht.",
+    "dataTitle": "Daten bleiben auf deinem Gerät",
+    "dataBody": "Sensorwerte, Akkudaten, Netzwerkinformationen und Gerätespezifikationen werden lokal verarbeitet und nur auf diesem Gerät angezeigt. Sensorify erfasst, speichert oder überträgt sie nicht.",
+    "permissionsTitle": "Berechtigungen",
+    "permissionsBody": "Berechtigungen für Sensoren und Netzwerk werden nur verwendet, um Live-Werte anzuzeigen, während die App geöffnet ist. Du kannst sie jederzeit in den Systemeinstellungen entziehen; einige Werte sind dann nicht mehr verfügbar.",
+    "thirdPartiesTitle": "Dritte",
+    "thirdPartiesBody": "Sensorify enthält keine Analyse-, Tracking- oder Werbe-SDKs. Installation und Updates über einen Store werden von diesem Store nach eigenen Richtlinien verwaltet.",
+    "changesTitle": "Änderungen",
+    "changesBody": "Ändern sich die Datenpraktiken, wird diese Seite mit der Version aktualisiert, die die Änderung einführt."
+  },
+  "error": {
+    "title": "Etwas ist schiefgelaufen",
+    "notFound": "Seite nicht gefunden",
+    "notFoundHint": "Die gesuchte Seite existiert nicht. Kehre zur Sensorliste zurück.",
+    "genericHint": "Versuche es erneut oder kehre zur Sensorliste zurück.",
+    "home": "Zurück zu den Sensoren"
+  },
+  "features": {
+    "bluetooth": "Bluetooth",
+    "bluetoothLowEnergy": "Bluetooth LE",
+    "microphone": "Mikrofon",
+    "speaker": "Lautsprecher",
+    "nfc": "NFC",
+    "camera": "Kamera",
+    "gamepad": "Gamepad",
+    "gps": "GPS",
+    "touchscreen": "Touchscreen",
+    "wifi": "WLAN",
+    "fingerprint": "Fingerabdruck",
+    "face": "Gesichtserkennung",
+    "ethernet": "Ethernet"
   }
 }

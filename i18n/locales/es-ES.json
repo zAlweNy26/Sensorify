@@ -1,59 +1,383 @@
 {
-  "aria": {
-    "toggle": "Cambiar",
-    "more": "Más",
-    "copy": "Copiar al portapapeles",
-    "window": {
-      "minimize": "Minimizar",
-      "maximize": "Maximizar",
-      "close": "Cerrar"
-    }
+  "app": {
+    "name": "Sensorify"
+  },
+  "nav": {
+    "home": "Inicio",
+    "missing": "Faltantes",
+    "settings": "Ajustes",
+    "back": "Atrás",
+    "primary": "Navegación principal",
+    "skip": "Saltar al contenido"
   },
   "theme": {
-    "light": "Modo Claro",
-    "dark": "Modo Oscuro",
-    "toggle": "@:aria.toggle tema"
+    "toggle": "Cambiar tema",
+    "light": "Modo claro",
+    "dark": "Modo oscuro"
   },
-  "language": {
-    "toggle": "@:aria.toggle idioma"
+  "units": {
+    "secShort": "s",
+    "minShort": "min",
+    "hourShort": "h",
+    "steps": "pasos"
   },
-  "navigation": {
-    "search": "Buscar...",
-    "links": "Enlaces",
-    "discover": "Descubrir",
-    "recent": "Recientes",
-    "favorites": "Favoritos",
-    "playlists": "Listas de reproducción",
-    "feedback": "Comentarios",
-    "help": "Ayuda y Soporte"
+  "common": {
+    "now": "ahora",
+    "retry": "Reintentar",
+    "errorTitle": "Algo ha ido mal",
+    "permissionDenied": "Permiso denegado",
+    "permissionHint": "Permite el acceso a los datos de los sensores y vuelve a intentarlo.",
+    "unavailable": "No disponible",
+    "pause": "Pausar",
+    "resume": "Reanudar"
   },
-  "user": {
-    "account": "Cuenta",
-    "settings": "Configuración",
-    "appearance": "Apariencia",
-    "logout": "Cerrar sesión"
+  "status": {
+    "battery": "Batería",
+    "network": "Red",
+    "storage": "Almacenamiento"
   },
-  "dashboard": {
-    "discover": {},
-    "recent": {},
-    "favorites": {},
-    "playlists": {}
+  "home": {
+    "sensors": "Sensores",
+    "availableCount": "{available} de {total} disponibles",
+    "unavailableCount": "No disponibles en este dispositivo: {count}",
+    "noSensors": "No se detectaron sensores",
+    "noSensorsHint": "Este dispositivo o navegador no expone datos de sensores. Prueba la app en un teléfono."
+  },
+  "groups": {
+    "motion": "Movimiento",
+    "position": "Posición",
+    "environment": "Entorno",
+    "activity": "Actividad",
+    "other": "Otros"
+  },
+  "sensors": {
+    "accelerometer": {
+      "title": "Acelerómetro",
+      "description": "Aceleración en tres ejes"
+    },
+    "gyroscope": {
+      "title": "Giroscopio",
+      "description": "Velocidad de rotación en tres ejes"
+    },
+    "linearAcceleration": {
+      "title": "Aceleración lineal",
+      "description": "Aceleración sin gravedad"
+    },
+    "gravity": {
+      "title": "Gravedad",
+      "description": "Vector de gravedad en tres ejes"
+    },
+    "rotationVector": {
+      "title": "Vector de rotación",
+      "description": "Orientación como cuaternión"
+    },
+    "gameRotationVector": {
+      "title": "Vector de rotación de juego",
+      "description": "Orientación sin magnetómetro"
+    },
+    "geomagneticRotationVector": {
+      "title": "Rotación geomagnética",
+      "description": "Orientación del campo magnético"
+    },
+    "magnetometer": {
+      "title": "Magnetómetro",
+      "description": "Campo magnético en tres ejes"
+    },
+    "proximity": {
+      "title": "Proximidad",
+      "description": "Distancia al objeto más cercano"
+    },
+    "absoluteOrientation": {
+      "title": "Orientación absoluta",
+      "description": "Orientación respecto a la Tierra"
+    },
+    "relativeOrientation": {
+      "title": "Orientación relativa",
+      "description": "Orientación respecto al dispositivo"
+    },
+    "ambientLight": {
+      "title": "Luz ambiental",
+      "description": "Iluminancia en lux"
+    },
+    "temperature": {
+      "title": "Temperatura",
+      "description": "Temperatura ambiente"
+    },
+    "pressure": {
+      "title": "Presión",
+      "description": "Presión atmosférica"
+    },
+    "relativeHumidity": {
+      "title": "Humedad",
+      "description": "Humedad relativa"
+    },
+    "stepCounter": {
+      "title": "Podómetro",
+      "description": "Pasos desde el arranque"
+    },
+    "stepDetector": {
+      "title": "Detector de pasos",
+      "description": "Un evento por paso"
+    },
+    "significantMotion": {
+      "title": "Movimiento significativo",
+      "description": "Se activa al empezar el movimiento"
+    },
+    "motionDetector": {
+      "title": "Detector de movimiento",
+      "description": "Detecta el movimiento del dispositivo"
+    },
+    "stationaryDetector": {
+      "title": "Detector de reposo",
+      "description": "Detecta cuando el dispositivo está quieto"
+    },
+    "heartRate": {
+      "title": "Frecuencia cardíaca",
+      "description": "Pulsaciones por minuto"
+    },
+    "heartBeat": {
+      "title": "Latido",
+      "description": "Un evento por latido"
+    },
+    "pose6Dof": {
+      "title": "Pose 6DOF",
+      "description": "Posición y orientación en el espacio"
+    }
+  },
+  "sensor": {
+    "title": "Sensor",
+    "value": "Valor",
+    "resultant": "Resultante",
+    "window": "Intervalo",
+    "stats": "Estadísticas",
+    "min": "Mín",
+    "max": "Máx",
+    "avg": "Med",
+    "specs": "Especificaciones",
+    "vendor": "Fabricante",
+    "version": "Versión",
+    "power": "Consumo",
+    "resolution": "Resolución",
+    "range": "Fondo de escala",
+    "minDelay": "Retardo mín.",
+    "maxDelay": "Retardo máx.",
+    "waiting": "Esperando datos",
+    "live": "En vivo",
+    "paused": "En pausa",
+    "unavailable": "Sensor no disponible",
+    "unavailableHint": "Este dispositivo no informa de este sensor.",
+    "preview": "Datos de vista previa",
+    "chartAria": "Gráfico temporal de {series}"
   },
   "system": {
     "title": "Sistema",
-    "description": "Información de software/hardware"
+    "resources": "Recursos",
+    "device": "Dispositivo",
+    "software": "Software",
+    "processor": "Procesador",
+    "features": "Funciones",
+    "ram": "Memoria",
+    "storage": "Almacenamiento interno",
+    "sd": "Tarjeta SD",
+    "brand": "Marca",
+    "model": "Modelo",
+    "modelCode": "Código de modelo",
+    "manufacturer": "Fabricante",
+    "board": "Placa",
+    "deviceId": "ID del dispositivo",
+    "timezone": "Zona horaria",
+    "os": "Sistema operativo",
+    "osVersion": "Versión del SO",
+    "sdk": "SDK",
+    "securityPatch": "Parche de seguridad",
+    "uiVersion": "Versión de la interfaz",
+    "bootloader": "Cargador de arranque",
+    "abis": "ABI compatibles",
+    "locales": "Idiomas",
+    "cpu": "CPU",
+    "cores": "Núcleos",
+    "cluster": "Grupo de núcleos"
   },
   "battery": {
     "title": "Batería",
-    "description": "Detalles de la batería del dispositivo"
+    "level": "Nivel de batería",
+    "status": "Estado",
+    "healthLabel": "Salud",
+    "stateLabel": "Estado",
+    "chargeMode": "Modo de carga",
+    "chargingTime": "Tiempo de carga",
+    "dischargingTime": "Tiempo restante",
+    "batteryInfo": "Batería",
+    "designCapacity": "Capacidad de diseño",
+    "currentCapacity": "Capacidad actual",
+    "technology": "Tecnología",
+    "temperature": "Temperatura",
+    "voltage": "Voltaje",
+    "current": "Corriente",
+    "power": "Potencia",
+    "charging": "Cargando",
+    "discharging": "Descargando",
+    "full": "Completa",
+    "timeToFull": "{time} para completar",
+    "timeToEmpty": "Quedan {time}",
+    "noBattery": "No se detectó batería",
+    "noBatteryHint": "Este dispositivo no informa de datos de batería.",
+    "state": {
+      "unknown": "Desconocido",
+      "not_charging": "Sin carga",
+      "discharging": "Descargando",
+      "charging": "Cargando",
+      "full": "Completa"
+    },
+    "health": {
+      "unknown": "Desconocida",
+      "cold": "Fría",
+      "dead": "Agotada",
+      "good": "Buena",
+      "overheat": "Sobrecalentada",
+      "over_voltage": "Sobretensión",
+      "failure": "Averiada"
+    },
+    "mode": {
+      "unknown": "Desconocido",
+      "none": "Ninguno",
+      "ac": "CA",
+      "usb": "USB",
+      "dock": "Base",
+      "wireless": "Inalámbrica"
+    }
   },
   "connection": {
     "title": "Conexión",
-    "description": "Detalles de la red Wi-Fi y móvil"
-  },
-  "sections": {
-    "connection": {
-      "title": "Conexión"
+    "wifi": "Wi-Fi",
+    "cellular": "Red móvil",
+    "link": "Enlace",
+    "traffic": "Tráfico",
+    "sinceBoot": "Desde el arranque",
+    "sims": "Tarjetas SIM",
+    "sim": "SIM {index}",
+    "slot": "Ranura {slot}",
+    "ssid": "SSID",
+    "signal": "Señal",
+    "frequency": "Frecuencia",
+    "linkSpeed": "Velocidad de enlace",
+    "standard": "Estándar",
+    "security": "Seguridad",
+    "bssid": "BSSID",
+    "hidden": "Red oculta",
+    "operator": "Operador",
+    "operatorCode": "Código de operador",
+    "generation": "Generación",
+    "country": "País",
+    "ipv4": "IPv4",
+    "ipv6": "IPv6",
+    "interface": "Interfaz",
+    "dns": "DNS",
+    "mtu": "MTU",
+    "proxy": "Proxy",
+    "received": "Recibidos",
+    "transmitted": "Enviados",
+    "mobileReceived": "Recibidos en móvil",
+    "mobileTransmitted": "Enviados en móvil",
+    "carrier": "Operador",
+    "state": "Estado",
+    "online": "En línea",
+    "offline": "Sin conexión",
+    "verified": "Verificada",
+    "metered": "Con consumo",
+    "roaming": "Itinerancia",
+    "captivePortal": "Portal cautivo",
+    "dataSaver": "Ahorro de datos",
+    "airplaneMode": "Modo avión",
+    "permissionHint": "Los detalles de Wi-Fi requieren permiso de dispositivos cercanos o ubicación.",
+    "noSim": "No se detectaron tarjetas SIM.",
+    "type": {
+      "bluetooth": "Bluetooth",
+      "cellular": "Red móvil",
+      "ethernet": "Ethernet",
+      "none": "Sin conexión",
+      "vpn": "VPN",
+      "wifi": "Wi-Fi",
+      "wimax": "WiMAX",
+      "other": "Otro",
+      "unknown": "Desconocido"
+    },
+    "simState": {
+      "unknown": "Desconocido",
+      "absent": "Ausente",
+      "pin_required": "PIN requerido",
+      "puk_required": "PUK requerido",
+      "network_locked": "Bloqueada por red",
+      "ready": "Lista",
+      "not_ready": "No lista",
+      "permanently_disabled": "Deshabilitada permanentemente",
+      "io_error": "Error de E/S",
+      "restricted": "Restringida"
     }
+  },
+  "missing": {
+    "title": "Sensores no disponibles",
+    "description": "Estos sensores forman parte del catálogo, pero el dispositivo no los informa. La disponibilidad depende del hardware y de la compilación de Android o iOS.",
+    "unavailable": "No disponible",
+    "allAvailable": "Todos los sensores disponibles",
+    "allAvailableHint": "Todos los sensores del catálogo están disponibles en este dispositivo."
+  },
+  "settings": {
+    "title": "Ajustes",
+    "appearance": "Apariencia",
+    "system": "Sistema",
+    "light": "Claro",
+    "dark": "Oscuro",
+    "language": "Idioma",
+    "about": "Acerca de",
+    "version": "Versión",
+    "review": "Valora Sensorify",
+    "credits": "Créditos",
+    "privacy": "Política de privacidad"
+  },
+  "credits": {
+    "title": "Créditos",
+    "tagline": "Un instrumento preciso para los sensores de tu teléfono.",
+    "builtWith": "Creado con",
+    "plugins": "Complementos de Capacitor",
+    "pluginsNote": "El acceso nativo a los sensores lo proporcionan los complementos de Capacitor de Danyalwe.",
+    "author": "Autor",
+    "authorNote": "Diseñado y desarrollado por Danyalwe.",
+    "thanks": "Agradecimientos",
+    "thanksNote": "Gracias a las comunidades de Nuxt, Capacitor y código abierto."
+  },
+  "privacy": {
+    "title": "Política de privacidad",
+    "intro": "Sensorify es un instrumento que funciona en el dispositivo. Esta página explica qué lee la app y qué hace con ello.",
+    "dataTitle": "Los datos se quedan en tu dispositivo",
+    "dataBody": "Las lecturas de sensores, los datos de la batería, la información de red y las especificaciones del dispositivo se procesan localmente y solo se muestran en este dispositivo. Sensorify no los recopila, almacena ni transmite.",
+    "permissionsTitle": "Permisos",
+    "permissionsBody": "Los permisos de sensores y red solo se usan para mostrar lecturas en vivo mientras la app está abierta. Puedes revocarlos en cualquier momento desde los ajustes del sistema; algunas lecturas dejarán de estar disponibles.",
+    "thirdPartiesTitle": "Terceros",
+    "thirdPartiesBody": "Sensorify no incluye SDK de analítica, seguimiento ni publicidad. La instalación y las actualizaciones a través de una tienda las gestiona esa tienda según su propia política.",
+    "changesTitle": "Cambios",
+    "changesBody": "Si cambian las prácticas de datos, esta página se actualiza con la versión que introduzca el cambio."
+  },
+  "error": {
+    "title": "Algo ha ido mal",
+    "notFound": "Página no encontrada",
+    "notFoundHint": "La página que buscas no existe. Vuelve a la lista de sensores.",
+    "genericHint": "Inténtalo de nuevo o vuelve a la lista de sensores.",
+    "home": "Volver a los sensores"
+  },
+  "features": {
+    "bluetooth": "Bluetooth",
+    "bluetoothLowEnergy": "Bluetooth LE",
+    "microphone": "Micrófono",
+    "speaker": "Altavoz",
+    "nfc": "NFC",
+    "camera": "Cámara",
+    "gamepad": "Mando",
+    "gps": "GPS",
+    "touchscreen": "Pantalla táctil",
+    "wifi": "Wi-Fi",
+    "fingerprint": "Huella digital",
+    "face": "Desbloqueo facial",
+    "ethernet": "Ethernet"
   }
 }

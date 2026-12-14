@@ -1,59 +1,383 @@
 {
-  "aria": {
-    "toggle": "Toggle",
-    "more": "More",
-    "copy": "Copy to clipboard",
-    "window": {
-      "minimize": "Minimize",
-      "maximize": "Maximize",
-      "close": "Close"
-    }
+  "app": {
+    "name": "Sensorify"
+  },
+  "nav": {
+    "home": "Home",
+    "missing": "Missing",
+    "settings": "Settings",
+    "back": "Back",
+    "primary": "Primary navigation",
+    "skip": "Skip to content"
   },
   "theme": {
-    "light": "Light Mode",
-    "dark": "Dark Mode",
-    "toggle": "@:aria.toggle theme"
+    "toggle": "Toggle theme",
+    "light": "Light mode",
+    "dark": "Dark mode"
   },
-  "language": {
-    "toggle": "@:aria.toggle language"
+  "units": {
+    "secShort": "s",
+    "minShort": "min",
+    "hourShort": "h",
+    "steps": "steps"
   },
-  "navigation": {
-    "search": "Search...",
-    "links": "Links",
-    "discover": "Discover",
-    "recent": "Recent",
-    "favorites": "Favorites",
-    "playlists": "Playlists",
-    "feedback": "Feedback",
-    "help": "Help & Support"
+  "common": {
+    "now": "now",
+    "retry": "Retry",
+    "errorTitle": "Something went wrong",
+    "permissionDenied": "Permission denied",
+    "permissionHint": "Allow access to sensor data, then try again.",
+    "unavailable": "Unavailable",
+    "pause": "Pause",
+    "resume": "Resume"
   },
-  "user": {
-    "account": "Account",
-    "settings": "Settings",
-    "appearance": "Appearance",
-    "logout": "Logout"
+  "status": {
+    "battery": "Battery",
+    "network": "Network",
+    "storage": "Storage"
   },
-  "dashboard": {
-    "discover": {},
-    "recent": {},
-    "favorites": {},
-    "playlists": {}
+  "home": {
+    "sensors": "Sensors",
+    "availableCount": "{available} of {total} available",
+    "unavailableCount": "Unavailable on this device: {count}",
+    "noSensors": "No sensors reported",
+    "noSensorsHint": "This device or browser doesn't expose sensor data. Try the app on a phone."
+  },
+  "groups": {
+    "motion": "Motion",
+    "position": "Position",
+    "environment": "Environment",
+    "activity": "Activity",
+    "other": "Other"
+  },
+  "sensors": {
+    "accelerometer": {
+      "title": "Accelerometer",
+      "description": "Acceleration on three axes"
+    },
+    "gyroscope": {
+      "title": "Gyroscope",
+      "description": "Rotation rate on three axes"
+    },
+    "linearAcceleration": {
+      "title": "Linear acceleration",
+      "description": "Acceleration without gravity"
+    },
+    "gravity": {
+      "title": "Gravity",
+      "description": "Gravity vector on three axes"
+    },
+    "rotationVector": {
+      "title": "Rotation vector",
+      "description": "Device orientation as a quaternion"
+    },
+    "gameRotationVector": {
+      "title": "Game rotation vector",
+      "description": "Orientation without the magnetometer"
+    },
+    "geomagneticRotationVector": {
+      "title": "Geomagnetic rotation",
+      "description": "Orientation from the magnetic field"
+    },
+    "magnetometer": {
+      "title": "Magnetometer",
+      "description": "Magnetic field on three axes"
+    },
+    "proximity": {
+      "title": "Proximity",
+      "description": "Distance to the nearest object"
+    },
+    "absoluteOrientation": {
+      "title": "Absolute orientation",
+      "description": "Orientation relative to the Earth"
+    },
+    "relativeOrientation": {
+      "title": "Relative orientation",
+      "description": "Orientation relative to the device"
+    },
+    "ambientLight": {
+      "title": "Ambient light",
+      "description": "Illuminance in lux"
+    },
+    "temperature": {
+      "title": "Temperature",
+      "description": "Ambient temperature"
+    },
+    "pressure": {
+      "title": "Pressure",
+      "description": "Atmospheric pressure"
+    },
+    "relativeHumidity": {
+      "title": "Humidity",
+      "description": "Relative humidity"
+    },
+    "stepCounter": {
+      "title": "Step counter",
+      "description": "Steps taken since boot"
+    },
+    "stepDetector": {
+      "title": "Step detector",
+      "description": "One event per step"
+    },
+    "significantMotion": {
+      "title": "Significant motion",
+      "description": "Triggered when movement starts"
+    },
+    "motionDetector": {
+      "title": "Motion detector",
+      "description": "Detects device movement"
+    },
+    "stationaryDetector": {
+      "title": "Stationary detector",
+      "description": "Detects when the device is still"
+    },
+    "heartRate": {
+      "title": "Heart rate",
+      "description": "Heart rate in beats per minute"
+    },
+    "heartBeat": {
+      "title": "Heart beat",
+      "description": "One event per heartbeat"
+    },
+    "pose6Dof": {
+      "title": "Pose 6DOF",
+      "description": "Position and orientation in space"
+    }
+  },
+  "sensor": {
+    "title": "Sensor",
+    "value": "Value",
+    "resultant": "Resultant",
+    "window": "Time window",
+    "stats": "Statistics",
+    "min": "Min",
+    "max": "Max",
+    "avg": "Avg",
+    "specs": "Specifications",
+    "vendor": "Vendor",
+    "version": "Version",
+    "power": "Power",
+    "resolution": "Resolution",
+    "range": "Max range",
+    "minDelay": "Min delay",
+    "maxDelay": "Max delay",
+    "waiting": "Waiting for data",
+    "live": "Live",
+    "paused": "Paused",
+    "unavailable": "Sensor not available",
+    "unavailableHint": "This device doesn't report this sensor.",
+    "preview": "Preview data",
+    "chartAria": "Line chart over time for {series}"
   },
   "system": {
     "title": "System",
-    "description": "Software/hardware information"
+    "resources": "Resources",
+    "device": "Device",
+    "software": "Software",
+    "processor": "Processor",
+    "features": "Features",
+    "ram": "Memory",
+    "storage": "Internal storage",
+    "sd": "SD card",
+    "brand": "Brand",
+    "model": "Model",
+    "modelCode": "Model code",
+    "manufacturer": "Manufacturer",
+    "board": "Board",
+    "deviceId": "Device ID",
+    "timezone": "Time zone",
+    "os": "Operating system",
+    "osVersion": "OS version",
+    "sdk": "SDK",
+    "securityPatch": "Security patch",
+    "uiVersion": "UI version",
+    "bootloader": "Bootloader",
+    "abis": "Supported ABIs",
+    "locales": "Locales",
+    "cpu": "CPU",
+    "cores": "Cores",
+    "cluster": "Core cluster"
   },
   "battery": {
     "title": "Battery",
-    "description": "Device battery details"
+    "level": "Battery level",
+    "status": "Status",
+    "healthLabel": "Health",
+    "stateLabel": "State",
+    "chargeMode": "Charge mode",
+    "chargingTime": "Charging time",
+    "dischargingTime": "Discharging time",
+    "batteryInfo": "Battery",
+    "designCapacity": "Design capacity",
+    "currentCapacity": "Current capacity",
+    "technology": "Technology",
+    "temperature": "Temperature",
+    "voltage": "Voltage",
+    "current": "Current",
+    "power": "Power",
+    "charging": "Charging",
+    "discharging": "Discharging",
+    "full": "Full",
+    "timeToFull": "{time} to full",
+    "timeToEmpty": "{time} remaining",
+    "noBattery": "No battery detected",
+    "noBatteryHint": "This device doesn't report battery data.",
+    "state": {
+      "unknown": "Unknown",
+      "not_charging": "Not charging",
+      "discharging": "Discharging",
+      "charging": "Charging",
+      "full": "Full"
+    },
+    "health": {
+      "unknown": "Unknown",
+      "cold": "Cold",
+      "dead": "Dead",
+      "good": "Good",
+      "overheat": "Overheating",
+      "over_voltage": "Over voltage",
+      "failure": "Failure"
+    },
+    "mode": {
+      "unknown": "Unknown",
+      "none": "None",
+      "ac": "AC",
+      "usb": "USB",
+      "dock": "Dock",
+      "wireless": "Wireless"
+    }
   },
   "connection": {
     "title": "Connection",
-    "description": "Wi-Fi and mobile network details"
-  },
-  "sections": {
-    "connection": {
-      "title": "Connection"
+    "wifi": "Wi-Fi",
+    "cellular": "Cellular",
+    "link": "Link",
+    "traffic": "Traffic",
+    "sinceBoot": "Since boot",
+    "sims": "SIM cards",
+    "sim": "SIM {index}",
+    "slot": "Slot {slot}",
+    "ssid": "SSID",
+    "signal": "Signal",
+    "frequency": "Frequency",
+    "linkSpeed": "Link speed",
+    "standard": "Standard",
+    "security": "Security",
+    "bssid": "BSSID",
+    "hidden": "Hidden network",
+    "operator": "Operator",
+    "operatorCode": "Operator code",
+    "generation": "Generation",
+    "country": "Country",
+    "ipv4": "IPv4",
+    "ipv6": "IPv6",
+    "interface": "Interface",
+    "dns": "DNS",
+    "mtu": "MTU",
+    "proxy": "Proxy",
+    "received": "Received",
+    "transmitted": "Transmitted",
+    "mobileReceived": "Mobile received",
+    "mobileTransmitted": "Mobile transmitted",
+    "carrier": "Carrier",
+    "state": "State",
+    "online": "Online",
+    "offline": "Offline",
+    "verified": "Verified",
+    "metered": "Metered",
+    "roaming": "Roaming",
+    "captivePortal": "Captive portal",
+    "dataSaver": "Data saver",
+    "airplaneMode": "Airplane mode",
+    "permissionHint": "Wi-Fi details need the nearby devices or location permission.",
+    "noSim": "No SIM cards reported.",
+    "type": {
+      "bluetooth": "Bluetooth",
+      "cellular": "Cellular",
+      "ethernet": "Ethernet",
+      "none": "Offline",
+      "vpn": "VPN",
+      "wifi": "Wi-Fi",
+      "wimax": "WiMAX",
+      "other": "Other",
+      "unknown": "Unknown"
+    },
+    "simState": {
+      "unknown": "Unknown",
+      "absent": "Absent",
+      "pin_required": "PIN required",
+      "puk_required": "PUK required",
+      "network_locked": "Network locked",
+      "ready": "Ready",
+      "not_ready": "Not ready",
+      "permanently_disabled": "Permanently disabled",
+      "io_error": "I/O error",
+      "restricted": "Restricted"
     }
+  },
+  "missing": {
+    "title": "Missing sensors",
+    "description": "These sensors are part of the catalog but this device doesn't report them. Availability depends on the hardware and the Android or iOS build.",
+    "unavailable": "Unavailable",
+    "allAvailable": "All sensors available",
+    "allAvailableHint": "Every sensor in the catalog is available on this device."
+  },
+  "settings": {
+    "title": "Settings",
+    "appearance": "Appearance",
+    "system": "System",
+    "light": "Light",
+    "dark": "Dark",
+    "language": "Language",
+    "about": "About",
+    "version": "Version",
+    "review": "Rate Sensorify",
+    "credits": "Credits",
+    "privacy": "Privacy policy"
+  },
+  "credits": {
+    "title": "Credits",
+    "tagline": "A precise instrument for the sensors inside your phone.",
+    "builtWith": "Built with",
+    "plugins": "Capacitor plugins",
+    "pluginsNote": "Native sensor access is provided by Danyalwe's Capacitor plugins.",
+    "author": "Author",
+    "authorNote": "Designed and developed by Danyalwe.",
+    "thanks": "Thanks",
+    "thanksNote": "Thanks to the Nuxt, Capacitor, and open-source communities."
+  },
+  "privacy": {
+    "title": "Privacy policy",
+    "intro": "Sensorify is an on-device instrument. This page explains what the app reads and what it does with it.",
+    "dataTitle": "Data stays on your device",
+    "dataBody": "Sensor readings, battery details, network information, and device specs are processed locally and displayed only on this device. Sensorify does not collect, store, or transmit them.",
+    "permissionsTitle": "Permissions",
+    "permissionsBody": "Sensor and network permissions are used only to show live readings while the app is open. You can revoke them at any time in the system settings; some readings will then be unavailable.",
+    "thirdPartiesTitle": "Third parties",
+    "thirdPartiesBody": "Sensorify contains no analytics, tracking, or advertising SDKs. Installing and updating the app through an app store is handled by that store under its own privacy policy.",
+    "changesTitle": "Changes",
+    "changesBody": "If the app's data practices change, this page is updated with the release that introduces the change."
+  },
+  "error": {
+    "title": "Something went wrong",
+    "notFound": "Page not found",
+    "notFoundHint": "The page you're looking for doesn't exist. Head back to the sensor list.",
+    "genericHint": "Try again or return to the sensor list.",
+    "home": "Back to sensors"
+  },
+  "features": {
+    "bluetooth": "Bluetooth",
+    "bluetoothLowEnergy": "Bluetooth LE",
+    "microphone": "Microphone",
+    "speaker": "Speaker",
+    "nfc": "NFC",
+    "camera": "Camera",
+    "gamepad": "Gamepad",
+    "gps": "GPS",
+    "touchscreen": "Touchscreen",
+    "wifi": "Wi-Fi",
+    "fingerprint": "Fingerprint",
+    "face": "Face unlock",
+    "ethernet": "Ethernet"
   }
 }

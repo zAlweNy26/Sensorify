@@ -17,7 +17,7 @@ export default eslintConfig({
   jsonc: false,
   yaml: true,
   markdown: true,
-  ignores: ['android/', 'ios/'],
+  ignores: ['android/', 'ios/', '.github/modernize/'],
   rules: {
     'node/prefer-global/process': 'off',
     'vue/first-attribute-linebreak': 'off',

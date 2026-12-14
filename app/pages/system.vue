@@ -1,31 +1,207 @@
 <script setup lang="ts">
-import type { RuntimeInfo } from '@danyalwe/capacitor-systeminfo'
+import type { RuntimeInfo, SystemInformation } from '@danyalwe/capacitor-systeminfo'
 import { SystemInfo } from '@danyalwe/capacitor-systeminfo'
 
-const runtime = ref<RuntimeInfo>({ usedHDD: 0, usedRAM: 0, usedSD: 0 })
+const { t, locale } = useI18n()
 
-const infos = await SystemInfo.getInfos()
+const status = ref<'loading' | 'ready' | 'error'>('loading')
+const errorMessage = ref('')
+const infos = ref<SystemInformation>()
+const runtime = ref<RuntimeInfo>()
 
-onMounted(async () => {
-  await SystemInfo.addListener('runtimeChange', (data) => {
-    runtime.value = data
-  })
-  await SystemInfo.start()
+const ramPercent = computed(() => {
+  if (!infos.value?.totalRAM || !runtime.value)
+    return 0
+
+  return (runtime.value.usedRAM / infos.value.totalRAM) * 100
 })
 
-onUnmounted(async () => {
-  await SystemInfo.stop()
-  await SystemInfo.removeAllListeners()
+const storagePercent = computed(() => {
+  if (!infos.value?.totalHDD || !runtime.value)
+    return 0
+
+  return (runtime.value.usedHDD / infos.value.totalHDD) * 100
+})
+
+const sdPercent = computed(() => {
+  if (!infos.value?.totalSD || !runtime.value)
+    return 0
+
+  return (runtime.value.usedSD / infos.value.totalSD) * 100
+})
+
+const cpuClusters = computed(() =>
+  (infos.value?.cpuCores?.maxFreq ?? []).map(cluster => ({
+    cores: cluster.cores,
+    label: formatFrequency(cluster.freq * 1000, locale.value),
+  })),
+)
+
+const softwareValue = computed(() => {
+  const data = infos.value
+  if (!data)
+    return '—'
+
+  return cleanValue(data.sdkName
+    ? `${data.sdkName} ${data.sdkVersion ?? ''}`.trim()
+    : data.sdkVersion?.toString())
+})
+
+function featureLabel(feature: string): string {
+  const key = `features.${feature}`
+  const translated = t(key)
+  return translated === key
+    ? feature
+    : translated
+}
+
+async function load() {
+  status.value = 'loading'
+  errorMessage.value = ''
+
+  try {
+    if (isDemoMode()) {
+      infos.value = demoSystemInfo()
+      runtime.value = demoRuntime()
+      status.value = 'ready'
+      return
+    }
+
+    infos.value = await SystemInfo.getInfos()
+    await SystemInfo.addListener('runtimeChange', (data) => {
+      runtime.value = data
+    })
+    await SystemInfo.start()
+    status.value = 'ready'
+  }
+  catch (cause) {
+    status.value = 'error'
+    errorMessage.value = cause instanceof Error
+      ? cause.message
+      : String(cause)
+  }
+}
+
+onMounted(load)
+
+onBeforeUnmount(() => {
+  if (isDemoMode())
+    return
+
+  SystemInfo.stop().catch(() => {})
+  SystemInfo.removeAllListeners().catch(() => {})
 })
 </script>
 
 <template>
-  <UPage :ui="{ center: 'space-y-4' }">
-    <p>
-      {{ infos }}
-    </p>
-    <p>
-      {{ runtime }}
-    </p>
-  </UPage>
+  <div class="pb-6">
+    <div v-if="status === 'loading'" class="space-y-2 px-4 pt-4">
+      <USkeleton class="h-3 w-1/4" />
+      <USkeleton class="h-9 w-full" />
+      <USkeleton class="h-9 w-full" />
+      <USkeleton class="h-9 w-full" />
+    </div>
+
+    <StatePanel
+      v-else-if="status === 'error'"
+      icon="i-ph-warning-circle"
+      tone="error"
+      :title="t('common.errorTitle')"
+      :description="errorMessage"
+    >
+      <template #action>
+        <UButton color="neutral" variant="outline" size="sm" @click="load">
+          {{ t('common.retry') }}
+        </UButton>
+      </template>
+    </StatePanel>
+
+    <template v-else-if="infos">
+      <PageSection :title="t('system.resources')">
+        <div class="space-y-3.5 px-4 pt-1">
+          <div>
+            <div class="flex items-baseline justify-between gap-3 text-[11.5px]">
+              <span class="text-muted">{{ t('system.ram') }}</span>
+              <span class="num text-default">
+                {{ formatBytes(runtime?.usedRAM, locale) }} / {{ formatBytes(infos.totalRAM, locale) }}
+              </span>
+            </div>
+            <MeterBar class="mt-1.5" :value="ramPercent" :label="t('system.ram')" />
+          </div>
+          <div>
+            <div class="flex items-baseline justify-between gap-3 text-[11.5px]">
+              <span class="text-muted">{{ t('system.storage') }}</span>
+              <span class="num text-default">
+                {{ formatBytes(runtime?.usedHDD, locale) }} / {{ formatBytes(infos.totalHDD, locale) }}
+              </span>
+            </div>
+            <MeterBar class="mt-1.5" :value="storagePercent" :label="t('system.storage')" />
+          </div>
+          <div v-if="infos.totalSD">
+            <div class="flex items-baseline justify-between gap-3 text-[11.5px]">
+              <span class="text-muted">{{ t('system.sd') }}</span>
+              <span class="num text-default">
+                {{ formatBytes(runtime?.usedSD, locale) }} / {{ formatBytes(infos.totalSD, locale) }}
+              </span>
+            </div>
+            <MeterBar class="mt-1.5" :value="sdPercent" :label="t('system.sd')" />
+          </div>
+        </div>
+      </PageSection>
+
+      <PageSection :title="t('system.device')">
+        <div>
+          <DefRow :label="t('system.brand')" :value="cleanValue(infos.brandName)" />
+          <DefRow :label="t('system.model')" :value="cleanValue(infos.modelID)" mono />
+          <DefRow :label="t('system.modelCode')" :value="cleanValue(infos.modelCodeName)" mono />
+          <DefRow :label="t('system.manufacturer')" :value="cleanValue(infos.manufacturer)" />
+          <DefRow :label="t('system.board')" :value="cleanValue(infos.boardName)" mono />
+          <DefRow :label="t('system.deviceId')" :value="cleanValue(infos.deviceID)" mono />
+          <DefRow :label="t('system.timezone')" :value="cleanValue(infos.timezone)" mono />
+        </div>
+      </PageSection>
+
+      <PageSection :title="t('system.software')">
+        <div>
+          <DefRow :label="t('system.os')" :value="cleanValue(infos.osName)" />
+          <DefRow :label="t('system.osVersion')" :value="cleanValue(infos.osVersion)" mono />
+          <DefRow :label="t('system.sdk')" :value="softwareValue" mono />
+          <DefRow :label="t('system.securityPatch')" :value="cleanValue(infos.securityPatch)" mono />
+          <DefRow :label="t('system.uiVersion')" :value="cleanValue(infos.uiVersion)" mono />
+          <DefRow :label="t('system.bootloader')" :value="cleanValue(infos.bootloaderVersion)" mono />
+          <DefRow :label="t('system.abis')" :value="cleanValue(infos.supportedABIs?.join(', '))" mono />
+          <DefRow :label="t('system.locales')" :value="cleanValue(infos.locales?.join(', '))" mono />
+        </div>
+      </PageSection>
+
+      <PageSection :title="t('system.processor')">
+        <div>
+          <DefRow :label="t('system.cpu')" :value="cleanValue(infos.cpuModel)" />
+          <DefRow :label="t('system.cores')" :value="String(infos.totalCores ?? '—')" mono />
+          <DefRow
+            v-for="cluster in cpuClusters"
+            :key="cluster.label"
+            :label="t('system.cluster')"
+            :value="`${formatCompactNumber(cluster.cores, locale, 0)} × ${cluster.label}`"
+            mono
+          />
+        </div>
+      </PageSection>
+
+      <PageSection :title="t('system.features')">
+        <div class="flex flex-wrap gap-1.5 px-4 pt-1">
+          <UBadge
+            v-for="feature in infos.features"
+            :key="feature"
+            color="neutral"
+            variant="outline"
+            size="sm"
+            class="rounded-full px-2 py-0.5 text-[11px] text-muted ring-muted"
+          >
+            {{ featureLabel(feature) }}
+          </UBadge>
+        </div>
+      </PageSection>
+    </template>
+  </div>
 </template>
