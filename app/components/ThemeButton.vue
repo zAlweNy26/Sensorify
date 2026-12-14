@@ -55,7 +55,7 @@ function startViewTransition(event: MouseEvent) {
     variant="outline"
     square
     size="md"
-    class="size-9 justify-center rounded-[10px] p-0 text-muted hover:text-default"
+    class="size-9 justify-center rounded-lg p-0 text-muted hover:text-default"
     :ui="{ leadingIcon: 'size-4' }"
     :icon="nextTheme === 'dark' ? 'i-ph-moon' : 'i-ph-sun'"
     :aria-label="t('theme.toggle')"

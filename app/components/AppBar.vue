@@ -58,24 +58,25 @@ function goBack() {
   else
     router.back()
 }
-
-const headerUi = {
-  root: 'safe-t relative z-10 h-auto shrink-0 border-muted bg-default backdrop-blur-none',
-  container: 'h-[54px] max-w-none gap-2 px-3 sm:px-3 lg:px-3',
-  left: 'min-w-0 flex-1 gap-2',
-  right: 'ml-auto flex-none gap-2',
-}
 </script>
 
 <template>
-  <UHeader :toggle="false" :ui="headerUi">
+  <UHeader
+    :toggle="false"
+    :ui="{
+      root: 'relative z-10 h-auto shrink-0 border-muted bg-default pt-[env(safe-area-inset-top,0px)] backdrop-blur-none',
+      container: 'h-14 max-w-none gap-2 px-3 sm:px-3 lg:px-3',
+      left: 'min-w-0 flex-1 gap-2',
+      right: 'ml-auto flex-none gap-2',
+    }"
+  >
     <template #left>
       <template v-if="isHome">
         <NuxtLink
           to="/"
-          class="flex items-center gap-2.5 rounded-md px-0.5 text-[15.5px] font-semibold tracking-[-0.005em] text-highlighted"
+          class="flex items-center gap-2.5 rounded-md px-0.5 text-lg font-semibold text-highlighted"
         >
-          <SvgoLogo filled class="h-[22px] w-auto" />
+          <SvgoLogo filled class="h-6 w-auto" />
           {{ t('app.name') }}
         </NuxtLink>
       </template>
@@ -87,14 +88,14 @@ const headerUi = {
           variant="outline"
           square
           size="md"
-          class="size-9 shrink-0 justify-center rounded-[10px] p-0 text-muted hover:text-default"
+          class="size-9 shrink-0 justify-center rounded-lg p-0 text-muted hover:text-default"
           :ui="{ leadingIcon: 'size-4' }"
           icon="i-ph-caret-left"
           :aria-label="t('nav.back')"
           @click="goBack"
         />
         <h1
-          class="min-w-0 truncate text-[15.5px] font-semibold tracking-[-0.005em] text-highlighted"
+          class="min-w-0 truncate text-lg font-semibold text-highlighted"
           :class="showBack ? '' : 'pl-1'"
         >
           {{ title }}

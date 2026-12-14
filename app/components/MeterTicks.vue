@@ -15,7 +15,7 @@ const filled = computed(() => {
 
 <template>
   <div
-    class="flex gap-[3px]"
+    class="flex gap-1"
     role="progressbar"
     :aria-label="label"
     aria-valuemin="0"
@@ -25,7 +25,7 @@ const filled = computed(() => {
     <span
       v-for="index in ticks"
       :key="index"
-      class="h-6 flex-1 rounded-[3px]"
+      class="h-6 flex-1 rounded-sm"
       :class="index <= filled ? 'bg-primary' : 'bg-accented'"
     />
   </div>

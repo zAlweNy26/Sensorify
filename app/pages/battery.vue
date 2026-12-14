@@ -171,15 +171,15 @@ onBeforeUnmount(() => {
     <template v-else>
       <div class="px-4 pt-3">
         <div class="flex items-end gap-3">
-          <div class="num flex items-baseline gap-0.5 text-[58px] font-semibold leading-none tracking-[-0.05em] text-highlighted">
+          <div class="flex items-baseline gap-0.5 font-mono text-6xl font-semibold leading-none tabular-nums tracking-tighter text-highlighted">
             {{ formatCompactNumber(level ?? 0, locale, 0) }}
-            <span class="text-[20px] font-medium tracking-[-0.02em] text-muted">%</span>
+            <span class="text-2xl font-medium tracking-tight text-muted">%</span>
           </div>
-          <div class="flex items-center gap-1.5 pb-2 text-[12px] text-muted">
+          <div class="flex items-center gap-1.5 pb-2 text-sm text-muted">
             <UIcon
               v-if="data?.isCharging"
               name="i-ph-lightning-fill"
-              class="size-[15px] text-[var(--app-warn)]"
+              class="size-4 text-app-warn"
             />
             <span>{{ stateLine || '—' }}</span>
           </div>
@@ -191,8 +191,8 @@ onBeforeUnmount(() => {
           :label="t('battery.level')"
         />
         <div class="mt-1.5 flex justify-between">
-          <span class="num text-[10px] text-dimmed">{{ formatCompactNumber(0, locale, 0) }}%</span>
-          <span class="num text-[10px] text-dimmed">{{ formatCompactNumber(100, locale, 0) }}%</span>
+          <span class="font-mono text-xs tabular-nums text-dimmed">{{ formatCompactNumber(0, locale, 0) }}%</span>
+          <span class="font-mono text-xs tabular-nums text-dimmed">{{ formatCompactNumber(100, locale, 0) }}%</span>
         </div>
       </div>
 
@@ -206,12 +206,12 @@ onBeforeUnmount(() => {
             index >= 2 ? 'border-t border-muted' : '',
           ]"
         >
-          <div class="text-[10.5px] font-medium text-muted">
+          <div class="text-xs font-medium text-muted">
             {{ item.label }}
           </div>
           <div class="mt-0.5 flex items-baseline gap-1">
-            <span class="num text-[19px] font-medium text-highlighted">{{ item.text }}</span>
-            <span v-if="item.unit" class="text-[10.5px] text-muted">{{ item.unit }}</span>
+            <span class="font-mono text-xl font-medium tabular-nums text-highlighted">{{ item.text }}</span>
+            <span v-if="item.unit" class="text-xs text-muted">{{ item.unit }}</span>
           </div>
         </div>
       </div>

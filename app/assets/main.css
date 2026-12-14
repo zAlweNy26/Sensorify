@@ -18,6 +18,12 @@
   --color-brand-950: oklch(0.19 0.03 224);
 }
 
+@theme inline {
+  --color-app-ok: var(--app-ok);
+  --color-app-warn: var(--app-warn);
+  --color-app-danger: var(--app-danger);
+}
+
 :root {
   --ui-text-dimmed: oklch(0.54 0.009 240);
   --ui-text-muted: oklch(0.47 0.01 240);
@@ -97,22 +103,6 @@
   :focus-visible {
     outline: 2px solid var(--ui-primary);
     outline-offset: 2px;
-  }
-}
-
-@layer utilities {
-  .num {
-    font-family: var(--font-mono);
-    font-variant-numeric: tabular-nums;
-    letter-spacing: -0.01em;
-  }
-
-  .safe-t {
-    padding-top: env(safe-area-inset-top, 0px);
-  }
-
-  .safe-b {
-    padding-bottom: env(safe-area-inset-bottom, 0px);
   }
 }
 

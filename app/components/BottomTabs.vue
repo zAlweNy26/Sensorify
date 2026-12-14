@@ -53,22 +53,20 @@ const tabs = computed(() => {
     }
   })
 })
-
-const ui = {
-  root: 'w-full [&>div]:w-full',
-  list: 'grid h-16 w-full grid-cols-3',
-  item: 'h-full py-0',
-  link: 'h-full w-full flex-col justify-center gap-0.5 px-0 py-0 text-[11px] font-medium',
-  linkLeadingIcon: 'size-[21px]',
-}
 </script>
 
 <template>
   <UNavigationMenu
     :items="tabs"
     variant="link"
-    :ui="ui"
-    class="safe-b shrink-0 border-t border-muted bg-elevated"
+    :ui="{
+      root: 'w-full [&>div]:w-full',
+      list: 'grid h-16 w-full grid-cols-3',
+      item: 'h-full py-0',
+      link: 'h-full w-full flex-col justify-center gap-0.5 px-0 py-0 text-sm font-medium',
+      linkLeadingIcon: 'size-5',
+    }"
+    class="shrink-0 border-t border-muted bg-elevated pb-[env(safe-area-inset-bottom,0px)]"
     :aria-label="t('nav.primary')"
   />
 </template>

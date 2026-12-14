@@ -10,19 +10,18 @@ withDefaults(defineProps<{
 </script>
 
 <template>
-  <div class="flex min-h-[38px] items-center justify-between gap-4 border-b border-muted px-4 text-[13px]">
+  <div class="flex min-h-10 items-center justify-between gap-4 border-b border-muted px-4 text-base">
     <span class="shrink-0 text-muted">{{ label }}</span>
     <span
       v-if="$slots.value"
-      class="flex min-w-0 items-center justify-end gap-2 text-right text-default"
-      :class="{ num }"
+      class="flex min-w-0 items-center justify-end gap-2 font-mono text-right tabular-nums text-default"
     >
       <slot name="value" />
     </span>
     <span
       v-else
       class="min-w-0 truncate text-right text-default"
-      :class="mono ? 'num text-[12px]' : ''"
+      :class="mono ? 'font-mono text-sm tabular-nums' : ''"
     >
       {{ value ?? '—' }}
     </span>

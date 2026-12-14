@@ -33,13 +33,13 @@ function goHome() {
   <UApp>
     <div class="flex min-h-dvh flex-col items-center justify-center gap-3 bg-default px-6 text-center">
       <SvgoLogo filled class="h-10 w-auto" />
-      <p class="num mt-1 text-[12px] text-muted">
+      <p class="mt-1 font-mono text-sm tabular-nums text-muted">
         {{ error.statusCode }}
       </p>
-      <h1 class="text-[20px] font-semibold tracking-[-0.01em] text-highlighted">
+      <h1 class="text-2xl font-semibold text-highlighted">
         {{ title }}
       </h1>
-      <p class="max-w-[46ch] text-[12.5px] leading-relaxed text-muted">
+      <p class="max-w-sm text-base leading-relaxed text-muted">
         {{ description }}
       </p>
       <UButton class="mt-2" color="primary" @click="goHome">

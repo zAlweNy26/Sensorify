@@ -120,27 +120,27 @@ onBeforeUnmount(() => {
       <PageSection :title="t('system.resources')">
         <div class="space-y-3.5 px-4 pt-1">
           <div>
-            <div class="flex items-baseline justify-between gap-3 text-[11.5px]">
+            <div class="flex items-baseline justify-between gap-3 text-sm">
               <span class="text-muted">{{ t('system.ram') }}</span>
-              <span class="num text-default">
+              <span class="font-mono tabular-nums text-default">
                 {{ formatBytes(runtime?.usedRAM, locale) }} / {{ formatBytes(infos.totalRAM, locale) }}
               </span>
             </div>
             <MeterBar class="mt-1.5" :value="ramPercent" :label="t('system.ram')" />
           </div>
           <div>
-            <div class="flex items-baseline justify-between gap-3 text-[11.5px]">
+            <div class="flex items-baseline justify-between gap-3 text-sm">
               <span class="text-muted">{{ t('system.storage') }}</span>
-              <span class="num text-default">
+              <span class="font-mono tabular-nums text-default">
                 {{ formatBytes(runtime?.usedHDD, locale) }} / {{ formatBytes(infos.totalHDD, locale) }}
               </span>
             </div>
             <MeterBar class="mt-1.5" :value="storagePercent" :label="t('system.storage')" />
           </div>
           <div v-if="infos.totalSD">
-            <div class="flex items-baseline justify-between gap-3 text-[11.5px]">
+            <div class="flex items-baseline justify-between gap-3 text-sm">
               <span class="text-muted">{{ t('system.sd') }}</span>
-              <span class="num text-default">
+              <span class="font-mono tabular-nums text-default">
                 {{ formatBytes(runtime?.usedSD, locale) }} / {{ formatBytes(infos.totalSD, locale) }}
               </span>
             </div>
@@ -196,7 +196,7 @@ onBeforeUnmount(() => {
             color="neutral"
             variant="outline"
             size="sm"
-            class="rounded-full px-2 py-0.5 text-[11px] text-muted ring-muted"
+            class="rounded-full px-2 py-0.5 text-xs text-muted ring-muted"
           >
             {{ featureLabel(feature) }}
           </UBadge>

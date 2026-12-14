@@ -140,6 +140,7 @@ const definition = computed(() => {
         scale: () => scaleLinear().domain([-span, 0]),
         grid: true,
         axis: {
+          tickLabels: { fontSize: 12 },
           ticks: {
             values: [-span, -span / 2, 0],
             format: value => relativeLabel(Math.abs(Number(value)) * 1000),
@@ -150,6 +151,7 @@ const definition = computed(() => {
         scale: () => scaleLinear().domain([scale.min, scale.max]),
         grid: { stroke: 'var(--ui-border-muted)' },
         axis: {
+          tickLabels: { fontSize: 12 },
           ticks: {
             values: scale.ticks,
             format: value => formatNumber(Number(value), locale.value, yDecimals),
@@ -168,10 +170,10 @@ const definition = computed(() => {
       <span
         v-for="(label, index) in labels"
         :key="label"
-        class="flex items-center gap-1.5 text-[10.5px] text-muted"
+        class="flex items-center gap-1.5 text-xs text-muted"
       >
         <span :style="legendLineStyle(index)" />
-        <span class="num">{{ label }} · {{ formatNumber(latest[index], locale, decimals) }}</span>
+        <span class="font-mono tabular-nums">{{ label }} · {{ formatNumber(latest[index], locale, decimals) }}</span>
       </span>
     </div>
     <UChart

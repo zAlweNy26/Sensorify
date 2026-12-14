@@ -32,13 +32,6 @@ const windows = computed(() => [
   { value: 300_000, label: `${formatCompactNumber(5, locale.value, 0)} ${t('units.minShort')}` },
 ])
 
-const windowTabsUi = {
-  root: 'inline-flex',
-  list: 'w-auto rounded-[10px] border border-muted bg-elevated p-0.5',
-  indicator: 'inset-y-0.5 rounded-[7px]',
-  trigger: 'num rounded-[7px] px-2.5 py-1.5 text-[11.5px]',
-}
-
 const unit = computed(() => meta.unitKey
   ? t(`units.${meta.unitKey}`)
   : meta.unit)
@@ -86,7 +79,7 @@ const statusClass = computed(() => {
     return 'text-primary'
 
   if (status.value === 'error' || status.value === 'denied')
-    return 'text-[var(--app-danger)]'
+    return 'text-app-danger'
 
   return 'text-muted'
 })
@@ -148,7 +141,7 @@ const failed = computed(() => status.value === 'error')
 <template>
   <div class="pb-6">
     <div class="flex items-center justify-between px-4 pt-3">
-      <span class="text-[11px] font-medium text-muted">{{ t(`groups.${meta.group}`) }}</span>
+      <span class="text-sm font-medium text-muted">{{ t(`groups.${meta.group}`) }}</span>
       <div class="flex items-center gap-2">
         <UBadge
           v-if="demo"
@@ -156,12 +149,12 @@ const failed = computed(() => status.value === 'error')
           variant="outline"
           size="sm"
           icon="i-ph-flask"
-          class="rounded-full px-2 py-0.5 text-[10.5px] font-medium text-[var(--app-warn)] ring-muted"
+          class="rounded-full px-2 py-0.5 text-xs font-medium text-app-warn ring-muted"
           :ui="{ leadingIcon: 'size-3' }"
         >
           {{ t('sensor.preview') }}
         </UBadge>
-        <span class="flex items-center gap-1.5 text-[11px] font-medium" :class="statusClass">
+        <span class="flex items-center gap-1.5 text-sm font-medium" :class="statusClass">
           <span v-if="status === 'live'" class="size-1.5 rounded-full bg-current" />
           {{ statusLabel }}
         </span>
@@ -212,26 +205,26 @@ const failed = computed(() => status.value === 'error')
     <template v-else>
       <div class="px-4 pt-1">
         <template v-if="showResultantLayout">
-          <div class="text-[11px] font-medium text-muted">
+          <div class="text-sm font-medium text-muted">
             {{ meta.axes === 1 ? t('sensor.value') : t('sensor.resultant') }}
           </div>
           <div class="flex items-end gap-2">
             <span
               v-if="readout !== null"
-              class="num text-[56px] font-semibold leading-none tracking-[-0.045em] text-highlighted"
+              class="font-mono text-6xl font-semibold leading-none tabular-nums tracking-tighter text-highlighted"
             >{{ readoutText }}</span>
-            <USkeleton v-else class="h-[52px] w-36 rounded-md" />
-            <span v-if="unit" class="num pb-2 text-sm text-muted">{{ unit }}</span>
+            <USkeleton v-else class="h-14 w-36 rounded-md" />
+            <span v-if="unit" class="pb-2 font-mono text-base tabular-nums text-muted">{{ unit }}</span>
           </div>
         </template>
 
         <div v-if="seriesLabels.length > 1" class="mt-3 grid gap-2.5" :class="gridClass">
           <div v-for="(label, index) in seriesLabels" :key="label">
-            <div class="text-[10.5px] font-medium text-muted">
+            <div class="text-xs font-medium text-muted">
               {{ label }}
             </div>
             <div
-              class="num mt-0.5 text-[16px] font-medium"
+              class="mt-0.5 font-mono text-lg font-medium tabular-nums"
               :class="(values[index] ?? 0) < 0 ? 'text-muted' : 'text-default'"
             >
               {{ formatNumber(values[index], locale, meta.decimals) }}
@@ -245,7 +238,12 @@ const failed = computed(() => status.value === 'error')
             :items="windows"
             :content="false"
             size="sm"
-            :ui="windowTabsUi"
+            :ui="{
+              root: 'inline-flex',
+              list: 'w-auto rounded-xl border border-muted bg-elevated p-0.5',
+              indicator: 'inset-y-0.5 rounded-md',
+              trigger: 'font-mono rounded-md px-2.5 py-1.5 text-sm tabular-nums',
+            }"
             :aria-label="t('sensor.window')"
           />
           <UButton
@@ -254,7 +252,7 @@ const failed = computed(() => status.value === 'error')
             variant="outline"
             square
             size="md"
-            class="ml-auto size-9 justify-center rounded-[10px] p-0 text-muted hover:text-default"
+            class="ml-auto size-9 justify-center rounded-lg p-0 text-muted hover:text-default"
             :ui="{ leadingIcon: 'size-4' }"
             :icon="paused ? 'i-ph-play' : 'i-ph-pause'"
             :aria-label="paused ? t('common.resume') : t('common.pause')"
@@ -277,26 +275,26 @@ const failed = computed(() => status.value === 'error')
         <div class="px-4">
           <div class="grid border-t border-muted pt-1" style="grid-template-columns: 30px 1fr 1fr 1fr">
             <div />
-            <div class="text-right text-[10px] text-dimmed">
+            <div class="text-right text-xs text-dimmed">
               {{ t('sensor.min') }}
             </div>
-            <div class="text-right text-[10px] text-dimmed">
+            <div class="text-right text-xs text-dimmed">
               {{ t('sensor.max') }}
             </div>
-            <div class="text-right text-[10px] text-dimmed">
+            <div class="text-right text-xs text-dimmed">
               {{ t('sensor.avg') }}
             </div>
             <template v-for="(label, index) in seriesLabels" :key="label">
-              <div class="num py-0.5 text-[11.5px] text-default">
+              <div class="font-mono py-0.5 text-sm tabular-nums text-default">
                 {{ label }}
               </div>
-              <div class="num py-0.5 text-right text-[11.5px] text-default">
+              <div class="font-mono py-0.5 text-right text-sm tabular-nums text-default">
                 {{ formatNumber(stats[index]?.min, locale, meta.decimals) }}
               </div>
-              <div class="num py-0.5 text-right text-[11.5px] text-default">
+              <div class="font-mono py-0.5 text-right text-sm tabular-nums text-default">
                 {{ formatNumber(stats[index]?.max, locale, meta.decimals) }}
               </div>
-              <div class="num py-0.5 text-right text-[11.5px] text-default">
+              <div class="font-mono py-0.5 text-right text-sm tabular-nums text-default">
                 {{ formatNumber(stats[index]?.avg, locale, meta.decimals) }}
               </div>
             </template>

@@ -37,7 +37,7 @@ watch(() => route.fullPath, async () => {
       {{ t('nav.skip') }}
     </a>
 
-    <div class="mx-auto flex h-dvh w-full max-w-[680px] flex-col overflow-hidden bg-default lg:border-x lg:border-muted">
+    <div class="mx-auto flex h-dvh w-full max-w-2xl flex-col overflow-hidden bg-default lg:border-x lg:border-muted">
       <NuxtRouteAnnouncer />
       <AppBar />
       <main

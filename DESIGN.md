@@ -21,41 +21,39 @@ colors:
 typography:
   display:
     fontFamily: "IBM Plex Mono, ui-monospace, monospace"
-    fontSize: "56px"
+    fontSize: "60px"
     fontWeight: 600
     lineHeight: 1
-    letterSpacing: "-0.045em"
+    letterSpacing: "-0.05em"
   headline:
     fontFamily: "IBM Plex Sans, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "15.5px"
+    fontSize: "18px"
     fontWeight: 600
     lineHeight: 1.3
-    letterSpacing: "-0.005em"
   title:
     fontFamily: "IBM Plex Sans, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "13px"
+    fontSize: "16px"
     fontWeight: 600
     lineHeight: 1.35
   body:
     fontFamily: "IBM Plex Sans, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "13px"
+    fontSize: "16px"
     fontWeight: 400
     lineHeight: 1.5
   label:
     fontFamily: "IBM Plex Sans, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "11px"
+    fontSize: "14px"
     fontWeight: 500
     lineHeight: 1.3
   data:
     fontFamily: "IBM Plex Mono, ui-monospace, monospace"
-    fontSize: "12px"
+    fontSize: "14px"
     fontWeight: 500
     lineHeight: 1.4
-    letterSpacing: "-0.01em"
     fontFeature: "tnum"
 rounded:
-  sm: "7px"
-  md: "10px"
+  sm: "6px"
+  md: "8px"
   lg: "12px"
 spacing:
   xs: "4px"
@@ -83,7 +81,7 @@ components:
   data-row:
     backgroundColor: "{colors.paper-bg}"
     textColor: "{colors.ink-dark}"
-    height: "38px"
+    height: "40px"
   readout:
     textColor: "{colors.ink-dark}"
     typography: "{typography.display}"
@@ -163,17 +161,29 @@ into a terminal.
 
 ### Hierarchy
 
-- **Display** (Plex Mono 600, 56px/1, −0.045em): the live resultant or level;
-  one per screen.
-- **Headline** (Plex Sans 600, 15.5px, −0.005em): app bar page titles.
-- **Title** (Plex Sans 600, 13px): section headings and data values.
-- **Body** (Plex Sans 400, 13px/1.5): rows, prose, descriptions; prose is
-  capped at 65ch.
-- **Label** (Plex Sans 500, 11px): field labels, group markers, captions.
-- **Data** (Plex Mono 500, 12px, tnum): every changing number, table header,
-  and unit; tabular numerals are mandatory.
+- **Display** (Plex Mono 600, 60px/1, −0.05em / `text-6xl tracking-tighter`): the
+  live resultant or level; one per screen.
+- **Headline** (Plex Sans 600, 18px / `text-lg`): app bar page titles.
+- **Title** (Plex Sans 600, 16px / `text-base`): section headings and data
+  values.
+- **Body** (Plex Sans 400, 16px/1.5 / `text-base`): rows, prose, descriptions;
+  prose is capped at `max-w-prose` (65ch).
+- **Label** (Plex Sans 500, 14px / `text-sm`): field labels, group markers,
+  captions.
+- **Data** (Plex Mono 500, 14px / `text-sm`, tnum): every changing number,
+  table header, and unit; tabular numerals are mandatory.
 
 ### Named Rules
+
+**The Standard Scale Rule.** Type, spacing, radius, and control sizes come from
+the Tailwind and Nuxt UI scales: `text-xs`/`sm`/`base`/`lg`/`xl`/`2xl`/`4xl`/`6xl`,
+`rounded-sm`/`md`/`lg`/`xl`, `size-*`, `h-*`, `min-h-*`. Prefer Nuxt UI size
+props (`size="sm|md|lg"`) before overriding. Never write custom CSS classes or
+arbitrary pixel utilities (`text-[13.5px]`, `rounded-[10px]`,
+`tracking-[-0.01em]`). The only allowed arbitrary utilities are the
+environment-derived safe-area paddings (`pt-[env(safe-area-inset-top,0px)]`),
+the framework's page-transition/motion CSS, `data-[state=…]` variants, and the
+theme color tokens (`text-app-ok|warn|danger`).
 
 **The Tabular Rule.** Any value that can change while the user watches is set
 in Plex Mono with `font-variant-numeric: tabular-nums`. Never set changing
@@ -222,7 +232,7 @@ legend/readout content.
 
 ### Buttons
 
-- **Shape:** 10px radius (`--ui-radius`).
+- **Shape:** 8px radius (`rounded-lg`).
 - **Icon button:** 36×36px, hairline border, muted icon; hover fills
   `bg-elevated` and lifts text to default.
 - **Primary action:** solid cyan (`bg-primary`) with inverted text; 36–40px
@@ -231,7 +241,7 @@ legend/readout content.
 
 ### Chips
 
-- **Style:** 999px radius, hairline border, 10.5px medium text; icon at 12px.
+- **Style:** 999px radius, hairline border, 12px medium text (`text-xs`); icon at 12px.
 - **State:** online/success uses `--app-ok`; metered/roaming uses `--app-warn`;
   offline/captive/danger uses `--app-danger`. Text always names the state.
 
@@ -240,15 +250,15 @@ legend/readout content.
 - **Corner Style:** none; rows are full-width.
 - **Background:** transparent on the page; hover `bg-elevated`.
 - **Border:** 1px hairline between rows, inset by the content padding.
-- **Height:** 38px data rows; 56px navigable sensor rows.
+- **Height:** 40px data rows (`min-h-10`); 56px navigable sensor rows (`min-h-14`).
 - **Internal Padding:** 16px horizontal; label left, value right in mono.
 
 ### Navigation
 
-- **App bar:** 54px, page title 15.5/600, optional 36px back button, theme
+- **App bar:** 56px, page title 18/600 (`text-lg`), optional 36px back button, theme
   toggle on the right; safe-area top padding.
 - **Bottom tabs:** 64px + safe-area bottom; three tabs (Home, Missing,
-  Settings); 21px icons; 11px labels; active state is cyan with a 20×2px
+  Settings); 20px icons (`size-5`); 14px labels (`text-sm`); active state is cyan with a 20×2px
   top marker and `aria-current="page"`.
 - **Detail back:** returns to the parent tab (`/` for sensors, battery,
   connection, system; `/settings` for credits and privacy).
@@ -270,7 +280,7 @@ legend/readout content.
 ### Meter ticks
 
 - **Battery:** 22 segmented ticks, 24px tall, 3px gaps; filled ticks cyan,
-  empty ticks `bg-accented`; 0%/100% bounds in mono 10px.
+  empty ticks `bg-accented`; 0%/100% bounds in mono 12px.
 - **RAM/storage:** continuous 6px bar with cyan fill and a labelled
   used/total pair above.
 
@@ -287,6 +297,8 @@ legend/readout content.
   waiting-for-data each get their own state with a retry or explanation.
 - **Do** start every control from a Nuxt UI component; override its `ui` slots
   to fit this system instead of rebuilding it.
+- **Do** build every type size, radius, and control height from the Tailwind
+  scale (`text-sm`, `rounded-lg`, `min-h-10`) and use Nuxt UI size props.
 - **Do** respect `prefers-reduced-motion`; the theme transition and page
   transitions must degrade to instant.
 - **Do** keep all strings in the five locale catalogs and format numbers,
@@ -303,7 +315,9 @@ legend/readout content.
 - **Don't** use colored `border-left`/`border-right` stripes (>1px) as accents.
 - **Don't** encode chart series or states by color alone.
 - **Don't** put tiny uppercase tracked eyebrows above sections; group labels
-  are sentence case, 11px, muted.
+  are sentence case, 14px, muted.
 - **Don't** use display type in UI labels, buttons, or data.
 - **Don't** add decorative motion; motion only conveys state change.
 - **Don't** invent status colors outside the semantic tokens.
+- **Don't** write custom CSS classes or arbitrary pixel utilities
+  (`text-[13.5px]`, `rounded-[10px]`, `tracking-[-0.01em]`); use the scale.

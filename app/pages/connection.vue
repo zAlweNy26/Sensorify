@@ -106,9 +106,9 @@ const chips = computed<Chip[]>(() => {
 })
 
 const toneClass: Record<Chip['tone'], string> = {
-  ok: 'text-[var(--app-ok)]',
-  warn: 'text-[var(--app-warn)]',
-  danger: 'text-[var(--app-danger)]',
+  ok: 'text-app-ok',
+  warn: 'text-app-warn',
+  danger: 'text-app-danger',
   muted: 'text-muted',
 }
 
@@ -244,7 +244,7 @@ onBeforeUnmount(async () => {
 
     <template v-else>
       <div class="px-4 pt-3">
-        <div class="num text-[40px] font-semibold leading-none tracking-[-0.035em] text-highlighted">
+        <div class="font-mono text-4xl font-semibold leading-none tabular-nums tracking-tight text-highlighted">
           {{ headline }}
         </div>
         <div v-if="chips.length > 0" class="mt-2.5 flex flex-wrap gap-1.5">
@@ -255,7 +255,7 @@ onBeforeUnmount(async () => {
             variant="outline"
             size="sm"
             :icon="chip.icon"
-            class="rounded-full px-2 py-0.5 text-[10.5px] font-medium ring-muted"
+            class="rounded-full px-2 py-0.5 text-xs font-medium ring-muted"
             :class="toneClass[chip.tone]"
             :ui="{ leadingIcon: 'size-3' }"
           >
@@ -273,7 +273,7 @@ onBeforeUnmount(async () => {
           :description="t('connection.permissionHint')"
           :actions="[{ label: t('common.retry'), color: 'neutral', variant: 'outline', size: 'xs', onClick: load }]"
           class="mt-3"
-          :ui="{ title: 'text-[12px] font-medium', description: 'mt-0.5 text-[11.5px]' }"
+          :ui="{ title: 'text-sm font-medium', description: 'mt-0.5 text-sm' }"
         />
       </div>
 
@@ -287,7 +287,7 @@ onBeforeUnmount(async () => {
                 <span
                   v-for="index in 4"
                   :key="index"
-                  class="w-[3px] rounded-sm"
+                  class="w-1 rounded-sm"
                   :class="index <= signalBars(wifi.signalLevel) ? 'bg-primary' : 'bg-accented'"
                   :style="{ height: `${index * 25}%` }"
                 />
@@ -313,7 +313,7 @@ onBeforeUnmount(async () => {
                 <span
                   v-for="index in 4"
                   :key="index"
-                  class="w-[3px] rounded-sm"
+                  class="w-1 rounded-sm"
                   :class="index <= signalBars(cellular.signalLevel) ? 'bg-primary' : 'bg-accented'"
                   :style="{ height: `${index * 25}%` }"
                 />
@@ -350,10 +350,10 @@ onBeforeUnmount(async () => {
           <div v-for="(sim, index) in data.sims" :key="index">
             <div class="mb-1 flex items-center gap-2 px-4">
               <UIcon name="i-ph-sim-card" class="size-4 text-muted" />
-              <span class="text-[11px] font-medium text-muted">
+              <span class="text-sm font-medium text-muted">
                 {{ t('connection.sim', { index: index + 1 }) }}
               </span>
-              <span v-if="sim.slotIndex !== undefined" class="text-[11px] text-dimmed">
+              <span v-if="sim.slotIndex !== undefined" class="text-sm text-dimmed">
                 {{ t('connection.slot', { slot: sim.slotIndex }) }}
               </span>
             </div>
@@ -366,7 +366,7 @@ onBeforeUnmount(async () => {
             </div>
           </div>
         </div>
-        <p v-else class="px-4 text-[12px] text-muted">
+        <p v-else class="px-4 text-sm text-muted">
           {{ t('connection.noSim') }}
         </p>
       </PageSection>
