@@ -1,0 +1,59 @@
+{
+  "aria": {
+    "toggle": "Cambiar",
+    "more": "Más",
+    "copy": "Copiar al portapapeles",
+    "window": {
+      "minimize": "Minimizar",
+      "maximize": "Maximizar",
+      "close": "Cerrar"
+    }
+  },
+  "theme": {
+    "light": "Modo Claro",
+    "dark": "Modo Oscuro",
+    "toggle": "@:aria.toggle tema"
+  },
+  "language": {
+    "toggle": "@:aria.toggle idioma"
+  },
+  "navigation": {
+    "search": "Buscar...",
+    "links": "Enlaces",
+    "discover": "Descubrir",
+    "recent": "Recientes",
+    "favorites": "Favoritos",
+    "playlists": "Listas de reproducción",
+    "feedback": "Comentarios",
+    "help": "Ayuda y Soporte"
+  },
+  "user": {
+    "account": "Cuenta",
+    "settings": "Configuración",
+    "appearance": "Apariencia",
+    "logout": "Cerrar sesión"
+  },
+  "dashboard": {
+    "discover": {},
+    "recent": {},
+    "favorites": {},
+    "playlists": {}
+  },
+  "system": {
+    "title": "Sistema",
+    "description": "Información de software/hardware"
+  },
+  "battery": {
+    "title": "Batería",
+    "description": "Detalles de la batería del dispositivo"
+  },
+  "connection": {
+    "title": "Conexión",
+    "description": "Detalles de la red Wi-Fi y móvil"
+  },
+  "sections": {
+    "connection": {
+      "title": "Conexión"
+    }
+  }
+}

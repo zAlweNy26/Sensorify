@@ -1,0 +1,59 @@
+{
+  "aria": {
+    "toggle": "Umschalten",
+    "more": "Mehr",
+    "copy": "In die Zwischenablage kopieren",
+    "window": {
+      "minimize": "Minimieren",
+      "maximize": "Maximieren",
+      "close": "Schließen"
+    }
+  },
+  "theme": {
+    "light": "Heller Modus",
+    "dark": "Dunkler Modus",
+    "toggle": "@:aria.toggle Thema"
+  },
+  "language": {
+    "toggle": "@:aria.toggle Sprache"
+  },
+  "navigation": {
+    "search": "Suchen...",
+    "links": "Links",
+    "discover": "Entdecken",
+    "recent": "Kürzlich",
+    "favorites": "Favoriten",
+    "playlists": "Wiedergabelisten",
+    "feedback": "Feedback",
+    "help": "Hilfe und Support"
+  },
+  "user": {
+    "account": "Konto",
+    "settings": "Einstellungen",
+    "appearance": "Aussehen",
+    "logout": "Abmelden"
+  },
+  "dashboard": {
+    "discover": {},
+    "recent": {},
+    "favorites": {},
+    "playlists": {}
+  },
+  "system": {
+    "title": "System",
+    "description": "Software-/Hardwareinformationen"
+  },
+  "battery": {
+    "title": "Schlagzeug",
+    "description": "Details zum Geräteakku"
+  },
+  "connection": {
+    "title": "Verbindung",
+    "description": "Details zu WLAN und Mobilfunknetz"
+  },
+  "sections": {
+    "connection": {
+      "title": "Verbindung"
+    }
+  }
+}

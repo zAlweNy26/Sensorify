@@ -1,0 +1,59 @@
+{
+  "aria": {
+    "toggle": "Toggle",
+    "more": "More",
+    "copy": "Copy to clipboard",
+    "window": {
+      "minimize": "Minimize",
+      "maximize": "Maximize",
+      "close": "Close"
+    }
+  },
+  "theme": {
+    "light": "Light Mode",
+    "dark": "Dark Mode",
+    "toggle": "@:aria.toggle theme"
+  },
+  "language": {
+    "toggle": "@:aria.toggle language"
+  },
+  "navigation": {
+    "search": "Search...",
+    "links": "Links",
+    "discover": "Discover",
+    "recent": "Recent",
+    "favorites": "Favorites",
+    "playlists": "Playlists",
+    "feedback": "Feedback",
+    "help": "Help & Support"
+  },
+  "user": {
+    "account": "Account",
+    "settings": "Settings",
+    "appearance": "Appearance",
+    "logout": "Logout"
+  },
+  "dashboard": {
+    "discover": {},
+    "recent": {},
+    "favorites": {},
+    "playlists": {}
+  },
+  "system": {
+    "title": "System",
+    "description": "Software/hardware information"
+  },
+  "battery": {
+    "title": "Battery",
+    "description": "Device battery details"
+  },
+  "connection": {
+    "title": "Connection",
+    "description": "Wi-Fi and mobile network details"
+  },
+  "sections": {
+    "connection": {
+      "title": "Connection"
+    }
+  }
+}

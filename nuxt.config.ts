@@ -1,0 +1,95 @@
+// https://nuxt.com/docs/api/configuration/nuxt-config
+export default defineNuxtConfig({
+  compatibilityDate: 'latest',
+
+  devtools: { enabled: true },
+
+  ssr: false,
+
+  modules: [
+    '@nuxt/eslint',
+    '@nuxt/test-utils',
+    '@nuxt/ui',
+    'nuxt-svgo',
+    '@nuxtjs/i18n',
+  ],
+
+  css: ['~/assets/main.css'],
+
+  eslint: {
+    config: {
+      standalone: false,
+    },
+  },
+
+  vite: {
+    build: {
+      target: 'es2022',
+    },
+    optimizeDeps: {
+      include: [
+        '@danyalwe/capacitor-sensors',
+        '@danyalwe/capacitor-systeminfo',
+        '@danyalwe/capacitor-battery',
+        '@danyalwe/capacitor-connection',
+        '@vue/devtools-core',
+        '@vue/devtools-kit',
+      ],
+    },
+  },
+
+  svgo: {
+    autoImportPath: '@/assets/',
+  },
+
+  i18n: {
+    experimental: {
+      typedPages: true,
+      typedOptionsAndMessages: 'default',
+    },
+    compilation: {
+      strictMessage: false,
+    },
+    locales: [
+      {
+        code: 'en',
+        language: 'en-GB',
+        name: 'English',
+        file: 'en-GB.json',
+        isCatchallLocale: true,
+      },
+      {
+        code: 'it',
+        language: 'it-IT',
+        name: 'Italiano',
+        file: 'it-IT.json',
+      },
+      {
+        code: 'es',
+        language: 'es-ES',
+        name: 'Español',
+        file: 'es-ES.json',
+      },
+      {
+        code: 'fr',
+        language: 'fr-FR',
+        name: 'Français',
+        file: 'fr-FR.json',
+      },
+      {
+        code: 'de',
+        language: 'de-DE',
+        name: 'Deutsch',
+        file: 'de-DE.json',
+      },
+    ],
+    defaultLocale: 'en',
+    strategy: 'no_prefix',
+    detectBrowserLanguage: {
+      useCookie: true,
+      cookieKey: 'i18n_redirected',
+      alwaysRedirect: true,
+      redirectOn: 'root',
+    },
+  },
+})

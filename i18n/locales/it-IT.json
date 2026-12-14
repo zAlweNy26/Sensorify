@@ -1,0 +1,136 @@
+{
+  "sensors": {
+    "accelerometer": {
+      "title": "Accelerometro",
+      "description": "Misura l'accelerazione del dispositivo"
+    },
+    "gyroscope": {
+      "title": "Giroscopio",
+      "description": "Misura la rotazione del dispositivo"
+    },
+    "magnetometer": {
+      "title": "Magnetometro",
+      "description": "Misura la forza magnetica del dispositivo"
+    },
+    "ambientLight": {
+      "title": "Luminosità",
+      "description": "Misura la luminosità dell'ambiente"
+    },
+    "pressure": {
+      "title": "Pressione",
+      "description": "Misura la pressione atmosferica"
+    },
+    "temperature": {
+      "title": "Temperatura",
+      "description": "Misura la temperatura dell'ambiente"
+    },
+    "relativeHumidity": {
+      "title": "Umidità",
+      "description": "Misura l'umidità dell'ambiente"
+    },
+    "proximity": {
+      "title": "Prossimità",
+      "description": "Misura la distanza dal dispositivo"
+    },
+    "gravity": {
+      "title": "Gravità",
+      "description": "Misura la gravità dell'ambiente"
+    },
+    "stepCounter": {
+      "title": "Contatore di passi",
+      "description": "Misura il numero di passi fatti"
+    },
+    "stepDetector": {
+      "title": "Rilevatore di passi",
+      "description": "Misura il movimento dei passi"
+    },
+    "linearAcceleration": {
+      "title": "Accelerazione lineare",
+      "description": "Misura l'accelerazione lineare del dispositivo"
+    },
+    "rotationVector": {
+      "title": "Vettore di rotazione",
+      "description": "Misura la rotazione del dispositivo"
+    },
+    "gameRotationVector": {
+      "title": "Vettore di rotazione del gioco",
+      "description": "Misura la rotazione del dispositivo nel gioco"
+    },
+    "significantMotion": {
+      "title": "Movimento significativo",
+      "description": "Misura il movimento significativo del dispositivo"
+    },
+    "geomagneticRotationVector": {
+      "title": "Vettore di rotazione geomagnetico",
+      "description": "Misura la rotazione del dispositivo utilizzando il campo magnetico"
+    },
+    "stationaryDetector": {
+      "title": "Rilevatore di posizione",
+      "description": "Misura la posizione del dispositivo"
+    },
+    "motionDetector": {
+      "title": "Rilevatore di movimento",
+      "description": "Misura il movimento del dispositivo"
+    },
+    "absoluteOrientation": {
+      "title": "Orientamento assoluto",
+      "description": "Misura l'orientamento assoluto del dispositivo"
+    },
+    "relativeOrientation": {
+      "title": "Orientamento relativo",
+      "description": "Misura l'orientamento relativo del dispositivo"
+    }
+  },
+  "sections": {
+    "index": {
+      "title": "Panoramica",
+      "description": "Panoramica dei sensori disponibili"
+    },
+    "sensor": {
+      "title": "Dettagli del sensore",
+      "description": "Dettagli del sensore selezionato",
+      "specs": {
+        "title": "Specifiche",
+        "name": "Nome",
+        "vendor": "Venditore",
+        "version": "Versione",
+        "power": "Consumo di energia",
+        "resolution": "Risoluzione"
+      }
+    },
+    "settings": {
+      "title": "Impostazioni",
+      "description": "Impostazioni dell'applicazione"
+    },
+    "missing": {
+      "title": "Sensori mancanti",
+      "description": "Sensori mancanti nel dispositivo"
+    },
+    "credits": {
+      "title": "Crediti",
+      "description": "Crediti per lo sviluppo dell'applicazione"
+    },
+    "privacy": {
+      "title": "Privacy Policy",
+      "description": "Informazioni sulla privacy dell'applicazione"
+    },
+    "connection": {
+      "title": "Connessione"
+    }
+  },
+  "label": {
+    "review": "Lascia una recensione"
+  },
+  "system": {
+    "title": "Sistema",
+    "description": "Informazioni software/hardware"
+  },
+  "battery": {
+    "title": "Batteria",
+    "description": "Dettagli sulla batteria del dispositivo"
+  },
+  "connection": {
+    "title": "Connessione",
+    "description": "Dettagli della rete Wi-Fi e mobile"
+  }
+}
