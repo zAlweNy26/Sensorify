@@ -29,6 +29,8 @@
     "@capacitor/preferences": "^9",
     "@capacitor/screen-orientation": "^9.0.2",
     "@capacitor/share": "^9.0.2",
+    "@capacitor/splash-screen": "^9.0.2",
+    "@capacitor/status-bar": "^9.0.2",
     "@capgo/capacitor-transitions": "^9.0.2",
     "@danyalwe/capacitor-battery": "^1.2.1",
     "@danyalwe/capacitor-connection": "^1.2.0",
