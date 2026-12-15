@@ -28,7 +28,7 @@ const sections = computed(() => [
     </p>
 
     <section v-for="section in sections" :key="section.title" class="mt-5">
-      <h2 class="text-base font-semibold text-highlighted">
+      <h2 class="text-base font-semibold text-primary">
         {{ section.title }}
       </h2>
       <p class="mt-1.5 text-base leading-relaxed text-muted">

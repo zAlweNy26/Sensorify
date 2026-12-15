@@ -3,6 +3,8 @@ import type { ConnectionData, SimData } from '@danyalwe/capacitor-connection'
 import { Connection } from '@danyalwe/capacitor-connection'
 
 const { t, locale } = useI18n()
+const { demoMode } = usePreferences()
+const demo = computed(() => demoMode.value || isDemoMode())
 
 const status = ref<'loading' | 'ready' | 'error'>('loading')
 const errorMessage = ref('')
@@ -179,7 +181,7 @@ async function load() {
   errorMessage.value = ''
 
   try {
-    if (isDemoMode()) {
+    if (demo.value) {
       data.value = demoConnectionData()
       permissionDenied.value = false
       status.value = 'ready'
@@ -207,7 +209,7 @@ async function load() {
 onMounted(load)
 
 onBeforeUnmount(async () => {
-  if (isDemoMode())
+  if (demo.value)
     return
 
   try {
@@ -221,7 +223,7 @@ onBeforeUnmount(async () => {
 </script>
 
 <template>
-  <div class="pb-6">
+  <div class="mx-auto w-full max-w-5xl pb-6">
     <div v-if="status === 'loading'" class="space-y-2 px-4 pt-4">
       <USkeleton class="h-10 w-32" />
       <USkeleton class="h-5 w-2/3" />
@@ -236,7 +238,7 @@ onBeforeUnmount(async () => {
       :description="errorMessage"
     >
       <template #action>
-        <UButton color="neutral" variant="outline" size="sm" @click="load">
+        <UButton color="primary" size="sm" @click="load">
           {{ t('common.retry') }}
         </UButton>
       </template>
@@ -244,7 +246,7 @@ onBeforeUnmount(async () => {
 
     <template v-else>
       <div class="px-4 pt-3">
-        <div class="font-mono text-4xl font-semibold leading-none tabular-nums tracking-tight text-highlighted">
+        <div class="font-mono text-4xl font-semibold leading-none tabular-nums tracking-tight text-primary">
           {{ headline }}
         </div>
         <div v-if="chips.length > 0" class="mt-2.5 flex flex-wrap gap-1.5">
@@ -253,11 +255,10 @@ onBeforeUnmount(async () => {
             :key="chip.label"
             color="neutral"
             variant="outline"
-            size="sm"
+            size="md"
             :icon="chip.icon"
-            class="rounded-full px-2 py-0.5 text-xs font-medium ring-muted"
+            class="rounded-full font-medium ring-muted"
             :class="toneClass[chip.tone]"
-            :ui="{ leadingIcon: 'size-3' }"
           >
             {{ chip.label }}
           </UBadge>
@@ -277,99 +278,101 @@ onBeforeUnmount(async () => {
         />
       </div>
 
-      <PageSection v-if="wifi" :title="t('connection.wifi')">
-        <div>
-          <DefRow :label="t('connection.ssid')" :value="wifi.ssid || (wifi.hidden ? t('connection.hidden') : '—')" />
-          <DefRow :label="t('connection.signal')" mono>
-            <template #value>
-              <span>{{ wifi.rssi !== undefined ? `${formatCompactNumber(wifi.rssi, locale, 0)} dBm` : '—' }}</span>
-              <span class="inline-flex h-3 items-end gap-0.5">
-                <span
-                  v-for="index in 4"
-                  :key="index"
-                  class="w-1 rounded-sm"
-                  :class="index <= signalBars(wifi.signalLevel) ? 'bg-primary' : 'bg-accented'"
-                  :style="{ height: `${index * 25}%` }"
-                />
-              </span>
-            </template>
-          </DefRow>
-          <DefRow :label="t('connection.frequency')" :value="formatFrequency(wifi.frequency ? wifi.frequency * 1e6 : undefined, locale)" mono />
-          <DefRow :label="t('connection.linkSpeed')" :value="wifi.linkSpeed !== undefined ? `${formatCompactNumber(wifi.linkSpeed, locale, 0)} Mbps` : '—'" mono />
-          <DefRow :label="t('connection.standard')" :value="wifi.standard ? wifiStandardLabel(wifi.standard) : '—'" />
-          <DefRow :label="t('connection.security')" :value="wifi.securityType ? securityLabel(wifi.securityType) : '—'" />
-          <DefRow :label="t('connection.bssid')" :value="wifi.bssid || '—'" mono />
-        </div>
-      </PageSection>
+      <div class="mt-5 grid grid-cols-1 items-start gap-x-4 gap-y-5 md:grid-cols-2">
+        <PageSection v-if="wifi" :title="t('connection.wifi')">
+          <div>
+            <DefRow :label="t('connection.ssid')" :value="wifi.ssid || (wifi.hidden ? t('connection.hidden') : '—')" />
+            <DefRow :label="t('connection.signal')" mono>
+              <template #value>
+                <span>{{ wifi.rssi !== undefined ? `${formatCompactNumber(wifi.rssi, locale, 0)} dBm` : '—' }}</span>
+                <span class="inline-flex h-3 items-end gap-0.5">
+                  <span
+                    v-for="index in 4"
+                    :key="index"
+                    class="w-1 rounded-sm"
+                    :class="index <= signalBars(wifi.signalLevel) ? 'bg-primary' : 'bg-accented'"
+                    :style="{ height: `${index * 25}%` }"
+                  />
+                </span>
+              </template>
+            </DefRow>
+            <DefRow :label="t('connection.frequency')" :value="formatFrequency(wifi.frequency ? wifi.frequency * 1e6 : undefined, locale)" mono />
+            <DefRow :label="t('connection.linkSpeed')" :value="wifi.linkSpeed !== undefined ? `${formatCompactNumber(wifi.linkSpeed, locale, 0)} Mbps` : '—'" mono />
+            <DefRow :label="t('connection.standard')" :value="wifi.standard ? wifiStandardLabel(wifi.standard) : '—'" />
+            <DefRow :label="t('connection.security')" :value="wifi.securityType ? securityLabel(wifi.securityType) : '—'" />
+            <DefRow :label="t('connection.bssid')" :value="wifi.bssid || '—'" mono />
+          </div>
+        </PageSection>
 
-      <PageSection v-if="cellular" :title="t('connection.cellular')">
-        <div>
-          <DefRow :label="t('connection.operator')" :value="cellular.operatorName || '—'" />
-          <DefRow :label="t('connection.generation')" :value="cellular.generation?.toUpperCase() ?? '—'" mono />
-          <DefRow :label="t('connection.signal')" mono>
-            <template #value>
-              <span>{{ cellular.signalDbm !== undefined ? `${formatCompactNumber(cellular.signalDbm, locale, 0)} dBm` : '—' }}</span>
-              <span class="inline-flex h-3 items-end gap-0.5">
-                <span
-                  v-for="index in 4"
-                  :key="index"
-                  class="w-1 rounded-sm"
-                  :class="index <= signalBars(cellular.signalLevel) ? 'bg-primary' : 'bg-accented'"
-                  :style="{ height: `${index * 25}%` }"
-                />
-              </span>
-            </template>
-          </DefRow>
-          <DefRow :label="t('connection.operatorCode')" :value="cellular.operatorCode || '—'" mono />
-          <DefRow :label="t('connection.country')" :value="cellular.countryIso || '—'" mono />
-        </div>
-      </PageSection>
+        <PageSection v-if="cellular" :title="t('connection.cellular')">
+          <div>
+            <DefRow :label="t('connection.operator')" :value="cellular.operatorName || '—'" />
+            <DefRow :label="t('connection.generation')" :value="cellular.generation?.toUpperCase() ?? '—'" mono />
+            <DefRow :label="t('connection.signal')" mono>
+              <template #value>
+                <span>{{ cellular.signalDbm !== undefined ? `${formatCompactNumber(cellular.signalDbm, locale, 0)} dBm` : '—' }}</span>
+                <span class="inline-flex h-3 items-end gap-0.5">
+                  <span
+                    v-for="index in 4"
+                    :key="index"
+                    class="w-1 rounded-sm"
+                    :class="index <= signalBars(cellular.signalLevel) ? 'bg-primary' : 'bg-accented'"
+                    :style="{ height: `${index * 25}%` }"
+                  />
+                </span>
+              </template>
+            </DefRow>
+            <DefRow :label="t('connection.operatorCode')" :value="cellular.operatorCode || '—'" mono />
+            <DefRow :label="t('connection.country')" :value="cellular.countryIso || '—'" mono />
+          </div>
+        </PageSection>
 
-      <PageSection v-if="link" :title="t('connection.link')">
-        <div>
-          <DefRow :label="t('connection.ipv4')" :value="ipv4.length > 0 ? ipv4.join(', ') : '—'" mono />
-          <DefRow :label="t('connection.ipv6')" :value="ipv6.length > 0 ? ipv6.join(', ') : '—'" mono />
-          <DefRow :label="t('connection.interface')" :value="link.interfaceName || '—'" mono />
-          <DefRow :label="t('connection.dns')" :value="link.dnsServers?.join(', ') || '—'" mono />
-          <DefRow :label="t('connection.mtu')" :value="link.mtu !== undefined ? `${formatCompactNumber(link.mtu, locale, 0)} B` : '—'" mono />
-          <DefRow :label="t('connection.proxy')" :value="link.proxy || '—'" mono />
-        </div>
-      </PageSection>
+        <PageSection v-if="link" :title="t('connection.link')">
+          <div>
+            <DefRow :label="t('connection.ipv4')" :value="ipv4.length > 0 ? ipv4.join(', ') : '—'" mono />
+            <DefRow :label="t('connection.ipv6')" :value="ipv6.length > 0 ? ipv6.join(', ') : '—'" mono />
+            <DefRow :label="t('connection.interface')" :value="link.interfaceName || '—'" mono />
+            <DefRow :label="t('connection.dns')" :value="link.dnsServers?.join(', ') || '—'" mono />
+            <DefRow :label="t('connection.mtu')" :value="link.mtu !== undefined ? `${formatCompactNumber(link.mtu, locale, 0)} B` : '—'" mono />
+            <DefRow :label="t('connection.proxy')" :value="link.proxy || '—'" mono />
+          </div>
+        </PageSection>
 
-      <PageSection v-if="traffic" :title="t('connection.traffic')" :aside="t('connection.sinceBoot')">
-        <div>
-          <DefRow :label="t('connection.received')" :value="formatBytes(traffic.rxBytes, locale)" mono />
-          <DefRow :label="t('connection.transmitted')" :value="formatBytes(traffic.txBytes, locale)" mono />
-          <DefRow :label="t('connection.mobileReceived')" :value="formatBytes(traffic.mobileRxBytes, locale)" mono />
-          <DefRow :label="t('connection.mobileTransmitted')" :value="formatBytes(traffic.mobileTxBytes, locale)" mono />
-        </div>
-      </PageSection>
+        <PageSection v-if="traffic" :title="t('connection.traffic')" :aside="t('connection.sinceBoot')">
+          <div>
+            <DefRow :label="t('connection.received')" :value="formatBytes(traffic.rxBytes, locale)" mono />
+            <DefRow :label="t('connection.transmitted')" :value="formatBytes(traffic.txBytes, locale)" mono />
+            <DefRow :label="t('connection.mobileReceived')" :value="formatBytes(traffic.mobileRxBytes, locale)" mono />
+            <DefRow :label="t('connection.mobileTransmitted')" :value="formatBytes(traffic.mobileTxBytes, locale)" mono />
+          </div>
+        </PageSection>
 
-      <PageSection :title="t('connection.sims')" :aside="data.sims.length > 0 ? String(data.sims.length) : undefined">
-        <div v-if="data.sims.length > 0" class="space-y-4">
-          <div v-for="(sim, index) in data.sims" :key="index">
-            <div class="mb-1 flex items-center gap-2 px-4">
-              <UIcon name="i-ph-sim-card" class="size-4 text-muted" />
-              <span class="text-sm font-medium text-muted">
-                {{ t('connection.sim', { index: index + 1 }) }}
-              </span>
-              <span v-if="sim.slotIndex !== undefined" class="text-sm text-dimmed">
-                {{ t('connection.slot', { slot: sim.slotIndex }) }}
-              </span>
-            </div>
-            <div>
-              <DefRow :label="t('connection.carrier')" :value="sim.carrierName || '—'" />
-              <DefRow :label="t('connection.operatorCode')" :value="sim.operatorCode || '—'" mono />
-              <DefRow :label="t('connection.country')" :value="sim.countryIso || '—'" mono />
-              <DefRow :label="t('connection.state')" :value="simStateLabel(sim)" />
-              <DefRow :label="t('connection.signal')" :value="sim.signalLevel !== undefined ? `${sim.signalLevel} / 4` : '—'" mono />
+        <PageSection :title="t('connection.sims')" :aside="data.sims.length > 0 ? String(data.sims.length) : undefined">
+          <div v-if="data.sims.length > 0" class="space-y-4">
+            <div v-for="(sim, index) in data.sims" :key="index">
+              <div class="mb-1 flex items-center gap-2 px-4">
+                <UIcon name="i-ph-sim-card" class="size-4 text-muted" />
+                <span class="text-sm font-medium text-muted">
+                  {{ t('connection.sim', { index: index + 1 }) }}
+                </span>
+                <span v-if="sim.slotIndex !== undefined" class="text-sm text-dimmed">
+                  {{ t('connection.slot', { slot: sim.slotIndex }) }}
+                </span>
+              </div>
+              <div>
+                <DefRow :label="t('connection.carrier')" :value="sim.carrierName || '—'" />
+                <DefRow :label="t('connection.operatorCode')" :value="sim.operatorCode || '—'" mono />
+                <DefRow :label="t('connection.country')" :value="sim.countryIso || '—'" mono />
+                <DefRow :label="t('connection.state')" :value="simStateLabel(sim)" />
+                <DefRow :label="t('connection.signal')" :value="sim.signalLevel !== undefined ? `${sim.signalLevel} / 4` : '—'" mono />
+              </div>
             </div>
           </div>
-        </div>
-        <p v-else class="px-4 text-sm text-muted">
-          {{ t('connection.noSim') }}
-        </p>
-      </PageSection>
+          <p v-else class="px-4 text-sm text-muted">
+            {{ t('connection.noSim') }}
+          </p>
+        </PageSection>
+      </div>
     </template>
   </div>
 </template>

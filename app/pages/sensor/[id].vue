@@ -12,6 +12,7 @@ if (!meta) {
 }
 
 const { t, locale } = useI18n()
+const { chartWindow, unitSystem } = usePreferences()
 const {
   status,
   error,
@@ -24,7 +25,7 @@ const {
   togglePause,
 } = useSensorStream(meta.type, meta.key)
 
-const windowMs = ref(120_000)
+const windowMs = ref<number>(chartWindow.value)
 
 const windows = computed(() => [
   { value: 30_000, label: `${formatCompactNumber(30, locale.value, 0)} ${t('units.secShort')}` },
@@ -34,7 +35,17 @@ const windows = computed(() => [
 
 const unit = computed(() => meta.unitKey
   ? t(`units.${meta.unitKey}`)
-  : meta.unit)
+  : getDisplayUnit(meta.unit, unitSystem.value))
+const usesConvertedValues = computed(() => unitSystem.value === 'imperial' && hasUnitConversion(meta.unit))
+const displayValues = computed(() => usesConvertedValues.value
+  ? values.value.map(value => convertUnitValue(value, meta.unit, unitSystem.value))
+  : values.value)
+const displaySamples = computed(() => usesConvertedValues.value
+  ? samples.value.map(sample => ({
+      ...sample,
+      values: sample.values.map(value => convertUnitValue(value, meta.unit, unitSystem.value)),
+    }))
+  : samples.value)
 const seriesLabels = computed(() => axisLabelsFor(values.value.length || meta.axes))
 const showResultantLayout = computed(() => meta.axes === 1 || meta.axes === 3)
 const gridClass = computed(() => {
@@ -52,7 +63,7 @@ const readout = computed(() => {
   if (!showResultantLayout.value)
     return null
 
-  return resultant(values.value)
+  return resultant(displayValues.value)
 })
 
 const readoutText = computed(() => formatNumber(readout.value, locale.value, meta.decimals))
@@ -85,7 +96,7 @@ const statusClass = computed(() => {
 })
 
 const windowSamples = computed(() => {
-  const all = samples.value
+  const all = displaySamples.value
   const end = all.at(-1)?.t ?? Date.now()
   return all.filter(sample => sample.t >= end - windowMs.value)
 })
@@ -100,6 +111,8 @@ const specs = computed(() => {
   const suffix = unit.value
     ? ` ${unit.value}`
     : ''
+  const resolution = convertUnitValue(data.resolution, meta.unit, unitSystem.value)
+  const maxRange = convertUnitValue(data.maxRange, meta.unit, unitSystem.value)
 
   return [
     {
@@ -116,11 +129,11 @@ const specs = computed(() => {
     },
     {
       label: t('sensor.resolution'),
-      value: `${formatCompactNumber(data.resolution, locale.value, 4)}${suffix}`,
+      value: `${formatCompactNumber(resolution, locale.value, 4)}${suffix}`,
     },
     {
       label: t('sensor.range'),
-      value: `±${formatCompactNumber(data.maxRange, locale.value, 2)}${suffix}`,
+      value: `±${formatCompactNumber(maxRange, locale.value, 2)}${suffix}`,
     },
     {
       label: t('sensor.minDelay'),
@@ -139,7 +152,7 @@ const failed = computed(() => status.value === 'error')
 </script>
 
 <template>
-  <div class="pb-6">
+  <div class="mx-auto w-full max-w-5xl pb-6">
     <div class="flex items-center justify-between px-4 pt-3">
       <span class="text-sm font-medium text-muted">{{ t(`groups.${meta.group}`) }}</span>
       <div class="flex items-center gap-2">
@@ -147,10 +160,9 @@ const failed = computed(() => status.value === 'error')
           v-if="demo"
           color="neutral"
           variant="outline"
-          size="sm"
+          size="md"
           icon="i-ph-flask"
-          class="rounded-full px-2 py-0.5 text-xs font-medium text-app-warn ring-muted"
-          :ui="{ leadingIcon: 'size-3' }"
+          class="rounded-full font-medium text-app-warn ring-muted"
         >
           {{ t('sensor.preview') }}
         </UBadge>
@@ -168,7 +180,7 @@ const failed = computed(() => status.value === 'error')
       :description="t('sensor.unavailableHint')"
     >
       <template #action>
-        <UButton to="/missing" color="neutral" variant="outline" size="sm">
+        <UButton to="/missing" color="primary" size="sm">
           {{ t('missing.title') }}
         </UButton>
       </template>
@@ -182,7 +194,7 @@ const failed = computed(() => status.value === 'error')
       :description="t('common.permissionHint')"
     >
       <template #action>
-        <UButton color="neutral" variant="outline" size="sm" @click="retry">
+        <UButton color="primary" size="sm" @click="retry">
           {{ t('common.retry') }}
         </UButton>
       </template>
@@ -196,123 +208,128 @@ const failed = computed(() => status.value === 'error')
       :description="error ?? undefined"
     >
       <template #action>
-        <UButton color="neutral" variant="outline" size="sm" @click="retry">
+        <UButton color="primary" size="sm" @click="retry">
           {{ t('common.retry') }}
         </UButton>
       </template>
     </StatePanel>
 
-    <template v-else>
-      <div class="px-4 pt-1">
-        <template v-if="showResultantLayout">
-          <div class="text-sm font-medium text-muted">
-            {{ meta.axes === 1 ? t('sensor.value') : t('sensor.resultant') }}
-          </div>
-          <div class="flex items-end gap-2">
-            <span
-              v-if="readout !== null"
-              class="font-mono text-6xl font-semibold leading-none tabular-nums tracking-tighter text-highlighted"
-            >{{ readoutText }}</span>
-            <USkeleton v-else class="h-14 w-36 rounded-md" />
-            <span v-if="unit" class="pb-2 font-mono text-base tabular-nums text-muted">{{ unit }}</span>
-          </div>
-        </template>
-
-        <div v-if="seriesLabels.length > 1" class="mt-3 grid gap-2.5" :class="gridClass">
-          <div v-for="(label, index) in seriesLabels" :key="label">
-            <div class="text-xs font-medium text-muted">
-              {{ label }}
+    <div v-else class="grid grid-cols-1 items-start gap-x-4 gap-y-5 md:grid-cols-2 lg:grid-cols-5">
+      <div class="min-w-0 lg:col-span-3">
+        <div class="px-4 pt-1">
+          <template v-if="showResultantLayout">
+            <div class="text-sm font-medium text-muted">
+              {{ meta.axes === 1 ? t('sensor.value') : t('sensor.resultant') }}
             </div>
-            <div
-              class="mt-0.5 font-mono text-lg font-medium tabular-nums"
-              :class="(values[index] ?? 0) < 0 ? 'text-muted' : 'text-default'"
-            >
-              {{ formatNumber(values[index], locale, meta.decimals) }}
+            <div class="flex items-end gap-2">
+              <span
+                v-if="readout !== null"
+                class="font-mono text-6xl font-semibold leading-none tabular-nums tracking-tighter"
+                :class="status === 'live' ? 'text-primary' : 'text-highlighted'"
+              >{{ readoutText }}</span>
+              <USkeleton v-else class="h-15 w-36 rounded-md" />
+              <span v-if="unit" class="pb-2 font-mono text-base tabular-nums text-muted">{{ unit }}</span>
+            </div>
+          </template>
+
+          <div v-if="seriesLabels.length > 1" class="mt-3 grid gap-2.5" :class="gridClass">
+            <div v-for="(label, index) in seriesLabels" :key="label">
+              <div class="text-xs font-medium text-muted">
+                {{ label }}
+              </div>
+              <div
+                class="mt-0.5 font-mono text-lg font-medium tabular-nums"
+                :class="(displayValues[index] ?? 0) < 0 ? 'text-muted' : 'text-default'"
+              >
+                {{ formatNumber(displayValues[index], locale, meta.decimals) }}
+              </div>
             </div>
           </div>
-        </div>
 
-        <div class="mt-4 flex items-center gap-2">
-          <UTabs
-            v-model="windowMs"
-            :items="windows"
-            :content="false"
-            size="sm"
-            :ui="{
-              root: 'inline-flex',
-              list: 'w-auto rounded-xl border border-muted bg-elevated p-0.5',
-              indicator: 'inset-y-0.5 rounded-md',
-              trigger: 'font-mono rounded-md px-2.5 py-1.5 text-sm tabular-nums',
-            }"
-            :aria-label="t('sensor.window')"
-          />
-          <UButton
-            type="button"
-            color="neutral"
-            variant="outline"
-            square
-            size="md"
-            class="ml-auto size-9 justify-center rounded-lg p-0 text-muted hover:text-default"
-            :ui="{ leadingIcon: 'size-4' }"
-            :icon="paused ? 'i-ph-play' : 'i-ph-pause'"
-            :aria-label="paused ? t('common.resume') : t('common.pause')"
-            @click="togglePause"
-          />
-        </div>
+          <div class="mt-4 flex items-center gap-2">
+            <UTabs
+              v-model="windowMs"
+              :items="windows"
+              :content="false"
+              size="sm"
+              :ui="{
+                root: 'inline-flex',
+                list: 'w-auto rounded-xl border border-muted bg-elevated p-0.5',
+                indicator: 'inset-y-0.5 rounded-md',
+                trigger: 'font-mono rounded-md px-2.5 py-1.5 text-sm tabular-nums',
+              }"
+              :aria-label="t('sensor.window')"
+            />
+            <UButton
+              type="button"
+              color="neutral"
+              variant="outline"
+              square
+              size="md"
+              class="ml-auto size-9 justify-center rounded-lg p-0 text-muted hover:text-default"
+              :ui="{ leadingIcon: 'size-4' }"
+              :icon="paused ? 'i-ph-play' : 'i-ph-pause'"
+              :aria-label="paused ? t('common.resume') : t('common.pause')"
+              @click="togglePause"
+            />
+          </div>
 
-        <div class="mt-3">
-          <SensorChart
-            :samples="samples"
-            :window-ms="windowMs"
-            :labels="seriesLabels"
-            :unit="unit"
-            :decimals="meta.decimals"
-          />
+          <div class="mt-3">
+            <SensorChart
+              :samples="displaySamples"
+              :window-ms="windowMs"
+              :labels="seriesLabels"
+              :unit="unit"
+              :decimals="meta.decimals"
+            />
+          </div>
         </div>
       </div>
 
-      <PageSection :title="t('sensor.stats')">
-        <div class="px-4">
-          <div class="grid border-t border-muted pt-1" style="grid-template-columns: 30px 1fr 1fr 1fr">
-            <div />
-            <div class="text-right text-xs text-dimmed">
-              {{ t('sensor.min') }}
+      <div class="flex min-w-0 flex-col gap-5 md:pt-1 lg:col-span-2">
+        <PageSection :title="t('sensor.stats')">
+          <div class="px-4">
+            <div class="grid border-t border-muted pt-1" style="grid-template-columns: 30px 1fr 1fr 1fr">
+              <div />
+              <div class="text-right text-xs text-dimmed">
+                {{ t('sensor.min') }}
+              </div>
+              <div class="text-right text-xs text-dimmed">
+                {{ t('sensor.max') }}
+              </div>
+              <div class="text-right text-xs text-dimmed">
+                {{ t('sensor.avg') }}
+              </div>
+              <template v-for="(label, index) in seriesLabels" :key="label">
+                <div class="font-mono py-0.5 text-sm tabular-nums text-default">
+                  {{ label }}
+                </div>
+                <div class="font-mono py-0.5 text-right text-sm tabular-nums text-default">
+                  {{ formatNumber(stats[index]?.min, locale, meta.decimals) }}
+                </div>
+                <div class="font-mono py-0.5 text-right text-sm tabular-nums text-default">
+                  {{ formatNumber(stats[index]?.max, locale, meta.decimals) }}
+                </div>
+                <div class="font-mono py-0.5 text-right text-sm tabular-nums text-default">
+                  {{ formatNumber(stats[index]?.avg, locale, meta.decimals) }}
+                </div>
+              </template>
             </div>
-            <div class="text-right text-xs text-dimmed">
-              {{ t('sensor.max') }}
-            </div>
-            <div class="text-right text-xs text-dimmed">
-              {{ t('sensor.avg') }}
-            </div>
-            <template v-for="(label, index) in seriesLabels" :key="label">
-              <div class="font-mono py-0.5 text-sm tabular-nums text-default">
-                {{ label }}
-              </div>
-              <div class="font-mono py-0.5 text-right text-sm tabular-nums text-default">
-                {{ formatNumber(stats[index]?.min, locale, meta.decimals) }}
-              </div>
-              <div class="font-mono py-0.5 text-right text-sm tabular-nums text-default">
-                {{ formatNumber(stats[index]?.max, locale, meta.decimals) }}
-              </div>
-              <div class="font-mono py-0.5 text-right text-sm tabular-nums text-default">
-                {{ formatNumber(stats[index]?.avg, locale, meta.decimals) }}
-              </div>
-            </template>
           </div>
-        </div>
-      </PageSection>
+        </PageSection>
 
-      <PageSection v-if="specs.length > 0" :title="t('sensor.specs')">
-        <div>
-          <DefRow
-            v-for="spec in specs"
-            :key="spec.label"
-            :label="spec.label"
-            :value="spec.value"
-            mono
-          />
-        </div>
-      </PageSection>
-    </template>
+        <PageSection v-if="specs.length > 0" :title="t('sensor.specs')">
+          <div>
+            <DefRow
+              v-for="spec in specs"
+              :key="spec.label"
+              :label="spec.label"
+              :value="spec.value"
+              mono
+            />
+          </div>
+        </PageSection>
+      </div>
+    </div>
   </div>
 </template>

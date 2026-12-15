@@ -13,14 +13,13 @@ const hasHeader = computed(() => Boolean(props.title || props.aside))
 <template>
   <UPageSection
     :ui="{
-      root: 'mt-5 first:mt-1',
-      container: 'flex flex-col gap-0 py-0 max-w-none px-0 sm:gap-0 sm:py-0 lg:flex lg:flex-col lg:gap-0 lg:py-0',
+      container: 'flex flex-col gap-0 max-w-none px-0 py-0 sm:gap-0 sm:px-0 sm:py-0 lg:flex lg:flex-col lg:gap-0 lg:px-0 lg:py-0',
       wrapper: 'gap-0',
       header: hasHeader ? 'mb-1 flex items-baseline justify-between gap-3 px-4' : 'hidden',
     }"
   >
     <template #header>
-      <h2 v-if="title" class="text-base font-semibold text-highlighted">
+      <h2 v-if="title" class="text-base font-semibold text-primary">
         {{ title }}
       </h2>
       <span v-if="aside" class="text-sm text-muted">{{ aside }}</span>

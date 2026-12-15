@@ -1,13 +1,12 @@
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { flushPromises } from '@vue/test-utils'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import AppBar from '~/components/AppBar.vue'
 import BottomTabs from '~/components/BottomTabs.vue'
 import MeterBar from '~/components/MeterBar.vue'
 import PageSection from '~/components/PageSection.vue'
 import SensorChart from '~/components/SensorChart.vue'
+import SideNav from '~/components/SideNav.vue'
 import StatePanel from '~/components/StatePanel.vue'
-import ThemeButton from '~/components/ThemeButton.vue'
 import BatteryPage from '~/pages/battery.vue'
 import ConnectionPage from '~/pages/connection.vue'
 import Settings from '~/pages/settings.vue'
@@ -130,12 +129,13 @@ describe('nuxt ui migration smoke', () => {
     expect(links[0]?.attributes('href')).toBe('/')
   })
 
-  it('centers the icon in icon-only buttons', async () => {
-    const wrapper = await mountSuspended(ThemeButton)
-    const button = wrapper.find('button')
+  it('renders SideNav with an active home link', async () => {
+    const wrapper = await mountSuspended(SideNav)
+    const links = wrapper.findAll('a')
 
-    expect(button.exists()).toBe(true)
-    expect(button.classes()).toContain('justify-center')
+    expect(links).toHaveLength(3)
+    expect(links[0]?.attributes('aria-current')).toBe('page')
+    expect(links[0]?.attributes('href')).toBe('/')
   })
 
   it('renders the settings appearance and language controls', async () => {
@@ -143,14 +143,10 @@ describe('nuxt ui migration smoke', () => {
 
     expect(wrapper.text()).toContain('Appearance')
     expect(wrapper.text()).toContain('Language')
-    expect(wrapper.findAll('[role="radiogroup"]').length).toBe(1)
-  })
-
-  it('renders the app bar through UHeader', async () => {
-    const wrapper = await mountSuspended(AppBar, { route: '/' })
-
-    expect(wrapper.find('header').exists()).toBe(true)
-    expect(wrapper.text()).toContain('Sensorify')
+    expect(wrapper.text()).toContain('Keep screen awake')
+    expect(wrapper.text()).toContain('Lock screen rotation')
+    expect(wrapper.find('[aria-label="Language"]').exists()).toBe(true)
+    expect(wrapper.find('a[href="/credits"]').exists()).toBe(false)
   })
 
   it('renders sections through UPageSection', async () => {

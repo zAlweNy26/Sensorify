@@ -1,13 +1,14 @@
 import type { PluginListenerHandle } from '@capacitor/core'
 import type { SensorInfos, SensorResult, SensorType } from '@danyalwe/capacitor-sensors'
 import { Sensors } from '@danyalwe/capacitor-sensors'
+import { SAMPLING_RATE_INTERVALS } from '~/utils/settings'
 
 export type SensorStreamStatus = 'idle' | 'waiting' | 'live' | 'paused' | 'unavailable' | 'denied' | 'error'
 
-const MAX_POINTS = 3600
-const FLUSH_MS = 100
+const MAX_POINTS = 6000
 
 export function useSensorStream(type: SensorType, key: string) {
+  const { samplingRate, demoMode } = usePreferences()
   const status = ref<SensorStreamStatus>('idle')
   const error = ref<string | null>(null)
   const values = ref<number[]>([])
@@ -22,6 +23,10 @@ export function useSensorStream(type: SensorType, key: string) {
   let pending: SensorResult | null = null
   let demoStart = 0
   let active = false
+
+  function flushMs() {
+    return SAMPLING_RATE_INTERVALS[samplingRate.value]
+  }
 
   function commit(result: SensorResult) {
     if (!active || paused.value)
@@ -51,7 +56,7 @@ export function useSensorStream(type: SensorType, key: string) {
         pending = null
         commit(result)
       }
-    }, FLUSH_MS)
+    }, flushMs())
   }
 
   function startDemo() {
@@ -67,7 +72,7 @@ export function useSensorStream(type: SensorType, key: string) {
       commit({
         values: demoSensorValues(key, (Date.now() - demoStart) / 1000),
       })
-    }, FLUSH_MS)
+    }, flushMs())
   }
 
   async function start() {
@@ -78,7 +83,7 @@ export function useSensorStream(type: SensorType, key: string) {
     status.value = 'waiting'
     error.value = null
 
-    if (isDemoMode()) {
+    if (demoMode.value || isDemoMode()) {
       startDemo()
       return
     }
@@ -99,7 +104,7 @@ export function useSensorStream(type: SensorType, key: string) {
       infos.value = initialized.infos
 
       try {
-        const permission = await Sensors.requestPermissions()
+        const permission = await Sensors.requestPermissions({ type })
         if (permission.sensors === 'denied') {
           status.value = 'denied'
           return

@@ -49,6 +49,19 @@ function legendLineStyle(index: number): Record<string, string> {
 
 const latest = computed(() => props.samples.at(-1)?.values ?? [])
 
+const legendColumns = computed(() => {
+  const count = props.labels.length
+  if (count <= 1)
+    return 1
+  if (count === 2)
+    return 2
+  if (count === 3)
+    return 3
+  if (count === 4)
+    return 2
+  return 3
+})
+
 const ariaLabel = computed(() =>
   t('sensor.chartAria', {
     series: props.labels.join(', '),
@@ -85,8 +98,7 @@ function downsample<T>(rows: T[]): T[] {
 
 const definition = computed(() => {
   const now = props.samples.at(-1)?.t ?? Date.now()
-  const firstSample = props.samples[0]?.t ?? now
-  const spanMs = Math.min(props.windowMs, Math.max(2000, now - firstSample))
+  const spanMs = props.windowMs
   const span = spanMs / 1000
   const start = now - spanMs
 
@@ -137,7 +149,7 @@ const definition = computed(() => {
     ),
     scales: {
       x: {
-        scale: () => scaleLinear().domain([-span, 0]),
+        scale: scaleLinear().domain([-span, 0]),
         grid: true,
         axis: {
           tickLabels: { fontSize: 12 },
@@ -148,7 +160,7 @@ const definition = computed(() => {
         },
       },
       y: {
-        scale: () => scaleLinear().domain([scale.min, scale.max]),
+        scale: scaleLinear().domain([scale.min, scale.max]),
         grid: { stroke: 'var(--ui-border-muted)' },
         axis: {
           tickLabels: { fontSize: 12 },
@@ -166,14 +178,18 @@ const definition = computed(() => {
 
 <template>
   <div class="rounded-xl border border-muted bg-elevated px-2.5 pb-2.5 pt-2">
-    <div class="flex flex-wrap gap-x-4 gap-y-1 px-1 pb-1.5" aria-hidden="true">
+    <div
+      class="grid gap-x-4 gap-y-1 px-1 pb-1.5"
+      :style="{ gridTemplateColumns: `repeat(${legendColumns}, minmax(0, 1fr))` }"
+      aria-hidden="true"
+    >
       <span
         v-for="(label, index) in labels"
         :key="label"
-        class="flex items-center gap-1.5 text-xs text-muted"
+        class="flex min-w-0 items-center gap-1.5 text-xs text-muted"
       >
-        <span :style="legendLineStyle(index)" />
-        <span class="font-mono tabular-nums">{{ label }} · {{ formatNumber(latest[index], locale, decimals) }}</span>
+        <span :style="legendLineStyle(index)" class="shrink-0" />
+        <span class="truncate font-mono tabular-nums">{{ label }} · {{ formatNumber(latest[index], locale, decimals) }}</span>
       </span>
     </div>
     <UChart
@@ -183,6 +199,7 @@ const definition = computed(() => {
       :aria-label="ariaLabel"
       role="img"
       class="mt-0.5"
+      :ui="{ base: 'opacity-100' }"
     />
   </div>
 </template>

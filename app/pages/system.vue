@@ -3,6 +3,8 @@ import type { RuntimeInfo, SystemInformation } from '@danyalwe/capacitor-systemi
 import { SystemInfo } from '@danyalwe/capacitor-systeminfo'
 
 const { t, locale } = useI18n()
+const { demoMode } = usePreferences()
+const demo = computed(() => demoMode.value || isDemoMode())
 
 const status = ref<'loading' | 'ready' | 'error'>('loading')
 const errorMessage = ref('')
@@ -60,7 +62,7 @@ async function load() {
   errorMessage.value = ''
 
   try {
-    if (isDemoMode()) {
+    if (demo.value) {
       infos.value = demoSystemInfo()
       runtime.value = demoRuntime()
       status.value = 'ready'
@@ -85,7 +87,7 @@ async function load() {
 onMounted(load)
 
 onBeforeUnmount(() => {
-  if (isDemoMode())
+  if (demo.value)
     return
 
   SystemInfo.stop().catch(() => {})
@@ -94,7 +96,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="pb-6">
+  <div class="mx-auto w-full max-w-5xl pb-6">
     <div v-if="status === 'loading'" class="space-y-2 px-4 pt-4">
       <USkeleton class="h-3 w-1/4" />
       <USkeleton class="h-9 w-full" />
@@ -110,13 +112,13 @@ onBeforeUnmount(() => {
       :description="errorMessage"
     >
       <template #action>
-        <UButton color="neutral" variant="outline" size="sm" @click="load">
+        <UButton color="primary" size="sm" @click="load">
           {{ t('common.retry') }}
         </UButton>
       </template>
     </StatePanel>
 
-    <template v-else-if="infos">
+    <div v-else-if="infos" class="grid grid-cols-1 items-start gap-x-4 gap-y-5 md:grid-cols-2">
       <PageSection :title="t('system.resources')">
         <div class="space-y-3.5 px-4 pt-1">
           <div>
@@ -188,20 +190,20 @@ onBeforeUnmount(() => {
         </div>
       </PageSection>
 
-      <PageSection :title="t('system.features')">
+      <PageSection :title="t('system.features')" class="md:col-span-2">
         <div class="flex flex-wrap gap-1.5 px-4 pt-1">
           <UBadge
             v-for="feature in infos.features"
             :key="feature"
             color="neutral"
             variant="outline"
-            size="sm"
-            class="rounded-full px-2 py-0.5 text-xs text-muted ring-muted"
+            size="lg"
+            class="rounded-full px-2.5 py-1 text-sm text-muted ring-muted"
           >
             {{ featureLabel(feature) }}
           </UBadge>
         </div>
       </PageSection>
-    </template>
+    </div>
   </div>
 </template>

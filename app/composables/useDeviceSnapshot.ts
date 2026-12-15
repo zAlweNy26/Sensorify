@@ -6,13 +6,15 @@ import { Connection } from '@danyalwe/capacitor-connection'
 import { SystemInfo } from '@danyalwe/capacitor-systeminfo'
 
 export function useDeviceSnapshot() {
+  const { demoMode } = usePreferences()
+  const demo = computed(() => demoMode.value || isDemoMode())
   const battery = ref<BatteryData>()
   const network = ref<ConnectionData>()
   const runtime = ref<RuntimeInfo>()
   const system = ref<SystemInformation>()
 
   onMounted(() => {
-    if (isDemoMode()) {
+    if (demo.value) {
       battery.value = demoBatteryData()
       network.value = demoConnectionData()
       runtime.value = demoRuntime()
@@ -42,6 +44,9 @@ export function useDeviceSnapshot() {
   })
 
   onBeforeUnmount(() => {
+    if (demo.value)
+      return
+
     Battery.stop().catch(() => {})
     Battery.removeAllListeners().catch(() => {})
     Connection.stop().catch(() => {})

@@ -2,20 +2,20 @@
 name: Sensorify
 description: A precise handheld instrument for the sensors inside your phone.
 colors:
-  signal-cyan: "oklch(0.53 0.105 214)"
-  signal-cyan-bright: "oklch(0.78 0.115 210)"
+  signal-green: "oklch(0.809 0.217 151.2)"
+  signal-green-deep: "oklch(0.505 0.14 151)"
   ember-amber: "oklch(0.84 0.16 85)"
-  graphite-bg: "oklch(0.16 0.006 250)"
-  graphite-surface: "oklch(0.20 0.008 250)"
-  graphite-line: "oklch(0.255 0.01 250)"
-  ink-bright: "oklch(0.96 0.003 240)"
-  ink-muted: "oklch(0.74 0.01 240)"
-  paper-bg: "oklch(0.968 0.004 230)"
-  paper-surface: "oklch(0.995 0.002 230)"
-  paper-line: "oklch(0.885 0.007 230)"
-  ink-dark: "oklch(0.2 0.014 250)"
-  ink-dark-muted: "oklch(0.47 0.01 240)"
-  state-ok: "oklch(0.5 0.11 165)"
+  graphite-bg: "oklch(0.16 0.006 155)"
+  graphite-surface: "oklch(0.20 0.008 155)"
+  graphite-line: "oklch(0.255 0.01 155)"
+  ink-bright: "oklch(0.97 0.003 155)"
+  ink-muted: "oklch(0.74 0.01 155)"
+  paper-bg: "oklch(0.968 0.004 155)"
+  paper-surface: "oklch(0.995 0.002 155)"
+  paper-line: "oklch(0.885 0.007 155)"
+  ink-dark: "oklch(0.2 0.014 157)"
+  ink-dark-muted: "oklch(0.47 0.01 155)"
+  state-ok: "oklch(0.5 0.12 155)"
   state-warn: "oklch(0.55 0.13 70)"
   state-danger: "oklch(0.52 0.17 25)"
 typography:
@@ -71,8 +71,8 @@ components:
   icon-button-hover:
     backgroundColor: "{colors.paper-surface}"
   segment-active:
-    backgroundColor: "{colors.paper-bg}"
-    textColor: "{colors.signal-cyan}"
+    backgroundColor: "{colors.signal-green-deep}"
+    textColor: "{colors.paper-surface}"
     rounded: "{rounded.sm}"
   chip:
     backgroundColor: "{colors.paper-surface}"
@@ -86,7 +86,7 @@ components:
     textColor: "{colors.ink-dark}"
     typography: "{typography.display}"
   nav-active:
-    textColor: "{colors.signal-cyan}"
+    textColor: "{colors.signal-green-deep}"
     height: "64px"
 ---
 
@@ -109,22 +109,26 @@ monospace JSON), corporate SaaS sheen, and neon-on-black hacker styling.
 
 **Key Characteristics:**
 
-- Cyan is signal; amber is state; everything else is graphite or paper.
+- Green is signal; amber is state; everything else is graphite or paper.
 - Numbers are always mono and tabular; units always explicit.
 - Rows and hairlines carry structure; cards are the exception, not the layout.
 - Flat by default; depth comes from tonal steps, not shadows.
-- Mobile-first shell: app bar + bottom tabs, safe-area aware.
+- Adaptive shell: bottom tabs on portrait phones, a left navigation rail on
+  landscape and wide layouts; full-bleed across the viewport and safe-area aware.
 
 ## 2. Colors
 
-One signal color carries the entire interface, with a warm state color held
+One brand green carries the entire interface, with a warm state color held
 back for charging and warnings.
 
 ### Primary
 
-- **Signal Cyan** (oklch(0.53 0.105 214), bright oklch(0.78 0.115 210)): live
-  state, active tab, selection, primary actions. In light mode it is dark
-  enough for AA text (4.6:1); in dark mode the bright step sits on graphite.
+- **Signal Green** (bright `#00E673` / oklch(0.809 0.217 151.2); deep
+  oklch(0.505 0.14 151)): the original Sensorify green, carried by live state,
+  active tab and segment selection, section headings, live readouts, sensor
+  icon tiles, progress fills, and primary actions. Light mode uses the deep
+  step (the original dark green tuned slightly deeper for AA: 4.98:1 on paper);
+  dark mode uses the bright original green on graphite (11.6:1).
 
 ### Secondary
 
@@ -133,17 +137,22 @@ back for charging and warnings.
 
 ### Neutral
 
-- **Graphite** (bg oklch(0.16 0.006 250), surface oklch(0.20 0.008 250), line
-  oklch(0.255 0.01 250)): dark-theme canvas, elevated modules, hairlines.
-- **Cool Paper** (bg oklch(0.968 0.004 230), surface oklch(0.995 0.002 230),
-  line oklch(0.885 0.007 230)): light-theme canvas and modules.
+- **Graphite** (bg oklch(0.16 0.006 155), surface oklch(0.20 0.008 155), line
+  oklch(0.255 0.01 155)): dark-theme canvas, elevated modules, hairlines.
+- **Cool Paper** (bg oklch(0.968 0.004 155), surface oklch(0.995 0.002 155),
+  line oklch(0.885 0.007 155)): light-theme canvas and modules.
 - **Ink** (highlighted oklch(0.97/0.20), default oklch(0.92/0.28), muted
   oklch(0.74/0.47)): a four-step text ramp per theme.
+- Neutrals are tinted a few points toward the green hue (155) so surfaces sit
+  with the brand instead of reading as generic cool gray.
 
 ### Named Rules
 
-**The One Signal Rule.** Cyan appears on ≤10% of any screen. If a second
-element competes for it, the second element is wrong.
+**The Brand Green Rule.** Green marks what is live, selected, or primary:
+section headings, the display readout, active tab and segment, sensor icon
+tiles, progress fills, and primary actions. One brand green per theme: deep on
+paper, bright original green on graphite. Status amber and danger red stay out
+of that lane.
 
 **The No Color-Only Data Rule.** Chart series are distinguished by dash
 pattern and a direct label as well as hue; status always carries a word or
@@ -235,9 +244,9 @@ legend/readout content.
 - **Shape:** 8px radius (`rounded-lg`).
 - **Icon button:** 36×36px, hairline border, muted icon; hover fills
   `bg-elevated` and lifts text to default.
-- **Primary action:** solid cyan (`bg-primary`) with inverted text; 36–40px
+- **Primary action:** solid green (`bg-primary`) with inverted text; 36–40px
   height, 12px horizontal padding.
-- **Focus:** 2px cyan outline with 2px offset, always visible for keyboard.
+- **Focus:** 2px green outline with 2px offset, always visible for keyboard.
 
 ### Chips
 
@@ -257,11 +266,21 @@ legend/readout content.
 
 - **App bar:** 56px, page title 18/600 (`text-lg`), optional 36px back button, theme
   toggle on the right; safe-area top padding.
-- **Bottom tabs:** 64px + safe-area bottom; three tabs (Home, Missing,
-  Settings); 20px icons (`size-5`); 14px labels (`text-sm`); active state is cyan with a 20×2px
-  top marker and `aria-current="page"`.
+- **Bottom tabs:** 64px + safe-area bottom, shown on portrait phones; three tabs
+  (Home, Missing, Settings); 20px icons (`size-5`); 14px labels (`text-sm`);
+  active state is green with a 20×2px top marker and `aria-current="page"`.
+- **Side rail:** 112px (`w-28`), `bg-elevated` with a right hairline, shown in
+  landscape or at `md` and wider; three 80px items stacked vertically with 20px
+  icons, 12px labels, and a green 2×20px inline-start marker on the active item.
+- **Adaptive content:** the shell always fills the viewport with `bg-default` and
+  never letterboxes. Page content is capped at `max-w-5xl` inside the main area
+  and switches to multi-column grids at `md` and wider (Home: status summary +
+  sensor list; Sensor/Battery: live readout + stats/specs; Connection/System:
+  paired sections; Settings: Display spanning two rows beside Sensors/About).
+  Definition rows wrap their value below the label rather than truncating it
+  when a column narrows or a translation is long.
 - **Detail back:** returns to the parent tab (`/` for sensors, battery,
-  connection, system; `/settings` for credits and privacy).
+  connection, system; `/settings` for privacy).
 
 ### Signature: Instrument chart
 
@@ -279,9 +298,9 @@ legend/readout content.
 
 ### Meter ticks
 
-- **Battery:** 22 segmented ticks, 24px tall, 3px gaps; filled ticks cyan,
+- **Battery:** 22 segmented ticks, 24px tall, 3px gaps; filled ticks green,
   empty ticks `bg-accented`; 0%/100% bounds in mono 12px.
-- **RAM/storage:** continuous 6px bar with cyan fill and a labelled
+- **RAM/storage:** continuous 6px bar with green fill and a labelled
   used/total pair above.
 
 ## 6. Do's and Don'ts
@@ -290,8 +309,11 @@ legend/readout content.
 
 - **Do** set every changing number in IBM Plex Mono with tabular numerals and
   an explicit unit.
-- **Do** use cyan for live state, active selection, and primary actions only;
-  keep it under ~10% of the screen.
+- **Do** use green for live state, live readouts, section headings, active
+  selection, sensor icon tiles, and primary actions; keep amber and danger red
+  for state only.
+- **Do** keep the deep green step on light surfaces and the bright original
+  `#00E673` in dark mode; never set bright green text on light paper.
 - **Do** structure screens with hairline-separated rows and 16px gutters.
 - **Do** make availability explicit: permission denied, sensor absent, and
   waiting-for-data each get their own state with a retry or explanation.
@@ -321,3 +343,5 @@ legend/readout content.
 - **Don't** invent status colors outside the semantic tokens.
 - **Don't** write custom CSS classes or arbitrary pixel utilities
   (`text-[13.5px]`, `rounded-[10px]`, `tracking-[-0.01em]`); use the scale.
+- **Don't** use the bright `#00E673` as text or a UI fill on light surfaces;
+  use the deep primary step there.

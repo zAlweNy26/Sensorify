@@ -6,7 +6,8 @@ const { t } = useI18n()
 const status = ref<'loading' | 'ready' | 'error'>('loading')
 const errorMessage = ref('')
 const missing = ref<SensorMeta[]>([])
-const demo = isDemoMode()
+const { demoMode } = usePreferences()
+const demo = computed(() => demoMode.value || isDemoMode())
 
 async function load() {
   status.value = 'loading'
@@ -14,7 +15,7 @@ async function load() {
 
   try {
     const types = new Set<SensorType>(
-      demo
+      demo.value
         ? demoAvailableTypes()
         : (await Sensors.getAvailableSensors()).sensors,
     )
@@ -33,8 +34,8 @@ onMounted(load)
 </script>
 
 <template>
-  <div class="pb-6">
-    <p class="px-4 pt-4 text-base leading-relaxed text-muted">
+  <div class="mx-auto w-full max-w-5xl p-2 lg:p-4">
+    <p class="max-w-prose p-2 text-base leading-relaxed text-muted">
       {{ t('missing.description') }}
     </p>
 
@@ -56,7 +57,7 @@ onMounted(load)
       :description="errorMessage"
     >
       <template #action>
-        <UButton color="neutral" variant="outline" size="sm" @click="load">
+        <UButton color="primary" size="sm" @click="load">
           {{ t('common.retry') }}
         </UButton>
       </template>
@@ -70,34 +71,36 @@ onMounted(load)
       :description="t('missing.allAvailableHint')"
     />
 
-    <PageSection v-else :title="t('missing.title')" :aside="`${missing.length}`">
-      <div>
-        <div
-          v-for="sensor in missing"
-          :key="sensor.key"
-          class="flex min-h-14 items-center gap-3 border-b border-muted px-4 last:border-b-0"
-        >
-          <span class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-muted text-dimmed">
-            <UIcon :name="sensor.icon" class="size-4" />
-          </span>
-          <span class="min-w-0 flex-1">
-            <span class="block truncate text-base font-medium text-default">
-              {{ t(`sensors.${sensor.key}.title`) }}
-            </span>
-            <span class="mt-0.5 block truncate text-sm text-muted">
-              {{ t(`sensors.${sensor.key}.description`) }}
-            </span>
-          </span>
-          <UBadge
-            color="neutral"
-            variant="outline"
-            size="sm"
-            class="shrink-0 rounded-full px-2 py-0.5 text-xs text-dimmed ring-muted"
+    <div v-else class="mt-5">
+      <PageSection :title="t('missing.title')" :aside="`${missing.length}`">
+        <div class="grid grid-cols-1 gap-x-4 lg:grid-cols-2">
+          <div
+            v-for="sensor in missing"
+            :key="sensor.key"
+            class="flex min-h-14 items-center gap-3 border-t border-muted px-4"
           >
-            {{ t('missing.unavailable') }}
-          </UBadge>
+            <span class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-muted text-dimmed">
+              <UIcon :name="sensor.icon" class="size-4" />
+            </span>
+            <span class="min-w-0 flex-1">
+              <span class="block truncate text-base font-medium text-default">
+                {{ t(`sensors.${sensor.key}.title`) }}
+              </span>
+              <span class="mt-0.5 line-clamp-2 text-sm text-muted">
+                {{ t(`sensors.${sensor.key}.description`) }}
+              </span>
+            </span>
+            <UBadge
+              color="neutral"
+              variant="outline"
+              size="md"
+              class="shrink-0 rounded-full text-dimmed ring-muted"
+            >
+              {{ t('missing.unavailable') }}
+            </UBadge>
+          </div>
         </div>
-      </div>
-    </PageSection>
+      </PageSection>
+    </div>
   </div>
 </template>

@@ -8,6 +8,12 @@ export default defineNuxtConfig({
 
   ssr: false,
 
+  vue: {
+    compilerOptions: {
+      isCustomElement: tag => tag.startsWith('cap-'),
+    },
+  },
+
   modules: [
     '@nuxt/eslint',
     '@nuxt/test-utils',
@@ -65,6 +71,10 @@ export default defineNuxtConfig({
     autoImportPath: '@/assets/',
   },
 
+  colorMode: {
+    storage: 'sessionStorage',
+  },
+
   i18n: {
     experimental: {
       typedPages: true,
@@ -108,11 +118,6 @@ export default defineNuxtConfig({
     ],
     defaultLocale: 'en',
     strategy: 'no_prefix',
-    detectBrowserLanguage: {
-      useCookie: true,
-      cookieKey: 'i18n_redirected',
-      alwaysRedirect: true,
-      redirectOn: 'root',
-    },
+    detectBrowserLanguage: false,
   },
 })

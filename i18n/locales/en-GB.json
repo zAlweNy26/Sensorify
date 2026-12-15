@@ -53,95 +53,95 @@
   "sensors": {
     "accelerometer": {
       "title": "Accelerometer",
-      "description": "Acceleration on three axes"
+      "description": "Acceleration on X, Y, Z, including gravity"
     },
     "gyroscope": {
       "title": "Gyroscope",
-      "description": "Rotation rate on three axes"
+      "description": "Rotation rate around X, Y, Z in rad/s"
     },
     "linearAcceleration": {
       "title": "Linear acceleration",
-      "description": "Acceleration without gravity"
+      "description": "Acceleration from movement only, gravity removed"
     },
     "gravity": {
       "title": "Gravity",
-      "description": "Gravity vector on three axes"
+      "description": "Gravity vector on X, Y, Z in m/s²"
     },
     "rotationVector": {
       "title": "Rotation vector",
-      "description": "Device orientation as a quaternion"
+      "description": "Orientation as a quaternion, fused from gyroscope and magnetometer"
     },
     "gameRotationVector": {
       "title": "Game rotation vector",
-      "description": "Orientation without the magnetometer"
+      "description": "Orientation as a quaternion, without magnetic heading"
     },
     "geomagneticRotationVector": {
       "title": "Geomagnetic rotation",
-      "description": "Orientation from the magnetic field"
+      "description": "Orientation as a quaternion from magnetic field and accelerometer"
     },
     "magnetometer": {
       "title": "Magnetometer",
-      "description": "Magnetic field on three axes"
+      "description": "Magnetic field strength on X, Y, Z in µT"
     },
     "proximity": {
       "title": "Proximity",
-      "description": "Distance to the nearest object"
+      "description": "Distance to the nearest object in front of the device"
     },
     "absoluteOrientation": {
       "title": "Absolute orientation",
-      "description": "Orientation relative to the Earth"
+      "description": "Orientation relative to Earth's magnetic north and gravity"
     },
     "relativeOrientation": {
       "title": "Relative orientation",
-      "description": "Orientation relative to the device"
+      "description": "Orientation relative to the device's starting pose"
     },
     "ambientLight": {
       "title": "Ambient light",
-      "description": "Illuminance in lux"
+      "description": "Illuminance of surrounding light in lux"
     },
     "temperature": {
       "title": "Temperature",
-      "description": "Ambient temperature"
+      "description": "Ambient temperature in °C"
     },
     "pressure": {
       "title": "Pressure",
-      "description": "Atmospheric pressure"
+      "description": "Atmospheric pressure in hPa"
     },
     "relativeHumidity": {
       "title": "Humidity",
-      "description": "Relative humidity"
+      "description": "Relative humidity of the air in %"
     },
     "stepCounter": {
       "title": "Step counter",
-      "description": "Steps taken since boot"
+      "description": "Total steps taken since boot"
     },
     "stepDetector": {
       "title": "Step detector",
-      "description": "One event per step"
+      "description": "Fires an event each time a step is detected"
     },
     "significantMotion": {
       "title": "Significant motion",
-      "description": "Triggered when movement starts"
+      "description": "One-shot trigger when the device starts moving"
     },
     "motionDetector": {
       "title": "Motion detector",
-      "description": "Detects device movement"
+      "description": "Signals when the device is moving, without counting steps"
     },
     "stationaryDetector": {
       "title": "Stationary detector",
-      "description": "Detects when the device is still"
+      "description": "Signals when the device is still"
     },
     "heartRate": {
       "title": "Heart rate",
-      "description": "Heart rate in beats per minute"
+      "description": "Heart rate in beats per minute (bpm)"
     },
     "heartBeat": {
       "title": "Heart beat",
-      "description": "One event per heartbeat"
+      "description": "Fires an event for each detected heartbeat"
     },
     "pose6Dof": {
       "title": "Pose 6DOF",
-      "description": "Position and orientation in space"
+      "description": "Position and orientation in space across six degrees of freedom"
     }
   },
   "sensor": {
@@ -324,27 +324,35 @@
   },
   "settings": {
     "title": "Settings",
+    "display": "Display",
     "appearance": "Appearance",
     "system": "System",
     "light": "Light",
     "dark": "Dark",
     "language": "Language",
+    "units": "Measurement units",
+    "metric": "Metric",
+    "imperial": "Imperial",
+    "keepAwake": "Keep screen awake",
+    "keepAwakeHint": "Prevent the screen from turning off while using the app.",
+    "lockOrientation": "Lock screen rotation",
+    "lockOrientationHint": "Keep the screen in the orientation it had when this setting was enabled.",
+    "sensors": "Sensors",
+    "chartWindow": "Default chart window",
+    "chartWindowHint": "Starting range on sensor charts.",
+    "samplingRate": "Sampling rate",
+    "samplingFast": "Fast",
+    "samplingBalanced": "Balanced",
+    "samplingSaver": "Saver",
+    "samplingFastHint": "Smoother traces, higher battery use",
+    "samplingBalancedHint": "Balanced detail and battery use",
+    "samplingSaverHint": "Lower battery use",
     "about": "About",
     "version": "Version",
     "review": "Rate Sensorify",
-    "credits": "Credits",
+    "demoMode": "Demo mode",
+    "demoModeHint": "Use simulated sensor and device data.",
     "privacy": "Privacy policy"
-  },
-  "credits": {
-    "title": "Credits",
-    "tagline": "A precise instrument for the sensors inside your phone.",
-    "builtWith": "Built with",
-    "plugins": "Capacitor plugins",
-    "pluginsNote": "Native sensor access is provided by Danyalwe's Capacitor plugins.",
-    "author": "Author",
-    "authorNote": "Designed and developed by Danyalwe.",
-    "thanks": "Thanks",
-    "thanksNote": "Thanks to the Nuxt, Capacitor, and open-source communities."
   },
   "privacy": {
     "title": "Privacy policy",

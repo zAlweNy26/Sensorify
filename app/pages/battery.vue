@@ -3,6 +3,8 @@ import type { BatteryData, BatteryInfo } from '@danyalwe/capacitor-battery'
 import { Battery } from '@danyalwe/capacitor-battery'
 
 const { t, locale } = useI18n()
+const { unitSystem, demoMode } = usePreferences()
+const demo = computed(() => demoMode.value || isDemoMode())
 
 const status = ref<'loading' | 'ready' | 'error'>('loading')
 const errorMessage = ref('')
@@ -52,10 +54,14 @@ const metrics = computed(() => [
 ])
 
 function metric(value: number | undefined, decimals: number, unit: string) {
-  const valid = value !== undefined && Number.isFinite(value)
+  const converted = value !== undefined && Number.isFinite(value)
+    ? convertUnitValue(value, unit, unitSystem.value)
+    : null
   return {
-    text: formatNumber(valid ? value : null, locale.value, decimals),
-    unit: valid ? unit : '',
+    text: formatNumber(converted, locale.value, decimals),
+    unit: converted === null
+      ? ''
+      : getDisplayUnit(unit, unitSystem.value),
   }
 }
 
@@ -106,7 +112,7 @@ async function load() {
   errorMessage.value = ''
 
   try {
-    if (isDemoMode()) {
+    if (demo.value) {
       infos.value = demoBatteryInfos()
       data.value = demoBatteryData()
       status.value = 'ready'
@@ -131,7 +137,7 @@ async function load() {
 onMounted(load)
 
 onBeforeUnmount(() => {
-  if (isDemoMode())
+  if (demo.value)
     return
 
   Battery.stop().catch(() => {})
@@ -140,7 +146,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="pb-6">
+  <div class="mx-auto w-full max-w-5xl pb-6">
     <div v-if="status === 'loading'" class="space-y-2 px-4 pt-4">
       <USkeleton class="h-14 w-32" />
       <USkeleton class="h-6 w-full" />
@@ -155,7 +161,7 @@ onBeforeUnmount(() => {
       :description="errorMessage"
     >
       <template #action>
-        <UButton color="neutral" variant="outline" size="sm" @click="load">
+        <UButton color="primary" size="sm" @click="load">
           {{ t('common.retry') }}
         </UButton>
       </template>
@@ -168,71 +174,75 @@ onBeforeUnmount(() => {
       :description="t('battery.noBatteryHint')"
     />
 
-    <template v-else>
-      <div class="px-4 pt-3">
-        <div class="flex items-end gap-3">
-          <div class="flex items-baseline gap-0.5 font-mono text-6xl font-semibold leading-none tabular-nums tracking-tighter text-highlighted">
-            {{ formatCompactNumber(level ?? 0, locale, 0) }}
-            <span class="text-2xl font-medium tracking-tight text-muted">%</span>
+    <div v-else class="grid grid-cols-1 items-start gap-x-4 gap-y-5 md:grid-cols-2">
+      <div class="min-w-0">
+        <div class="px-4 pt-3">
+          <div class="flex items-end gap-3">
+            <div class="flex items-baseline gap-0.5 font-mono text-6xl font-semibold leading-none tabular-nums tracking-tighter text-primary">
+              {{ formatCompactNumber(level ?? 0, locale, 0) }}
+              <span class="text-2xl font-medium tracking-tight text-muted">%</span>
+            </div>
+            <div class="flex items-center gap-1.5 pb-2 text-sm text-muted">
+              <UIcon
+                v-if="data?.isCharging"
+                name="i-ph-lightning-fill"
+                class="size-4 text-app-warn"
+              />
+              <span>{{ stateLine || '—' }}</span>
+            </div>
           </div>
-          <div class="flex items-center gap-1.5 pb-2 text-sm text-muted">
-            <UIcon
-              v-if="data?.isCharging"
-              name="i-ph-lightning-fill"
-              class="size-4 text-app-warn"
-            />
-            <span>{{ stateLine || '—' }}</span>
+
+          <MeterTicks
+            class="mt-3.5"
+            :value="level ?? 0"
+            :label="t('battery.level')"
+          />
+          <div class="mt-1.5 flex justify-between">
+            <span class="font-mono text-xs tabular-nums text-dimmed">{{ formatCompactNumber(0, locale, 0) }}%</span>
+            <span class="font-mono text-xs tabular-nums text-dimmed">{{ formatCompactNumber(100, locale, 0) }}%</span>
           </div>
         </div>
 
-        <MeterTicks
-          class="mt-3.5"
-          :value="level ?? 0"
-          :label="t('battery.level')"
-        />
-        <div class="mt-1.5 flex justify-between">
-          <span class="font-mono text-xs tabular-nums text-dimmed">{{ formatCompactNumber(0, locale, 0) }}%</span>
-          <span class="font-mono text-xs tabular-nums text-dimmed">{{ formatCompactNumber(100, locale, 0) }}%</span>
+        <div class="mx-4 mt-3.5 grid grid-cols-2 overflow-hidden rounded-xl border border-muted bg-elevated">
+          <div
+            v-for="(item, index) in metrics"
+            :key="item.label"
+            class="px-3.5 py-3"
+            :class="[
+              index % 2 === 0 ? 'border-r border-muted' : '',
+              index >= 2 ? 'border-t border-muted' : '',
+            ]"
+          >
+            <div class="text-xs font-medium text-muted">
+              {{ item.label }}
+            </div>
+            <div class="mt-0.5 flex items-baseline gap-1">
+              <span class="font-mono text-xl font-medium tabular-nums text-highlighted">{{ item.text }}</span>
+              <span v-if="item.unit" class="text-xs text-muted">{{ item.unit }}</span>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div class="mx-4 mt-3.5 grid grid-cols-2 overflow-hidden rounded-xl border border-muted bg-elevated">
-        <div
-          v-for="(item, index) in metrics"
-          :key="item.label"
-          class="px-3.5 py-3"
-          :class="[
-            index % 2 === 0 ? 'border-r border-muted' : '',
-            index >= 2 ? 'border-t border-muted' : '',
-          ]"
-        >
-          <div class="text-xs font-medium text-muted">
-            {{ item.label }}
+      <div class="flex min-w-0 flex-col gap-5 md:pt-3">
+        <PageSection :title="t('battery.status')">
+          <div>
+            <DefRow :label="t('battery.healthLabel')" :value="data?.health ? batteryHealthLabel(data.health) : '—'" />
+            <DefRow :label="t('battery.stateLabel')" :value="data?.status ? batteryStateLabel(data.status) : '—'" />
+            <DefRow :label="t('battery.chargeMode')" :value="data?.chargeMode ? chargeModeLabel(data.chargeMode) : '—'" />
+            <DefRow :label="t('battery.chargingTime')" :value="formatMinutes(data?.chargingTime) ?? '—'" mono />
+            <DefRow :label="t('battery.dischargingTime')" :value="formatMinutes(data?.dischargingTime) ?? '—'" mono />
           </div>
-          <div class="mt-0.5 flex items-baseline gap-1">
-            <span class="font-mono text-xl font-medium tabular-nums text-highlighted">{{ item.text }}</span>
-            <span v-if="item.unit" class="text-xs text-muted">{{ item.unit }}</span>
+        </PageSection>
+
+        <PageSection :title="t('battery.batteryInfo')">
+          <div>
+            <DefRow :label="t('battery.designCapacity')" :value="infos?.totalCapacity ? `${formatCompactNumber(infos.totalCapacity, locale, 0)} mAh` : '—'" mono />
+            <DefRow :label="t('battery.currentCapacity')" :value="data?.currentCapacity ? `${formatCompactNumber(data.currentCapacity, locale, 0)} mAh` : '—'" mono />
+            <DefRow :label="t('battery.technology')" :value="cleanValue(infos?.technology)" />
           </div>
-        </div>
+        </PageSection>
       </div>
-
-      <PageSection :title="t('battery.status')">
-        <div>
-          <DefRow :label="t('battery.healthLabel')" :value="data?.health ? batteryHealthLabel(data.health) : '—'" />
-          <DefRow :label="t('battery.stateLabel')" :value="data?.status ? batteryStateLabel(data.status) : '—'" />
-          <DefRow :label="t('battery.chargeMode')" :value="data?.chargeMode ? chargeModeLabel(data.chargeMode) : '—'" />
-          <DefRow :label="t('battery.chargingTime')" :value="formatMinutes(data?.chargingTime) ?? '—'" mono />
-          <DefRow :label="t('battery.dischargingTime')" :value="formatMinutes(data?.dischargingTime) ?? '—'" mono />
-        </div>
-      </PageSection>
-
-      <PageSection :title="t('battery.batteryInfo')">
-        <div>
-          <DefRow :label="t('battery.designCapacity')" :value="infos?.totalCapacity ? `${formatCompactNumber(infos.totalCapacity, locale, 0)} mAh` : '—'" mono />
-          <DefRow :label="t('battery.currentCapacity')" :value="data?.currentCapacity ? `${formatCompactNumber(data.currentCapacity, locale, 0)} mAh` : '—'" mono />
-          <DefRow :label="t('battery.technology')" :value="cleanValue(infos?.technology)" />
-        </div>
-      </PageSection>
-    </template>
+    </div>
   </div>
 </template>

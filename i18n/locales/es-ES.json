@@ -53,95 +53,95 @@
   "sensors": {
     "accelerometer": {
       "title": "Acelerómetro",
-      "description": "Aceleración en tres ejes"
+      "description": "Aceleración en X, Y y Z, incluida la gravedad"
     },
     "gyroscope": {
       "title": "Giroscopio",
-      "description": "Velocidad de rotación en tres ejes"
+      "description": "Velocidad de rotación alrededor de X, Y y Z en rad/s"
     },
     "linearAcceleration": {
       "title": "Aceleración lineal",
-      "description": "Aceleración sin gravedad"
+      "description": "Aceleración solo por movimiento, sin gravedad"
     },
     "gravity": {
       "title": "Gravedad",
-      "description": "Vector de gravedad en tres ejes"
+      "description": "Vector de gravedad en X, Y y Z en m/s²"
     },
     "rotationVector": {
       "title": "Vector de rotación",
-      "description": "Orientación como cuaternión"
+      "description": "Orientación como cuaternión, fusionada de giroscopio y magnetómetro"
     },
     "gameRotationVector": {
       "title": "Vector de rotación de juego",
-      "description": "Orientación sin magnetómetro"
+      "description": "Orientación como cuaternión, sin rumbo magnético"
     },
     "geomagneticRotationVector": {
       "title": "Rotación geomagnética",
-      "description": "Orientación del campo magnético"
+      "description": "Orientación como cuaternión a partir del campo magnético y el acelerómetro"
     },
     "magnetometer": {
       "title": "Magnetómetro",
-      "description": "Campo magnético en tres ejes"
+      "description": "Intensidad del campo magnético en X, Y y Z en µT"
     },
     "proximity": {
       "title": "Proximidad",
-      "description": "Distancia al objeto más cercano"
+      "description": "Distancia al objeto más cercano delante del dispositivo"
     },
     "absoluteOrientation": {
       "title": "Orientación absoluta",
-      "description": "Orientación respecto a la Tierra"
+      "description": "Orientación respecto al norte magnético de la Tierra y la gravedad"
     },
     "relativeOrientation": {
       "title": "Orientación relativa",
-      "description": "Orientación respecto al dispositivo"
+      "description": "Orientación respecto a la posición inicial del dispositivo"
     },
     "ambientLight": {
       "title": "Luz ambiental",
-      "description": "Iluminancia en lux"
+      "description": "Iluminancia de la luz ambiental en lux"
     },
     "temperature": {
       "title": "Temperatura",
-      "description": "Temperatura ambiente"
+      "description": "Temperatura ambiente en °C"
     },
     "pressure": {
       "title": "Presión",
-      "description": "Presión atmosférica"
+      "description": "Presión atmosférica en hPa"
     },
     "relativeHumidity": {
       "title": "Humedad",
-      "description": "Humedad relativa"
+      "description": "Humedad relativa del aire en %"
     },
     "stepCounter": {
       "title": "Podómetro",
-      "description": "Pasos desde el arranque"
+      "description": "Pasos totales desde el arranque"
     },
     "stepDetector": {
       "title": "Detector de pasos",
-      "description": "Un evento por paso"
+      "description": "Emite un evento cada vez que se detecta un paso"
     },
     "significantMotion": {
       "title": "Movimiento significativo",
-      "description": "Se activa al empezar el movimiento"
+      "description": "Activación única cuando el dispositivo empieza a moverse"
     },
     "motionDetector": {
       "title": "Detector de movimiento",
-      "description": "Detecta el movimiento del dispositivo"
+      "description": "Señala cuando el dispositivo se mueve, sin contar pasos"
     },
     "stationaryDetector": {
       "title": "Detector de reposo",
-      "description": "Detecta cuando el dispositivo está quieto"
+      "description": "Señala cuando el dispositivo está quieto"
     },
     "heartRate": {
       "title": "Frecuencia cardíaca",
-      "description": "Pulsaciones por minuto"
+      "description": "Frecuencia cardíaca en pulsaciones por minuto (bpm)"
     },
     "heartBeat": {
       "title": "Latido",
-      "description": "Un evento por latido"
+      "description": "Emite un evento por cada latido detectado"
     },
     "pose6Dof": {
       "title": "Pose 6DOF",
-      "description": "Posición y orientación en el espacio"
+      "description": "Posición y orientación en el espacio con seis grados de libertad"
     }
   },
   "sensor": {
@@ -324,27 +324,35 @@
   },
   "settings": {
     "title": "Ajustes",
+    "display": "Pantalla",
     "appearance": "Apariencia",
     "system": "Sistema",
     "light": "Claro",
     "dark": "Oscuro",
     "language": "Idioma",
+    "units": "Unidades de medida",
+    "metric": "Métrico",
+    "imperial": "Imperial",
+    "keepAwake": "Mantener la pantalla encendida",
+    "keepAwakeHint": "Evita que la pantalla se apague mientras usas la aplicación.",
+    "lockOrientation": "Bloquear la rotación de la pantalla",
+    "lockOrientationHint": "Mantiene la orientación que tenía la pantalla al activar esta opción.",
+    "sensors": "Sensores",
+    "chartWindow": "Ventana de gráfica predeterminada",
+    "chartWindowHint": "Rango inicial en las gráficas de sensores.",
+    "samplingRate": "Frecuencia de muestreo",
+    "samplingFast": "Rápida",
+    "samplingBalanced": "Equilibrada",
+    "samplingSaver": "Ahorro",
+    "samplingFastHint": "Trazos más fluidos, mayor consumo de batería",
+    "samplingBalancedHint": "Detalle y consumo equilibrados",
+    "samplingSaverHint": "Menor consumo de batería",
     "about": "Acerca de",
     "version": "Versión",
     "review": "Valora Sensorify",
-    "credits": "Créditos",
+    "demoMode": "Modo demo",
+    "demoModeHint": "Usa datos simulados de sensores y dispositivo.",
     "privacy": "Política de privacidad"
-  },
-  "credits": {
-    "title": "Créditos",
-    "tagline": "Un instrumento preciso para los sensores de tu teléfono.",
-    "builtWith": "Creado con",
-    "plugins": "Complementos de Capacitor",
-    "pluginsNote": "El acceso nativo a los sensores lo proporcionan los complementos de Capacitor de Danyalwe.",
-    "author": "Autor",
-    "authorNote": "Diseñado y desarrollado por Danyalwe.",
-    "thanks": "Agradecimientos",
-    "thanksNote": "Gracias a las comunidades de Nuxt, Capacitor y código abierto."
   },
   "privacy": {
     "title": "Política de privacidad",

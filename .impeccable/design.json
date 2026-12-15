@@ -4,19 +4,19 @@
   "title": "Design System: Sensorify",
   "extensions": {
     "colorMeta": {
-      "signal-cyan": {
+      "signal-green": {
         "role": "primary",
-        "displayName": "Signal Cyan",
-        "canonical": "oklch(0.53 0.105 214)",
+        "displayName": "Signal Green",
+        "canonical": "oklch(0.809 0.217 151.2)",
         "tonalRamp": [
-          "oklch(0.19 0.03 224)",
-          "oklch(0.26 0.045 222)",
-          "oklch(0.32 0.06 220)",
-          "oklch(0.39 0.08 218)",
-          "oklch(0.46 0.095 216)",
-          "oklch(0.53 0.105 214)",
-          "oklch(0.78 0.115 210)",
-          "oklch(0.94 0.035 210)"
+          "oklch(0.16 0.03 159)",
+          "oklch(0.23 0.05 157)",
+          "oklch(0.295 0.075 155)",
+          "oklch(0.365 0.09 153)",
+          "oklch(0.44 0.11 152)",
+          "oklch(0.505 0.14 151)",
+          "oklch(0.809 0.217 151.2)",
+          "oklch(0.94 0.04 151)"
         ]
       },
       "ember-amber": {
@@ -37,31 +37,31 @@
       "graphite-bg": {
         "role": "neutral",
         "displayName": "Graphite",
-        "canonical": "oklch(0.16 0.006 250)",
+        "canonical": "oklch(0.16 0.006 155)",
         "tonalRamp": [
-          "oklch(0.135 0.005 250)",
-          "oklch(0.16 0.006 250)",
-          "oklch(0.2 0.008 250)",
-          "oklch(0.235 0.01 250)",
-          "oklch(0.255 0.01 250)",
-          "oklch(0.42 0.01 245)",
-          "oklch(0.62 0.01 240)",
-          "oklch(0.96 0.003 240)"
+          "oklch(0.135 0.005 155)",
+          "oklch(0.16 0.006 155)",
+          "oklch(0.2 0.008 155)",
+          "oklch(0.235 0.01 155)",
+          "oklch(0.255 0.01 155)",
+          "oklch(0.42 0.01 155)",
+          "oklch(0.62 0.01 155)",
+          "oklch(0.96 0.003 155)"
         ]
       },
       "paper-bg": {
         "role": "neutral",
         "displayName": "Cool Paper",
-        "canonical": "oklch(0.968 0.004 230)",
+        "canonical": "oklch(0.968 0.004 155)",
         "tonalRamp": [
-          "oklch(0.2 0.014 250)",
-          "oklch(0.38 0.012 245)",
-          "oklch(0.47 0.01 240)",
-          "oklch(0.62 0.009 240)",
-          "oklch(0.885 0.007 230)",
-          "oklch(0.94 0.005 230)",
-          "oklch(0.968 0.004 230)",
-          "oklch(0.995 0.002 230)"
+          "oklch(0.2 0.014 157)",
+          "oklch(0.38 0.012 155)",
+          "oklch(0.47 0.01 155)",
+          "oklch(0.62 0.009 155)",
+          "oklch(0.885 0.007 155)",
+          "oklch(0.94 0.005 155)",
+          "oklch(0.968 0.004 155)",
+          "oklch(0.995 0.002 155)"
         ]
       }
     },
@@ -110,7 +110,7 @@
       "name": "Primary Action",
       "kind": "button",
       "refersTo": "icon-button",
-      "description": "Solid cyan action for retry and primary navigation.",
+      "description": "Solid green action for retry and primary navigation.",
       "html": "<button class=\"ds-btn-primary\">Retry</button>",
       "css": ".ds-btn-primary{height:36px;padding:0 14px;border-radius:10px;border:none;background:var(--ui-primary);color:var(--ui-text-inverted);font:500 13px/1 'IBM Plex Sans',system-ui,sans-serif;cursor:pointer;transition:background .15s ease}.ds-btn-primary:hover{background:var(--color-brand-600)}.ds-btn-primary:focus-visible{outline:2px solid var(--ui-primary);outline-offset:2px}"
     },
@@ -134,7 +134,7 @@
       "name": "Bottom Tab",
       "kind": "nav",
       "refersTo": "nav-active",
-      "description": "Active tab with cyan marker; inactive tabs sit in the dimmed text step.",
+      "description": "Active tab with green marker; inactive tabs sit in the dimmed text step.",
       "html": "<a class=\"ds-tab ds-tab-active\" aria-current=\"page\" href=\"#\"><span class=\"ds-tab-mark\"></span><svg width=\"21\" height=\"21\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M12 3l9 8h-3v9h-5v-6H11v6H6v-9H3z\"/></svg>Home</a>",
       "css": ".ds-tab{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:64px;text-decoration:none;font:500 11px/1.3 'IBM Plex Sans',system-ui,sans-serif;color:var(--ui-text-dimmed)}.ds-tab-active{color:var(--ui-primary)}.ds-tab-mark{position:absolute;top:0;width:20px;height:2px;border-radius:2px;background:var(--ui-primary)}.ds-tab:focus-visible{outline:2px solid var(--ui-primary);outline-offset:-2px}"
     },
@@ -150,14 +150,14 @@
       "kind": "custom",
       "description": "The single large live value with its unit.",
       "html": "<div class=\"ds-readout\"><div class=\"ds-readout-label\">Resultant</div><div class=\"ds-readout-value\">9.81 <span>m/s²</span></div></div>",
-      "css": ".ds-readout-label{font:500 11px/1.3 'IBM Plex Sans',system-ui,sans-serif;color:var(--ui-text-muted)}.ds-readout-value{font:600 56px/1 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:-.045em;color:var(--ui-text-highlighted);font-variant-numeric:tabular-nums}.ds-readout-value span{font-size:14px;font-weight:400;color:var(--ui-text-muted);letter-spacing:.02em}"
+      "css": ".ds-readout-label{font:500 11px/1.3 'IBM Plex Sans',system-ui,sans-serif;color:var(--ui-text-muted)}.ds-readout-value{font:600 56px/1 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:-.045em;color:var(--ui-primary);font-variant-numeric:tabular-nums}.ds-readout-value span{font-size:14px;font-weight:400;color:var(--ui-text-muted);letter-spacing:.02em}"
     }
   ],
   "narrative": {
     "northStar": "The Pocket Calibrator",
     "overview": "Sensorify should feel like a calibrated handheld instrument that happens to run on a phone. Readings are the interface: large tabular numerals, explicit units, a thin chart, and quiet hairlines. Every screen answers what the device is doing right now, and how the user knows. The system is dense but orderly, with one accent at a time, flat tonal layering, and a single superfamily across UI and data.",
     "keyCharacteristics": [
-      "Cyan is signal; amber is state; everything else is graphite or paper.",
+      "Green is signal; amber is state; everything else is graphite or paper.",
       "Numbers are always mono and tabular; units always explicit.",
       "Rows and hairlines carry structure; cards are the exception.",
       "Flat by default; depth comes from tonal steps.",
@@ -165,8 +165,8 @@
     ],
     "rules": [
       {
-        "name": "The One Signal Rule",
-        "body": "Cyan appears on ≤10% of any screen. If a second element competes for it, the second element is wrong.",
+        "name": "The Brand Green Rule",
+        "body": "Green marks what is live, selected, or primary: section headings, the display readout, active tab and segment, sensor icon tiles, progress fills, and primary actions. One brand green per theme: deep on paper, bright original green (#00E673) on graphite. Status amber and danger red stay out of that lane.",
         "section": "colors"
       },
       {
@@ -197,7 +197,8 @@
     ],
     "dos": [
       "Do set every changing number in IBM Plex Mono with tabular numerals and an explicit unit.",
-      "Do use cyan for live state, active selection, and primary actions only.",
+      "Do use green for live state, live readouts, section headings, active selection, sensor icon tiles, and primary actions; keep amber and danger red for state only.",
+      "Do keep the deep green step on light surfaces and the bright original #00E673 in dark mode; never set bright green text on light paper.",
       "Do structure screens with hairline-separated rows and 16px gutters.",
       "Do make availability explicit with retry or explanation states.",
       "Do start every control from a Nuxt UI component and override its ui slots to fit this system instead of rebuilding it.",
@@ -214,7 +215,8 @@
       "Don't put tiny uppercase tracked eyebrows above sections.",
       "Don't use display type in UI labels, buttons, or data.",
       "Don't add decorative motion.",
-      "Don't invent status colors outside the semantic tokens."
+      "Don't invent status colors outside the semantic tokens.",
+      "Don't use the bright #00E673 as text or a UI fill on light surfaces; use the deep primary step there."
     ]
   }
 }

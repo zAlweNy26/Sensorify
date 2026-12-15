@@ -8,6 +8,9 @@ android {
 }
 
 dependencies {
+    implementation project(':capacitor-community-keep-awake')
+    implementation project(':capacitor-preferences')
+    implementation project(':capacitor-screen-orientation')
     implementation project(':capacitor-share')
     implementation project(':danyalwe-capacitor-battery')
     implementation project(':danyalwe-capacitor-connection')
