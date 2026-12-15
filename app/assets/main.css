@@ -2,6 +2,8 @@
 @import '@nuxt/ui';
 
 @theme static {
+  --breakpoint-xs: 30rem;
+
   --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 

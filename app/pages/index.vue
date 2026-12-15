@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { SensorType } from '@danyalwe/capacitor-sensors'
+import type { SensorGroup, SensorMeta } from '~/utils/sensors'
 import { Sensors } from '@danyalwe/capacitor-sensors'
 
 const { t, locale } = useI18n()
@@ -26,6 +27,39 @@ const groups = computed(() =>
 )
 
 const missingCount = computed(() => sensorCatalog.length - availableSensors.value.length)
+
+const activeGroup = ref<SensorGroup | 'all'>('all')
+
+const groupOptions = computed(() => [
+  {
+    value: 'all' as const,
+    label: t('home.allGroups'),
+    count: availableSensors.value.length,
+  },
+  ...groups.value.map(entry => ({
+    value: entry.group,
+    label: t(`groups.${entry.group}`),
+    count: entry.sensors.length,
+  })),
+])
+
+const activeFilter = computed(() =>
+  groupOptions.value.some(option => option.value === activeGroup.value)
+    ? activeGroup.value
+    : 'all',
+)
+
+const visibleSensors = computed(() =>
+  activeFilter.value === 'all'
+    ? availableSensors.value
+    : availableSensors.value.filter(sensor => sensor.group === activeFilter.value),
+)
+
+function sensorUnit(sensor: SensorMeta): string {
+  return sensor.unitKey
+    ? t(`units.${sensor.unitKey}`)
+    : sensor.unit
+}
 
 const batteryDisplay = computed(() => {
   const data = battery.value
@@ -128,72 +162,71 @@ onMounted(loadAvailable)
 </script>
 
 <template>
-  <div class="grid w-full grid-cols-1 items-center gap-x-4 gap-y-5 md:grid-cols-2">
-    <div class="min-w-0 col-span-2">
-      <div class="grid grid-cols-3 overflow-hidden rounded-lg border border-primary/20 bg-primary/5">
-        <NuxtLink
-          to="/battery"
-          class="block px-3 py-2.5 transition-colors hover:bg-primary/10"
-        >
-          <span class="block text-xs font-medium text-muted">{{ t('status.battery') }}</span>
-          <span class="mt-0.5 flex items-baseline gap-px">
-            <span class="font-mono text-xl font-medium tabular-nums text-primary">{{ batteryDisplay.value }}</span>
-            <span v-if="batteryDisplay.unit" class="font-mono text-sm tabular-nums text-muted">{{ batteryDisplay.unit }}</span>
-          </span>
-          <span class="mt-0.5 flex items-center gap-1 truncate text-xs text-muted">
-            <UIcon v-if="batteryDisplay.charging" name="i-ph-lightning-fill" class="size-3 text-app-warn" />
-            {{ batteryDisplay.sub || '—' }}
-          </span>
-        </NuxtLink>
-        <NuxtLink
-          to="/connection"
-          class="block border-l border-primary/15 px-3 py-2.5 transition-colors hover:bg-primary/10"
-        >
-          <span class="block text-xs font-medium text-muted">{{ t('status.network') }}</span>
-          <span class="mt-0.5 block truncate">
-            <span class="font-mono text-xl font-medium tabular-nums text-primary">{{ networkDisplay.value }}</span>
-          </span>
-          <span class="mt-0.5 block truncate text-xs text-muted">{{ networkDisplay.sub || '—' }}</span>
-        </NuxtLink>
-        <NuxtLink
-          to="/system"
-          class="block border-l border-primary/15 px-3 py-2.5 transition-colors hover:bg-primary/10"
-        >
-          <span class="block text-xs font-medium text-muted">{{ t('status.storage') }}</span>
-          <span class="mt-0.5 flex items-baseline gap-px">
-            <span class="font-mono text-xl font-medium tabular-nums text-primary">{{ storageDisplay.value }}</span>
-            <span v-if="storageDisplay.unit" class="font-mono text-sm tabular-nums text-muted">{{ storageDisplay.unit }}</span>
-          </span>
-          <span class="mt-0.5 block truncate text-xs text-muted">{{ storageDisplay.sub || '—' }}</span>
-        </NuxtLink>
-      </div>
+  <div class="flex w-full flex-col gap-5">
+    <div class="grid grid-cols-3 overflow-hidden rounded-lg border border-muted bg-elevated">
+      <NuxtLink
+        to="/battery"
+        class="block min-w-0 px-3 py-2.5 transition-colors hover:bg-accented"
+      >
+        <span class="block truncate text-xs font-medium text-muted sm:text-sm">{{ t('status.battery') }}</span>
+        <span class="mt-0.5 flex items-baseline gap-px">
+          <span class="font-mono text-lg font-medium tabular-nums text-primary">{{ batteryDisplay.value }}</span>
+          <span v-if="batteryDisplay.unit" class="font-mono text-xs tabular-nums text-muted sm:text-sm">{{ batteryDisplay.unit }}</span>
+        </span>
+        <span class="mt-0.5 flex items-center gap-1 truncate text-xs text-muted">
+          <UIcon v-if="batteryDisplay.charging" name="i-ph-lightning-fill" class="size-3 shrink-0 text-app-warn" />
+          {{ batteryDisplay.sub || '—' }}
+        </span>
+      </NuxtLink>
+      <NuxtLink
+        to="/connection"
+        class="block min-w-0 border-l border-muted px-3 py-2.5 transition-colors hover:bg-accented"
+      >
+        <span class="block truncate text-xs font-medium text-muted sm:text-sm">{{ t('status.network') }}</span>
+        <span class="mt-0.5 flex items-baseline gap-px">
+          <span class="font-mono text-lg font-medium tabular-nums text-primary">{{ networkDisplay.value }}</span>
+          <span v-if="networkDisplay.unit" class="font-mono text-xs tabular-nums text-muted sm:text-sm">{{ networkDisplay.unit }}</span>
+        </span>
+        <span class="mt-0.5 block truncate text-xs text-muted">{{ networkDisplay.sub || '—' }}</span>
+      </NuxtLink>
+      <NuxtLink
+        to="/system"
+        class="block min-w-0 border-l border-muted px-3 py-2.5 transition-colors hover:bg-accented"
+      >
+        <span class="block truncate text-xs font-medium text-muted sm:text-sm">{{ t('status.storage') }}</span>
+        <span class="mt-0.5 flex items-baseline gap-px">
+          <span class="font-mono text-lg font-medium tabular-nums text-primary">{{ storageDisplay.value }}</span>
+          <span v-if="storageDisplay.unit" class="font-mono text-xs tabular-nums text-muted sm:text-sm">{{ storageDisplay.unit }}</span>
+        </span>
+        <span class="mt-0.5 block truncate text-xs text-muted">{{ storageDisplay.sub || '—' }}</span>
+      </NuxtLink>
     </div>
 
-    <div class="min-w-0 md:col-span-2">
-      <PageSection
-        :title="t('home.sensors')"
-        :aside="status === 'ready' ? t('home.availableCount', { available: availableSensors.length, total: sensorCatalog.length }) : undefined"
-      >
-        <div v-if="demo" class="pb-1">
-          <UBadge
-            color="neutral"
-            variant="outline"
-            size="md"
-            icon="i-ph-flask"
-            class="rounded-full font-medium text-app-warn ring-muted"
-          >
-            {{ t('sensor.preview') }}
-          </UBadge>
-        </div>
+    <div class="min-w-0">
+      <PageSection :title="t('home.sensors')">
+        <template #aside>
+          <span class="flex items-center gap-2">
+            <span v-if="status === 'ready'" class="text-sm text-muted">
+              {{ t('home.availableCount', { available: availableSensors.length, total: sensorCatalog.length }) }}
+            </span>
+            <UBadge
+              v-if="demo"
+              color="neutral"
+              variant="outline"
+              size="md"
+              icon="i-ph-flask"
+              class="rounded-full font-medium text-app-warn ring-muted"
+            >
+              {{ t('sensor.preview') }}
+            </UBadge>
+          </span>
+        </template>
 
-        <div v-if="status === 'loading'" class="pt-1">
-          <div v-for="index in 4" :key="index" class="flex items-center gap-3 py-2.5">
-            <USkeleton class="size-9 rounded-lg" />
-            <div class="flex-1 space-y-1.5">
-              <USkeleton class="h-3.5 w-1/3" />
-              <USkeleton class="h-2.5 w-2/3" />
-            </div>
-          </div>
+        <div
+          v-if="status === 'loading'"
+          class="mt-3 grid grid-cols-2 gap-3 xs:grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6"
+        >
+          <USkeleton v-for="index in 6" :key="index" class="aspect-square rounded-lg" />
         </div>
 
         <StatePanel
@@ -224,35 +257,57 @@ onMounted(loadAvailable)
         </StatePanel>
 
         <template v-else>
-          <div v-for="group in groups" :key="group.group">
-            <div class="mt-3 flex items-center gap-2.5">
-              <span class="text-sm font-medium text-muted">{{ t(`groups.${group.group}`) }}</span>
-              <span class="h-px flex-1 bg-border" />
-            </div>
-            <div>
-              <NuxtLink
-                v-for="sensor in group.sensors"
-                :key="sensor.key"
-                :to="`/sensor/${sensor.key}`"
-                class="flex min-h-14 items-center gap-3 border-b border-muted transition-colors last:border-b-0 hover:bg-elevated"
-              >
-                <span class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                  <UIcon :name="sensor.icon" class="size-4" />
-                </span>
-                <span class="min-w-0 flex-1">
-                  <span class="block truncate text-base font-medium text-highlighted">
-                    {{ t(`sensors.${sensor.key}.title`) }}
-                  </span>
-                  <span class="mt-0.5 line-clamp-2 text-sm text-muted">
-                    {{ t(`sensors.${sensor.key}.description`) }}
-                  </span>
-                </span>
-                <UIcon name="i-ph-caret-right" class="size-4 shrink-0 text-dimmed" />
-              </NuxtLink>
-            </div>
+          <div
+            class="mt-3 flex flex-wrap gap-1.5"
+            role="group"
+            :aria-label="t('home.groupFilter')"
+          >
+            <UButton
+              v-for="option in groupOptions"
+              :key="option.value"
+              size="sm"
+              :color="activeFilter === option.value ? 'primary' : 'neutral'"
+              :variant="activeFilter === option.value ? 'solid' : 'outline'"
+              :ui="{ base: 'rounded-full' }"
+              @click="activeGroup = option.value"
+            >
+              {{ option.label }}
+              <span class="font-mono text-xs tabular-nums opacity-70">{{ option.count }}</span>
+            </UButton>
           </div>
 
-          <div v-if="missingCount > 0" class="pt-3">
+          <div
+            class="mt-3 grid grid-cols-2 gap-3 xs:grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6"
+          >
+            <NuxtLink
+              v-for="sensor in visibleSensors"
+              :key="sensor.key"
+              :to="`/sensor/${sensor.key}`"
+              class="flex aspect-square flex-col justify-between gap-2 overflow-hidden rounded-lg border border-muted bg-elevated p-3 transition-colors hover:border-primary/50 active:bg-accented"
+            >
+              <span class="flex items-start justify-between gap-2">
+                <span class="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                  <UIcon :name="sensor.icon" class="size-4" />
+                </span>
+                <span
+                  v-if="sensorUnit(sensor)"
+                  class="truncate text-right font-mono text-xs leading-tight tabular-nums text-muted"
+                >
+                  {{ sensorUnit(sensor) }}
+                </span>
+              </span>
+              <span class="min-h-0 min-w-0">
+                <span class="line-clamp-2 text-sm font-medium leading-tight text-highlighted">
+                  {{ t(`sensors.${sensor.key}.title`) }}
+                </span>
+                <span class="mt-1 line-clamp-2 text-xs leading-snug text-muted">
+                  {{ t(`sensors.${sensor.key}.description`) }}
+                </span>
+              </span>
+            </NuxtLink>
+          </div>
+
+          <div v-if="missingCount > 0" class="mt-4 flex">
             <NuxtLink
               to="/missing"
               class="inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-primary"

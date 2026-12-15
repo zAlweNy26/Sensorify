@@ -41,7 +41,9 @@
     "availableCount": "{available} of {total} available",
     "unavailableCount": "Unavailable on this device: {count}",
     "noSensors": "No sensors reported",
-    "noSensorsHint": "This device or browser doesn't expose sensor data. Try the app on a phone."
+    "noSensorsHint": "This device or browser doesn't expose sensor data. Try the app on a phone.",
+    "allGroups": "All",
+    "groupFilter": "Filter by group"
   },
   "groups": {
     "motion": "Motion",

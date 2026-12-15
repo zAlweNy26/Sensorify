@@ -22,7 +22,9 @@ const hasHeader = computed(() => Boolean(props.title || props.aside))
       <h2 v-if="title" class="text-base font-semibold text-primary">
         {{ title }}
       </h2>
-      <span v-if="aside" class="text-sm text-muted">{{ aside }}</span>
+      <slot name="aside">
+        <span v-if="aside" class="text-sm text-muted">{{ aside }}</span>
+      </slot>
     </template>
     <slot />
   </UPageSection>

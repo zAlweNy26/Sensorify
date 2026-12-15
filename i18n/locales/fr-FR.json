@@ -41,7 +41,9 @@
     "availableCount": "{available} sur {total} disponibles",
     "unavailableCount": "Indisponibles sur cet appareil : {count}",
     "noSensors": "Aucun capteur détecté",
-    "noSensorsHint": "Cet appareil ou navigateur n'expose pas les données des capteurs. Essayez l'application sur un téléphone."
+    "noSensorsHint": "Cet appareil ou navigateur n'expose pas les données des capteurs. Essayez l'application sur un téléphone.",
+    "allGroups": "Tous",
+    "groupFilter": "Filtrer par groupe"
   },
   "groups": {
     "motion": "Mouvement",
