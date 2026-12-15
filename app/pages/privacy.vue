@@ -22,7 +22,7 @@ const sections = computed(() => [
 </script>
 
 <template>
-  <div class="mx-auto max-w-prose px-4 pb-6 pt-4">
+  <div class="max-w-prose">
     <p class="text-base leading-relaxed text-muted">
       {{ t('privacy.intro') }}
     </p>

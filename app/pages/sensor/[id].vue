@@ -152,8 +152,8 @@ const failed = computed(() => status.value === 'error')
 </script>
 
 <template>
-  <div class="mx-auto w-full max-w-5xl pb-6">
-    <div class="flex items-center justify-between px-4 pt-3">
+  <div>
+    <div class="flex items-center justify-between">
       <span class="text-sm font-medium text-muted">{{ t(`groups.${meta.group}`) }}</span>
       <div class="flex items-center gap-2">
         <UBadge
@@ -216,7 +216,7 @@ const failed = computed(() => status.value === 'error')
 
     <div v-else class="grid grid-cols-1 items-start gap-x-4 gap-y-5 md:grid-cols-2 lg:grid-cols-5">
       <div class="min-w-0 lg:col-span-3">
-        <div class="px-4 pt-1">
+        <div class="pt-1">
           <template v-if="showResultantLayout">
             <div class="text-sm font-medium text-muted">
               {{ meta.axes === 1 ? t('sensor.value') : t('sensor.resultant') }}
@@ -288,7 +288,7 @@ const failed = computed(() => status.value === 'error')
 
       <div class="flex min-w-0 flex-col gap-5 md:pt-1 lg:col-span-2">
         <PageSection :title="t('sensor.stats')">
-          <div class="px-4">
+          <div>
             <div class="grid border-t border-muted pt-1" style="grid-template-columns: 30px 1fr 1fr 1fr">
               <div />
               <div class="text-right text-xs text-dimmed">

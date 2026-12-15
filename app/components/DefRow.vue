@@ -10,7 +10,7 @@ withDefaults(defineProps<{
 </script>
 
 <template>
-  <div class="flex min-h-10 flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-muted px-4 py-1.5 text-base">
+  <div class="flex min-h-10 flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-muted py-1.5 text-base">
     <span class="shrink-0 text-muted">{{ label }}</span>
     <span
       v-if="$slots.value"

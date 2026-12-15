@@ -143,9 +143,9 @@ async function selectLocale(code: string) {
 </script>
 
 <template>
-  <div class="mx-auto grid w-full max-w-5xl grid-cols-1 items-start gap-x-4 gap-y-5 p-2 lg:p-4 md:grid-cols-2">
+  <div class="grid w-full grid-cols-1 items-start gap-x-4 gap-y-5 md:grid-cols-2">
     <PageSection :title="t('settings.display')" class="md:row-span-2">
-      <div class="flex flex-col gap-5 px-4 pt-1">
+      <div class="flex flex-col gap-5 pt-1">
         <div>
           <div class="mb-2 text-sm font-medium text-default">
             {{ t('settings.appearance') }}
@@ -240,7 +240,7 @@ async function selectLocale(code: string) {
     </PageSection>
 
     <PageSection :title="t('settings.sensors')">
-      <div class="flex flex-col gap-5 px-4 pt-1">
+      <div class="flex flex-col gap-5 pt-1">
         <div>
           <div class="mb-2 text-sm font-medium text-default">
             {{ t('settings.chartWindow') }}
@@ -302,7 +302,7 @@ async function selectLocale(code: string) {
 
     <PageSection :title="t('settings.about')">
       <div>
-        <div class="flex min-h-12 items-center justify-between border-b border-muted px-4 text-base">
+        <div class="flex min-h-12 items-center justify-between border-b border-muted text-base">
           <span class="text-default">{{ t('settings.version') }}</span>
           <span class="font-mono text-sm tabular-nums text-muted">{{ version }}</span>
         </div>
@@ -310,14 +310,14 @@ async function selectLocale(code: string) {
           :href="reviewUrl"
           target="_blank"
           rel="noopener noreferrer"
-          class="flex min-h-12 items-center justify-between border-b border-muted px-4 text-base text-default transition-colors hover:bg-elevated"
+          class="flex min-h-12 items-center justify-between border-b border-muted text-base text-default transition-colors hover:bg-elevated"
         >
           <span>{{ t('settings.review') }}</span>
           <UIcon name="i-ph-arrow-square-out" class="size-4 text-dimmed" />
         </a>
         <NuxtLink
           to="/privacy"
-          class="flex min-h-12 items-center justify-between border-b border-muted px-4 text-base text-default transition-colors last:border-b-0 hover:bg-elevated"
+          class="flex min-h-12 items-center justify-between border-b border-muted text-base text-default transition-colors last:border-b-0 hover:bg-elevated"
         >
           <span>{{ t('settings.privacy') }}</span>
           <UIcon name="i-ph-caret-right" class="size-4 text-dimmed" />

@@ -34,13 +34,13 @@ onMounted(load)
 </script>
 
 <template>
-  <div class="mx-auto w-full max-w-5xl p-2 lg:p-4">
-    <p class="max-w-prose p-2 text-base leading-relaxed text-muted">
+  <div>
+    <p class="max-w-prose text-base leading-relaxed text-muted">
       {{ t('missing.description') }}
     </p>
 
     <div v-if="status === 'loading'" class="pt-2">
-      <div v-for="index in 5" :key="index" class="flex items-center gap-3 px-4 py-2.5">
+      <div v-for="index in 5" :key="index" class="flex items-center gap-3 py-2.5">
         <USkeleton class="size-9 rounded-lg" />
         <div class="flex-1 space-y-1.5">
           <USkeleton class="h-3.5 w-1/3" />
@@ -77,7 +77,7 @@ onMounted(load)
           <div
             v-for="sensor in missing"
             :key="sensor.key"
-            class="flex min-h-14 items-center gap-3 border-t border-muted px-4"
+            class="flex min-h-14 items-center gap-3 border-t border-muted"
           >
             <span class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-muted text-dimmed">
               <UIcon :name="sensor.icon" class="size-4" />

@@ -223,8 +223,8 @@ onBeforeUnmount(async () => {
 </script>
 
 <template>
-  <div class="mx-auto w-full max-w-5xl pb-6">
-    <div v-if="status === 'loading'" class="space-y-2 px-4 pt-4">
+  <div>
+    <div v-if="status === 'loading'" class="space-y-2">
       <USkeleton class="h-10 w-32" />
       <USkeleton class="h-5 w-2/3" />
       <USkeleton class="h-24 w-full" />
@@ -245,7 +245,7 @@ onBeforeUnmount(async () => {
     </StatePanel>
 
     <template v-else>
-      <div class="px-4 pt-3">
+      <div>
         <div class="font-mono text-4xl font-semibold leading-none tabular-nums tracking-tight text-primary">
           {{ headline }}
         </div>
@@ -350,7 +350,7 @@ onBeforeUnmount(async () => {
         <PageSection :title="t('connection.sims')" :aside="data.sims.length > 0 ? String(data.sims.length) : undefined">
           <div v-if="data.sims.length > 0" class="space-y-4">
             <div v-for="(sim, index) in data.sims" :key="index">
-              <div class="mb-1 flex items-center gap-2 px-4">
+              <div class="mb-1 flex items-center gap-2">
                 <UIcon name="i-ph-sim-card" class="size-4 text-muted" />
                 <span class="text-sm font-medium text-muted">
                   {{ t('connection.sim', { index: index + 1 }) }}
@@ -368,7 +368,7 @@ onBeforeUnmount(async () => {
               </div>
             </div>
           </div>
-          <p v-else class="px-4 text-sm text-muted">
+          <p v-else class="text-sm text-muted">
             {{ t('connection.noSim') }}
           </p>
         </PageSection>

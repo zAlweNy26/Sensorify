@@ -128,8 +128,8 @@ onMounted(loadAvailable)
 </script>
 
 <template>
-  <div class="mx-auto grid w-full lg:max-w-5xl grid-cols-1 items-center gap-x-4 gap-y-5 pb-6 md:grid-cols-2 md:pt-4">
-    <div class="min-w-0 px-4 pt-4 col-span-2 md:pt-0">
+  <div class="grid w-full grid-cols-1 items-center gap-x-4 gap-y-5 md:grid-cols-2">
+    <div class="min-w-0 col-span-2">
       <div class="grid grid-cols-3 overflow-hidden rounded-lg border border-primary/20 bg-primary/5">
         <NuxtLink
           to="/battery"
@@ -174,7 +174,7 @@ onMounted(loadAvailable)
         :title="t('home.sensors')"
         :aside="status === 'ready' ? t('home.availableCount', { available: availableSensors.length, total: sensorCatalog.length }) : undefined"
       >
-        <div v-if="demo" class="px-4 pb-1">
+        <div v-if="demo" class="pb-1">
           <UBadge
             color="neutral"
             variant="outline"
@@ -187,7 +187,7 @@ onMounted(loadAvailable)
         </div>
 
         <div v-if="status === 'loading'" class="pt-1">
-          <div v-for="index in 4" :key="index" class="flex items-center gap-3 px-4 py-2.5">
+          <div v-for="index in 4" :key="index" class="flex items-center gap-3 py-2.5">
             <USkeleton class="size-9 rounded-lg" />
             <div class="flex-1 space-y-1.5">
               <USkeleton class="h-3.5 w-1/3" />
@@ -225,7 +225,7 @@ onMounted(loadAvailable)
 
         <template v-else>
           <div v-for="group in groups" :key="group.group">
-            <div class="mt-3 flex items-center gap-2.5 px-4">
+            <div class="mt-3 flex items-center gap-2.5">
               <span class="text-sm font-medium text-muted">{{ t(`groups.${group.group}`) }}</span>
               <span class="h-px flex-1 bg-border" />
             </div>
@@ -234,7 +234,7 @@ onMounted(loadAvailable)
                 v-for="sensor in group.sensors"
                 :key="sensor.key"
                 :to="`/sensor/${sensor.key}`"
-                class="flex min-h-14 items-center gap-3 border-b border-muted px-4 transition-colors last:border-b-0 hover:bg-elevated"
+                class="flex min-h-14 items-center gap-3 border-b border-muted transition-colors last:border-b-0 hover:bg-elevated"
               >
                 <span class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
                   <UIcon :name="sensor.icon" class="size-4" />
@@ -252,7 +252,7 @@ onMounted(loadAvailable)
             </div>
           </div>
 
-          <div v-if="missingCount > 0" class="px-4 pt-3">
+          <div v-if="missingCount > 0" class="pt-3">
             <NuxtLink
               to="/missing"
               class="inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-primary"

@@ -96,8 +96,8 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="mx-auto w-full max-w-5xl pb-6">
-    <div v-if="status === 'loading'" class="space-y-2 px-4 pt-4">
+  <div>
+    <div v-if="status === 'loading'" class="space-y-2">
       <USkeleton class="h-3 w-1/4" />
       <USkeleton class="h-9 w-full" />
       <USkeleton class="h-9 w-full" />
@@ -119,8 +119,8 @@ onBeforeUnmount(() => {
     </StatePanel>
 
     <div v-else-if="infos" class="grid grid-cols-1 items-start gap-x-4 gap-y-5 md:grid-cols-2">
-      <PageSection :title="t('system.resources')">
-        <div class="space-y-3.5 px-4 pt-1">
+      <PageSection :title="t('system.resources')" class="md:col-span-2">
+        <div class="space-y-3.5 pt-1">
           <div>
             <div class="flex items-baseline justify-between gap-3 text-sm">
               <span class="text-muted">{{ t('system.ram') }}</span>
@@ -191,7 +191,7 @@ onBeforeUnmount(() => {
       </PageSection>
 
       <PageSection :title="t('system.features')" class="md:col-span-2">
-        <div class="flex flex-wrap gap-1.5 px-4 pt-1">
+        <div class="flex flex-wrap gap-1.5 pt-1">
           <UBadge
             v-for="feature in infos.features"
             :key="feature"

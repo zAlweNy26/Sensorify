@@ -69,7 +69,9 @@ useHead(() => ({
           <NuxtPage v-slot="{ Component, route: pageRoute }">
             <cap-page :key="pageRoute.fullPath">
               <cap-content>
-                <component :is="Component" />
+                <NuxtLayout>
+                  <component :is="Component" />
+                </NuxtLayout>
               </cap-content>
             </cap-page>
           </NuxtPage>

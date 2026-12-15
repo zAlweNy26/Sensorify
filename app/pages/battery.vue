@@ -146,8 +146,8 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="mx-auto w-full max-w-5xl pb-6">
-    <div v-if="status === 'loading'" class="space-y-2 px-4 pt-4">
+  <div>
+    <div v-if="status === 'loading'" class="space-y-2">
       <USkeleton class="h-14 w-32" />
       <USkeleton class="h-6 w-full" />
       <USkeleton class="h-24 w-full" />
@@ -176,7 +176,7 @@ onBeforeUnmount(() => {
 
     <div v-else class="grid grid-cols-1 items-start gap-x-4 gap-y-5 md:grid-cols-2">
       <div class="min-w-0">
-        <div class="px-4 pt-3">
+        <div>
           <div class="flex items-end gap-3">
             <div class="flex items-baseline gap-0.5 font-mono text-6xl font-semibold leading-none tabular-nums tracking-tighter text-primary">
               {{ formatCompactNumber(level ?? 0, locale, 0) }}
@@ -203,7 +203,7 @@ onBeforeUnmount(() => {
           </div>
         </div>
 
-        <div class="mx-4 mt-3.5 grid grid-cols-2 overflow-hidden rounded-xl border border-muted bg-elevated">
+        <div class="mt-3.5 grid grid-cols-2 overflow-hidden rounded-xl border border-muted bg-elevated">
           <div
             v-for="(item, index) in metrics"
             :key="item.label"
@@ -224,7 +224,7 @@ onBeforeUnmount(() => {
         </div>
       </div>
 
-      <div class="flex min-w-0 flex-col gap-5 md:pt-3">
+      <div class="flex min-w-0 flex-col gap-5">
         <PageSection :title="t('battery.status')">
           <div>
             <DefRow :label="t('battery.healthLabel')" :value="data?.health ? batteryHealthLabel(data.health) : '—'" />
