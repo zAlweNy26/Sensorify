@@ -226,7 +226,7 @@ onMounted(loadAvailable)
           v-if="status === 'loading'"
           class="mt-3 grid grid-cols-2 gap-3 xs:grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6"
         >
-          <USkeleton v-for="index in 6" :key="index" class="aspect-square rounded-lg" />
+          <USkeleton v-for="index in 6" :key="index" class="h-32 rounded-lg" />
         </div>
 
         <StatePanel
@@ -283,7 +283,7 @@ onMounted(loadAvailable)
               v-for="sensor in visibleSensors"
               :key="sensor.key"
               :to="`/sensor/${sensor.key}`"
-              class="flex aspect-square flex-col justify-between gap-2 overflow-hidden rounded-lg border border-muted bg-elevated p-3 transition-colors hover:border-primary/50 active:bg-accented"
+              class="flex flex-col justify-between gap-2 overflow-hidden rounded-lg border border-muted bg-elevated p-3 transition-colors hover:border-primary/50 active:bg-accented"
             >
               <span class="flex items-start justify-between gap-2">
                 <span class="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">

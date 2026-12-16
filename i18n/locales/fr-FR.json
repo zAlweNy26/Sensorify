@@ -203,6 +203,7 @@
   "battery": {
     "title": "Batterie",
     "level": "Niveau de batterie",
+    "realLevel": "Niveau réel",
     "status": "État",
     "healthLabel": "Santé",
     "stateLabel": "État",

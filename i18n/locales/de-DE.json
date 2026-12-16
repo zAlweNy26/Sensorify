@@ -203,6 +203,7 @@
   "battery": {
     "title": "Akku",
     "level": "Akkustand",
+    "realLevel": "Tatsächlicher Ladestand",
     "status": "Status",
     "healthLabel": "Zustand",
     "stateLabel": "Status",

@@ -88,7 +88,7 @@ onMounted(load)
           <div
             v-for="sensor in missing"
             :key="sensor.key"
-            class="flex min-h-14 items-center gap-3 border-t border-muted"
+            class="flex min-h-14 items-center gap-3 border-t border-muted py-3"
           >
             <span class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-muted text-dimmed">
               <UIcon :name="sensor.icon" class="size-4" />

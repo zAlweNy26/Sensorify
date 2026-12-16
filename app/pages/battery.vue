@@ -13,6 +13,14 @@ const data = ref<BatteryData>()
 
 const level = computed(() => data.value?.level ?? null)
 
+const realLevel = computed(() => {
+  const current = data.value?.currentCapacity
+  const total = infos.value?.totalCapacity
+  if (typeof current !== 'number' || typeof total !== 'number' || !Number.isFinite(current) || !Number.isFinite(total) || total <= 0)
+    return null
+  return Math.min(100, Math.max(0, (current / total) * 100))
+})
+
 const stateLine = computed(() => {
   const battery = data.value
   if (!battery)
@@ -180,13 +188,25 @@ onBeforeUnmount(() => {
       <div class="min-w-0">
         <div>
           <div class="flex items-end gap-3">
-            <div class="flex items-baseline gap-0.5 font-mono text-6xl font-semibold leading-none tabular-nums tracking-wider text-primary">
+            <div class="flex shrink-0 items-baseline gap-0.5 font-mono text-6xl font-semibold leading-none tabular-nums tracking-wider text-primary">
               {{ $n(level ?? 0, { key: 'compact', maximumFractionDigits: 0 }) }}
               <span class="text-2xl font-medium text-muted">%</span>
             </div>
-            <div class="flex items-center gap-1.5 pb-2 text-sm text-muted">
-              <UIcon v-if="data?.isCharging" name="i-ph-lightning-fill" class="size-4 text-app-warn" />
-              <span>{{ stateLine || '—' }}</span>
+            <div class="flex min-w-0 flex-col gap-1 pb-2 text-sm">
+              <div class="flex items-center gap-1.5 text-muted">
+                <UIcon v-if="data?.isCharging" name="i-ph-lightning-fill" class="size-4 shrink-0 text-app-warn" />
+                <span>{{ stateLine || '—' }}</span>
+              </div>
+              <div class="flex items-baseline gap-1.5">
+                <span class="text-muted">{{ t('battery.realLevel') }}</span>
+                <span v-if="realLevel === null" class="font-mono font-medium text-highlighted">—</span>
+                <span v-else class="flex items-baseline gap-0.5">
+                  <span class="font-mono font-medium tabular-nums text-highlighted">
+                    {{ $n(realLevel, { key: 'compact', maximumFractionDigits: 0 }) }}
+                  </span>
+                  <span class="text-xs text-muted">%</span>
+                </span>
+              </div>
             </div>
           </div>
 
