@@ -17,6 +17,7 @@ def capacitor_pods
   pod 'CapacitorSplashScreen', :path => '../../node_modules/@capacitor/splash-screen'
   pod 'CapacitorStatusBar', :path => '../../node_modules/@capacitor/status-bar'
   pod 'DanyalweCapacitorBattery', :path => '../../node_modules/@danyalwe/capacitor-battery'
+  pod 'DanyalweCapacitorCamera', :path => '../../node_modules/@danyalwe/capacitor-camera'
   pod 'DanyalweCapacitorConnection', :path => '../../node_modules/@danyalwe/capacitor-connection'
   pod 'DanyalweCapacitorSensors', :path => '../../node_modules/@danyalwe/capacitor-sensors'
   pod 'DanyalweCapacitorSysteminfo', :path => '../../node_modules/@danyalwe/capacitor-systeminfo'

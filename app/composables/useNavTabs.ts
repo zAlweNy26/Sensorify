@@ -5,6 +5,7 @@ export function useNavTabs() {
   const homeRoutes = [
     '/',
     '/system',
+    '/camera',
     '/battery',
     '/connection',
   ]

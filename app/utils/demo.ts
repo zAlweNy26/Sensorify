@@ -1,4 +1,5 @@
 import type { BatteryData, BatteryInfo } from '@danyalwe/capacitor-battery'
+import type { CameraInfoResult } from '@danyalwe/capacitor-camera'
 import type { ConnectionData } from '@danyalwe/capacitor-connection'
 import type { SensorInfos, SensorType } from '@danyalwe/capacitor-sensors'
 import type { RuntimeInfo, SystemInformation } from '@danyalwe/capacitor-systeminfo'
@@ -172,6 +173,88 @@ export function demoBatteryData(): BatteryData {
     health: 'GOOD',
     status: 'CHARGING',
     chargeMode: 'USB',
+  }
+}
+
+export function demoCameraInfos(): CameraInfoResult {
+  return {
+    cameras: [
+      {
+        id: 'back-0',
+        facing: 'back',
+        maxPhotoResolution: { width: 8160, height: 6144 },
+        maxVideoResolution: { width: 3840, height: 2160 },
+        photoResolutions: [
+          { width: 8160, height: 6144 },
+          { width: 4096, height: 3072 },
+          { width: 3840, height: 2160 },
+          { width: 1920, height: 1080 },
+        ],
+        videoResolutions: [
+          { width: 3840, height: 2160, maxFrameRate: 60 },
+          { width: 1920, height: 1080, maxFrameRate: 120 },
+          { width: 1280, height: 720, maxFrameRate: 240 },
+        ],
+        flashAvailable: true,
+        torchAvailable: true,
+        minZoom: 1,
+        maxZoom: 8,
+        opticalStabilization: true,
+        videoStabilization: true,
+        videoHdr: true,
+        physicalCameraIds: ['back-wide', 'back-ultra', 'back-tele'],
+        sensor: {
+          physicalSizeMm: { width: 9.8, height: 7.3 },
+          pixelArraySize: { width: 8160, height: 6144 },
+          activeArraySize: { width: 8160, height: 6144 },
+          orientationDegrees: 90,
+          focalLengthsMm: [6.8, 2.2, 12.4],
+          apertures: [1.8, 2.2, 2.8],
+          minFocusDistanceDiopters: 2.5,
+          hardwareLevel: 'full',
+          capabilities: {
+            manualSensor: true,
+            raw: true,
+            depth: true,
+            highResolution: true,
+          },
+        },
+      },
+      {
+        id: 'front-0',
+        facing: 'front',
+        maxPhotoResolution: { width: 4032, height: 3024 },
+        maxVideoResolution: { width: 1920, height: 1080 },
+        photoResolutions: [
+          { width: 4032, height: 3024 },
+          { width: 3264, height: 2448 },
+          { width: 1920, height: 1080 },
+        ],
+        videoResolutions: [
+          { width: 1920, height: 1080, maxFrameRate: 60 },
+          { width: 1280, height: 720, maxFrameRate: 120 },
+        ],
+        flashAvailable: false,
+        torchAvailable: false,
+        minZoom: 1,
+        maxZoom: 2,
+        opticalStabilization: false,
+        videoStabilization: true,
+        videoHdr: false,
+        sensor: {
+          physicalSizeMm: { width: 5.6, height: 4.2 },
+          pixelArraySize: { width: 4032, height: 3024 },
+          activeArraySize: { width: 4032, height: 3024 },
+          orientationDegrees: 270,
+          focalLengthsMm: [3.2],
+          apertures: [2.2],
+          hardwareLevel: 'full',
+          capabilities: {
+            highResolution: true,
+          },
+        },
+      },
+    ],
   }
 }
 

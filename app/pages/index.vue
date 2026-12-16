@@ -1,6 +1,8 @@
 <script setup lang="ts">
+import type { CameraDevice, CameraResolution } from '@danyalwe/capacitor-camera'
 import type { SensorType } from '@danyalwe/capacitor-sensors'
 import type { SensorGroup, SensorMeta } from '~/utils/sensors'
+import { CameraInfo } from '@danyalwe/capacitor-camera'
 import { Sensors } from '@danyalwe/capacitor-sensors'
 
 const { t, locale, n } = useI18n()
@@ -9,6 +11,7 @@ const { battery, network, runtime, system } = useDeviceSnapshot()
 const status = ref<'loading' | 'ready' | 'error'>('loading')
 const errorMessage = ref('')
 const availableTypes = ref<SensorType[]>([])
+const cameras = ref<CameraDevice[]>([])
 const { demoMode } = usePreferences()
 const demo = computed(() => demoMode.value || isDemoMode())
 
@@ -127,6 +130,24 @@ const storageDisplay = computed(() => {
   }
 })
 
+const cameraDisplay = computed(() => {
+  if (cameras.value.length === 0)
+    return { value: '—', unit: '', sub: '' }
+
+  const maxPhoto = cameras.value
+    .map(camera => camera.maxPhotoResolution)
+    .filter((resolution): resolution is CameraResolution => resolution !== undefined)
+    .sort((a, b) => b.width * b.height - a.width * a.height)[0]
+
+  return {
+    value: n(cameras.value.length, { key: 'compact', maximumFractionDigits: 0 }),
+    unit: '',
+    sub: maxPhoto
+      ? `${maxPhoto.width} × ${maxPhoto.height} px`
+      : '',
+  }
+})
+
 function connectionTypeLabel(type: string): string {
   const key = `connection.type.${type}`
   const translated = t(key)
@@ -158,12 +179,29 @@ async function loadAvailable() {
   }
 }
 
-onMounted(loadAvailable)
+async function loadCameras() {
+  if (demo.value) {
+    cameras.value = demoCameraInfos().cameras
+    return
+  }
+
+  try {
+    cameras.value = (await CameraInfo.getInfos()).cameras
+  }
+  catch {
+    cameras.value = []
+  }
+}
+
+onMounted(() => {
+  loadAvailable()
+  loadCameras()
+})
 </script>
 
 <template>
   <div class="flex w-full flex-col gap-5">
-    <div class="grid grid-cols-3 overflow-hidden rounded-lg border border-muted bg-elevated">
+    <div class="grid grid-cols-2 overflow-hidden rounded-lg border border-muted bg-elevated">
       <NuxtLink
         to="/battery"
         class="block min-w-0 px-3 py-2.5 transition-colors hover:bg-accented"
@@ -191,7 +229,7 @@ onMounted(loadAvailable)
       </NuxtLink>
       <NuxtLink
         to="/system"
-        class="block min-w-0 border-l border-muted px-3 py-2.5 transition-colors hover:bg-accented"
+        class="block min-w-0 border-t border-muted px-3 py-2.5 transition-colors hover:bg-accented"
       >
         <span class="block truncate text-xs font-medium text-muted sm:text-sm">{{ t('status.storage') }}</span>
         <span class="mt-0.5 flex items-baseline gap-px">
@@ -199,6 +237,17 @@ onMounted(loadAvailable)
           <span v-if="storageDisplay.unit" class="font-mono text-xs tabular-nums text-muted sm:text-sm">{{ storageDisplay.unit }}</span>
         </span>
         <span class="mt-0.5 block truncate text-xs text-muted">{{ storageDisplay.sub || '—' }}</span>
+      </NuxtLink>
+      <NuxtLink
+        to="/camera"
+        class="block min-w-0 border-l border-t border-muted px-3 py-2.5 transition-colors hover:bg-accented"
+      >
+        <span class="block truncate text-xs font-medium text-muted sm:text-sm">{{ t('camera.title') }}</span>
+        <span class="mt-0.5 flex items-baseline gap-px">
+          <span class="font-mono text-lg font-medium tabular-nums text-primary">{{ cameraDisplay.value }}</span>
+          <span v-if="cameraDisplay.unit" class="font-mono text-xs tabular-nums text-muted sm:text-sm">{{ cameraDisplay.unit }}</span>
+        </span>
+        <span class="mt-0.5 block truncate text-xs text-muted">{{ cameraDisplay.sub || '—' }}</span>
       </NuxtLink>
     </div>
 

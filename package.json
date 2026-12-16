@@ -33,6 +33,7 @@
     "@capacitor/status-bar": "^9.0.2",
     "@capgo/capacitor-transitions": "^9.0.2",
     "@danyalwe/capacitor-battery": "^1.2.1",
+    "@danyalwe/capacitor-camera": "file:../capacitor-plugins/packages/camera",
     "@danyalwe/capacitor-connection": "^1.2.0",
     "@danyalwe/capacitor-sensors": "^1.2.1",
     "@danyalwe/capacitor-systeminfo": "^1.2.1",

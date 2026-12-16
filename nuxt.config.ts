@@ -67,6 +67,7 @@ export default defineNuxtConfig({
         '@danyalwe/capacitor-systeminfo',
         '@danyalwe/capacitor-battery',
         '@danyalwe/capacitor-connection',
+        '@danyalwe/capacitor-camera',
         '@vue/devtools-core',
         '@vue/devtools-kit',
       ],

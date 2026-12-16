@@ -24,6 +24,9 @@ project(':capacitor-status-bar').projectDir = new File('../node_modules/@capacit
 include ':danyalwe-capacitor-battery'
 project(':danyalwe-capacitor-battery').projectDir = new File('../node_modules/@danyalwe/capacitor-battery/android')
 
+include ':danyalwe-capacitor-camera'
+project(':danyalwe-capacitor-camera').projectDir = new File('../node_modules/@danyalwe/capacitor-camera/android')
+
 include ':danyalwe-capacitor-connection'
 project(':danyalwe-capacitor-connection').projectDir = new File('../node_modules/@danyalwe/capacitor-connection/android')
 

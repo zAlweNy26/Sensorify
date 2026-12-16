@@ -20,6 +20,7 @@ const title = computed(() => {
 
   const sections: Record<string, string> = {
     system: 'system.title',
+    camera: 'camera.title',
     battery: 'battery.title',
     connection: 'connection.title',
     missing: 'missing.title',

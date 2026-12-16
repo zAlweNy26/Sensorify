@@ -8,6 +8,7 @@ import SensorChart from '~/components/SensorChart.vue'
 import SideNav from '~/components/SideNav.vue'
 import StatePanel from '~/components/StatePanel.vue'
 import BatteryPage from '~/pages/battery.vue'
+import CameraPage from '~/pages/camera.vue'
 import ConnectionPage from '~/pages/connection.vue'
 import Settings from '~/pages/settings.vue'
 import SystemPage from '~/pages/system.vue'
@@ -28,6 +29,10 @@ const systemInfoMock = vi.hoisted(() => ({
   stop: vi.fn(),
 }))
 
+const cameraMock = vi.hoisted(() => ({
+  getInfos: vi.fn(),
+}))
+
 const connectionMock = vi.hoisted(() => ({
   addListener: vi.fn(),
   getInfos: vi.fn(),
@@ -38,6 +43,7 @@ const connectionMock = vi.hoisted(() => ({
 }))
 
 vi.mock('@danyalwe/capacitor-battery', () => ({ Battery: batteryMock }))
+vi.mock('@danyalwe/capacitor-camera', () => ({ CameraInfo: cameraMock }))
 vi.mock('@danyalwe/capacitor-systeminfo', () => ({ SystemInfo: systemInfoMock }))
 vi.mock('@danyalwe/capacitor-connection', () => ({ Connection: connectionMock }))
 
@@ -222,6 +228,111 @@ describe('nuxt ui migration smoke', () => {
 
       expect(wrapper.text()).toContain('Xiaomi')
       expect(wrapper.text()).toContain('Resources')
+    })
+  })
+
+  describe('camera page', () => {
+    beforeEach(() => {
+      vi.clearAllMocks()
+    })
+
+    it('renders camera resolutions and metadata', async () => {
+      cameraMock.getInfos.mockResolvedValue({
+        cameras: [
+          {
+            id: 'back-0',
+            facing: 'back',
+            maxPhotoResolution: { width: 8160, height: 6144 },
+            maxVideoResolution: { width: 3840, height: 2160 },
+            photoResolutions: [
+              { width: 8160, height: 6144 },
+              { width: 4096, height: 3072 },
+            ],
+            videoResolutions: [
+              { width: 3840, height: 2160, maxFrameRate: 60 },
+              { width: 1920, height: 1080, maxFrameRate: 120 },
+            ],
+            flashAvailable: true,
+            torchAvailable: true,
+            minZoom: 1,
+            maxZoom: 8,
+            opticalStabilization: true,
+            videoStabilization: true,
+            videoHdr: true,
+            physicalCameraIds: ['back-wide', 'back-tele'],
+            sensor: {
+              physicalSizeMm: { width: 9.8, height: 7.3 },
+              pixelArraySize: { width: 8160, height: 6144 },
+              activeArraySize: { width: 8160, height: 6144 },
+              orientationDegrees: 90,
+              focalLengthsMm: [6.8, 2.2],
+              apertures: [1.8, 2.2],
+              minFocusDistanceDiopters: 2.5,
+              hardwareLevel: 'full',
+              capabilities: {
+                manualSensor: true,
+                raw: true,
+                depth: true,
+                highResolution: true,
+              },
+            },
+          },
+        ],
+      })
+
+      const wrapper = await mountSuspended(CameraPage)
+      await flushPromises()
+
+      expect(wrapper.text()).toContain('Back')
+      expect(wrapper.text()).toContain('50.1 MP')
+      expect(wrapper.text()).toContain('8160 × 6144 px')
+      expect(wrapper.text()).toContain('3840 × 2160 px')
+      expect(wrapper.text()).toContain('Max video frame rate')
+      expect(wrapper.text()).toContain('120 fps')
+      expect(wrapper.text()).toContain('1–8×')
+      expect(wrapper.text()).toContain('Features')
+      expect(wrapper.text()).toContain('Flash')
+      expect(wrapper.text()).toContain('Torch')
+      expect(wrapper.text()).toContain('Optical stabilization')
+      expect(wrapper.text()).toContain('Video stabilization')
+      expect(wrapper.text()).toContain('HDR video')
+      expect(wrapper.text()).not.toContain('Yes')
+      expect(wrapper.text()).toContain('back-wide, back-tele')
+      expect(wrapper.text()).toContain('Supported photo resolutions')
+      expect(wrapper.text()).toContain('Supported video resolutions')
+      expect(wrapper.text()).toContain('Sensor & optics')
+      expect(wrapper.text()).toContain('9.8 × 7.3 mm')
+      expect(wrapper.text()).toContain('f/1.8, f/2.2')
+      expect(wrapper.text()).toContain('Manual sensor controls')
+    })
+
+    it('renders cameras without extra metadata', async () => {
+      cameraMock.getInfos.mockResolvedValue({
+        cameras: [
+          {
+            id: 'web-0',
+            facing: 'unknown',
+          },
+        ],
+      })
+
+      const wrapper = await mountSuspended(CameraPage)
+      await flushPromises()
+
+      expect(wrapper.text()).toContain('Camera 1')
+      expect(wrapper.text()).toContain('Facing')
+      expect(wrapper.text()).not.toContain('Resolutions & details')
+      expect(wrapper.text()).not.toContain('Flash')
+    })
+
+    it('shows the error state when getInfos rejects', async () => {
+      cameraMock.getInfos.mockRejectedValue(new Error('camera failed'))
+
+      const wrapper = await mountSuspended(CameraPage)
+      await flushPromises()
+
+      expect(wrapper.text()).toContain('Something went wrong')
+      expect(wrapper.text()).toContain('camera failed')
     })
   })
 
