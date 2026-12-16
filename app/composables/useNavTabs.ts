@@ -8,6 +8,7 @@ export function useNavTabs() {
     '/camera',
     '/battery',
     '/connection',
+    '/sound',
   ]
 
   function isActive(to: string): boolean {

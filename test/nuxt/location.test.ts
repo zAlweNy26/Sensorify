@@ -1,0 +1,344 @@
+import { Capacitor } from '@capacitor/core'
+import { mountSuspended } from '@nuxt/test-utils/runtime'
+import { flushPromises } from '@vue/test-utils'
+import { afterAll, beforeEach, describe, expect, it, vi } from 'vitest'
+import GpsPage from '~/pages/gps.vue'
+import HomePage from '~/pages/index.vue'
+
+const geolocationMock = vi.hoisted(() => ({
+  checkPermissions: vi.fn(),
+  clearWatch: vi.fn(),
+  getCurrentPosition: vi.fn(),
+  requestPermissions: vi.fn(),
+  watchPosition: vi.fn(),
+}))
+
+const batteryMock = vi.hoisted(() => ({
+  addListener: vi.fn(),
+  getInfos: vi.fn(),
+  removeAllListeners: vi.fn(),
+  start: vi.fn(),
+  stop: vi.fn(),
+}))
+
+const systemInfoMock = vi.hoisted(() => ({
+  addListener: vi.fn(),
+  getInfos: vi.fn(),
+  removeAllListeners: vi.fn(),
+  start: vi.fn(),
+  stop: vi.fn(),
+}))
+
+const connectionMock = vi.hoisted(() => ({
+  addListener: vi.fn(),
+  getInfos: vi.fn(),
+  removeAllListeners: vi.fn(),
+  requestPermissions: vi.fn(),
+  start: vi.fn(),
+  stop: vi.fn(),
+}))
+
+const cameraMock = vi.hoisted(() => ({
+  getInfos: vi.fn(),
+}))
+
+const sensorsMock = vi.hoisted(() => ({
+  getAvailableSensors: vi.fn(),
+}))
+
+const maplibreMock = vi.hoisted(() => {
+  const maps: unknown[] = []
+
+  class MockMap {
+    on = vi.fn()
+    once = vi.fn((event: string, callback: () => void) => {
+      if (event === 'load')
+        callback()
+    })
+
+    setStyle = vi.fn()
+    easeTo = vi.fn()
+    remove = vi.fn()
+    options: unknown
+
+    constructor(options: unknown) {
+      this.options = options
+      maps.push(this)
+    }
+  }
+
+  class MockMarker {
+    setLngLat = vi.fn(() => this)
+    addTo = vi.fn(() => this)
+  }
+
+  return { Map: MockMap, Marker: MockMarker, maps }
+})
+
+vi.mock('@capacitor/geolocation', () => ({ Geolocation: geolocationMock }))
+vi.mock('@danyalwe/capacitor-battery', () => ({ Battery: batteryMock }))
+vi.mock('@danyalwe/capacitor-camera', () => ({ CameraInfo: cameraMock }))
+vi.mock('@danyalwe/capacitor-connection', () => ({ Connection: connectionMock }))
+vi.mock('@danyalwe/capacitor-sensors', () => ({ Sensors: sensorsMock }))
+vi.mock('@danyalwe/capacitor-systeminfo', () => ({ SystemInfo: systemInfoMock }))
+vi.mock('maplibre-gl', () => ({ Map: maplibreMock.Map, Marker: maplibreMock.Marker }))
+
+const platformSpy = vi.spyOn(Capacitor, 'getPlatform')
+
+function makePosition(overrides: Record<string, unknown> = {}) {
+  return {
+    timestamp: 1_700_000_000_000,
+    coords: {
+      altitude: 52,
+      altitudeAccuracy: 4,
+      accuracy: 7.5,
+      heading: null,
+      latitude: 41.9028,
+      longitude: 12.4964,
+      speed: 1.4,
+      ...overrides,
+    },
+  }
+}
+
+function mockDeviceLifecycle() {
+  batteryMock.getInfos.mockResolvedValue({ hasBattery: true })
+  batteryMock.addListener.mockResolvedValue({
+    remove: vi.fn(),
+  })
+  batteryMock.start.mockResolvedValue(undefined)
+  batteryMock.stop.mockResolvedValue(undefined)
+  batteryMock.removeAllListeners.mockResolvedValue(undefined)
+
+  systemInfoMock.getInfos.mockResolvedValue({ features: [], locales: [] })
+  systemInfoMock.addListener.mockResolvedValue({
+    remove: vi.fn(),
+  })
+  systemInfoMock.start.mockResolvedValue(undefined)
+  systemInfoMock.stop.mockResolvedValue(undefined)
+  systemInfoMock.removeAllListeners.mockResolvedValue(undefined)
+
+  connectionMock.getInfos.mockResolvedValue({ sims: [] })
+  connectionMock.addListener.mockResolvedValue({
+    remove: vi.fn(),
+  })
+  connectionMock.requestPermissions.mockResolvedValue({ connection: 'granted' })
+  connectionMock.start.mockResolvedValue(undefined)
+  connectionMock.stop.mockResolvedValue(undefined)
+  connectionMock.removeAllListeners.mockResolvedValue(undefined)
+
+  cameraMock.getInfos.mockResolvedValue({ cameras: [] })
+  sensorsMock.getAvailableSensors.mockResolvedValue({ sensors: [] })
+}
+
+function geolocationGranted() {
+  return {
+    coarseLocation: 'granted',
+    location: 'granted',
+  }
+}
+
+beforeEach(() => {
+  vi.clearAllMocks()
+  maplibreMock.maps.length = 0
+  mockDeviceLifecycle()
+  platformSpy.mockReturnValue('android')
+  geolocationMock.checkPermissions.mockResolvedValue({
+    coarseLocation: 'prompt',
+    location: 'prompt',
+  })
+  geolocationMock.requestPermissions.mockResolvedValue(geolocationGranted())
+  geolocationMock.getCurrentPosition.mockResolvedValue(makePosition())
+  geolocationMock.watchPosition.mockResolvedValue('watch-1')
+  geolocationMock.clearWatch.mockResolvedValue(undefined)
+})
+
+afterAll(() => {
+  platformSpy.mockRestore()
+})
+
+describe('home GPS card', () => {
+  it('shows permission needed without prompting when permission is not granted', async () => {
+    const wrapper = await mountSuspended(HomePage, { route: '/' })
+    await flushPromises()
+
+    expect(geolocationMock.checkPermissions).toHaveBeenCalledTimes(1)
+    expect(geolocationMock.requestPermissions).not.toHaveBeenCalled()
+    expect(geolocationMock.getCurrentPosition).not.toHaveBeenCalled()
+    const card = wrapper.find('a[href="/gps"]')
+    expect(card.exists()).toBe(true)
+    expect(card.text()).toContain('Permission needed')
+    expect(card.text()).toContain('Tap to open')
+
+    wrapper.unmount()
+  })
+
+  it('treats browsers without the Permissions API as permission needed without prompting', async () => {
+    geolocationMock.checkPermissions.mockRejectedValue(new Error('Permissions API not available in this browser'))
+
+    const wrapper = await mountSuspended(HomePage, { route: '/' })
+    await flushPromises()
+
+    expect(geolocationMock.requestPermissions).not.toHaveBeenCalled()
+    expect(geolocationMock.getCurrentPosition).not.toHaveBeenCalled()
+    expect(wrapper.find('a[href="/gps"]').text()).toContain('Permission needed')
+
+    wrapper.unmount()
+  })
+
+  it('fetches a single fix and shows ready status when permission is granted', async () => {
+    geolocationMock.checkPermissions.mockResolvedValue(geolocationGranted())
+
+    const wrapper = await mountSuspended(HomePage, { route: '/' })
+    await flushPromises()
+
+    expect(geolocationMock.getCurrentPosition).toHaveBeenCalledWith({
+      enableHighAccuracy: true,
+      maximumAge: 0,
+      timeout: 10000,
+    })
+    expect(geolocationMock.requestPermissions).not.toHaveBeenCalled()
+    expect(geolocationMock.watchPosition).not.toHaveBeenCalled()
+    const card = wrapper.find('a[href="/gps"]')
+    expect(card.text()).toContain('Ready')
+    expect(card.text()).toContain('Tap to open')
+    expect(card.text()).not.toContain('41.90280')
+
+    wrapper.unmount()
+  })
+
+  it('shows permission needed without prompting when permission is denied', async () => {
+    geolocationMock.checkPermissions.mockResolvedValue({
+      coarseLocation: 'denied',
+      location: 'denied',
+    })
+
+    const wrapper = await mountSuspended(HomePage, { route: '/' })
+    await flushPromises()
+
+    expect(geolocationMock.requestPermissions).not.toHaveBeenCalled()
+    expect(geolocationMock.getCurrentPosition).not.toHaveBeenCalled()
+    expect(wrapper.find('a[href="/gps"]').text()).toContain('Permission needed')
+
+    wrapper.unmount()
+  })
+
+  it('shows unavailable when location services are off', async () => {
+    geolocationMock.checkPermissions.mockRejectedValue({ code: 'OS-PLUG-GLOC-0007' })
+
+    const wrapper = await mountSuspended(HomePage, { route: '/' })
+    await flushPromises()
+
+    expect(geolocationMock.getCurrentPosition).not.toHaveBeenCalled()
+    expect(wrapper.find('a[href="/gps"]').text()).toContain('Unavailable')
+
+    wrapper.unmount()
+  })
+})
+
+describe('gps page', () => {
+  it('requests permission, watches live position and clears the watch on unmount', async () => {
+    let watchCallback: ((position: ReturnType<typeof makePosition> | null, error?: unknown) => void) | undefined
+    geolocationMock.watchPosition.mockImplementation((_options, callback) => {
+      watchCallback = callback
+      return Promise.resolve('watch-1')
+    })
+
+    const wrapper = await mountSuspended(GpsPage, { route: '/gps' })
+    await flushPromises()
+
+    expect(geolocationMock.requestPermissions).toHaveBeenCalledWith({
+      permissions: ['location'],
+    })
+    expect(geolocationMock.watchPosition).toHaveBeenCalledWith(
+      { enableHighAccuracy: true, maximumAge: 0, timeout: 10000 },
+      expect.any(Function),
+    )
+    expect(wrapper.text()).toContain('Waiting for a fix')
+
+    watchCallback?.(makePosition())
+    await flushPromises()
+
+    expect(wrapper.text()).toContain('41.902800')
+    expect(wrapper.text()).toContain('12.496400')
+    expect(wrapper.text()).toContain('7.5 m')
+    expect(wrapper.text()).toContain('52.0 m')
+    expect(wrapper.text()).toContain('4.0 m')
+    expect(wrapper.text()).toContain('5.0 km/h')
+    expect(wrapper.text()).toContain('Live')
+
+    wrapper.unmount()
+    await flushPromises()
+
+    expect(geolocationMock.clearWatch).toHaveBeenCalledWith({ id: 'watch-1' })
+  })
+
+  it('skips requestPermissions on web and handles browser permission denial', async () => {
+    platformSpy.mockReturnValue('web')
+    let watchCallback: ((position: ReturnType<typeof makePosition> | null, error?: unknown) => void) | undefined
+    geolocationMock.watchPosition.mockImplementation((_options, callback) => {
+      watchCallback = callback
+      return Promise.resolve('watch-web')
+    })
+
+    const wrapper = await mountSuspended(GpsPage, { route: '/gps' })
+    await flushPromises()
+
+    expect(geolocationMock.requestPermissions).not.toHaveBeenCalled()
+    expect(geolocationMock.watchPosition).toHaveBeenCalledTimes(1)
+
+    watchCallback?.(null, { code: 1 })
+    await flushPromises()
+
+    expect(wrapper.text()).toContain('Location permission denied')
+    expect(geolocationMock.clearWatch).toHaveBeenCalledWith({ id: 'watch-web' })
+
+    wrapper.unmount()
+  })
+
+  it('shows denied state and allows retrying when native permission is denied', async () => {
+    geolocationMock.requestPermissions
+      .mockResolvedValueOnce({ coarseLocation: 'denied', location: 'denied' })
+      .mockResolvedValueOnce(geolocationGranted())
+
+    const wrapper = await mountSuspended(GpsPage, { route: '/gps' })
+    await flushPromises()
+
+    expect(wrapper.text()).toContain('Location permission denied')
+    expect(geolocationMock.watchPosition).not.toHaveBeenCalled()
+
+    const retry = wrapper.findAll('button').find(button => button.text().includes('Retry'))
+    expect(retry).toBeDefined()
+    await retry?.trigger('click')
+    await flushPromises()
+
+    expect(geolocationMock.requestPermissions).toHaveBeenCalledTimes(2)
+    expect(geolocationMock.watchPosition).toHaveBeenCalledTimes(1)
+
+    wrapper.unmount()
+  })
+
+  it('shows disabled state when location services are off', async () => {
+    geolocationMock.requestPermissions.mockRejectedValue({ code: 'OS-PLUG-GLOC-0007' })
+
+    const wrapper = await mountSuspended(GpsPage, { route: '/gps' })
+    await flushPromises()
+
+    expect(wrapper.text()).toContain('Location services are off')
+    expect(geolocationMock.watchPosition).not.toHaveBeenCalled()
+
+    wrapper.unmount()
+  })
+
+  it('shows timeout error state when the watch fails', async () => {
+    geolocationMock.watchPosition.mockRejectedValue({ code: 'OS-PLUG-GLOC-0010' })
+
+    const wrapper = await mountSuspended(GpsPage, { route: '/gps' })
+    await flushPromises()
+
+    expect(wrapper.text()).toContain('Location request timed out')
+    expect(wrapper.findAll('button').some(button => button.text().includes('Retry'))).toBe(true)
+
+    wrapper.unmount()
+  })
+})

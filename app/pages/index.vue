@@ -4,6 +4,7 @@ import type { SensorType } from '@danyalwe/capacitor-sensors'
 import type { SensorGroup, SensorMeta } from '~/utils/sensors'
 import { CameraInfo } from '@danyalwe/capacitor-camera'
 import { Sensors } from '@danyalwe/capacitor-sensors'
+import { Sound } from '@danyalwe/capacitor-sound'
 
 const { t, locale, n } = useI18n()
 const { battery, network, runtime, system } = useDeviceSnapshot()
@@ -14,6 +15,16 @@ const availableTypes = ref<SensorType[]>([])
 const cameras = ref<CameraDevice[]>([])
 const { demoMode } = usePreferences()
 const demo = computed(() => demoMode.value || isDemoMode())
+const { status: locationStatus } = useLocation()
+const locationStatusLabel = computed(() => {
+  if (locationStatus.value === 'ready')
+    return t('gps.statusReady')
+  if (locationStatus.value === 'prompt' || locationStatus.value === 'denied')
+    return t('gps.statusPermissionNeeded')
+  if (locationStatus.value === 'disabled' || locationStatus.value === 'error')
+    return t('gps.statusUnavailable')
+  return '—'
+})
 
 const availableSensors = computed(() => {
   const types = new Set(availableTypes.value)
@@ -193,9 +204,51 @@ async function loadCameras() {
   }
 }
 
+type SoundCardStatus = 'loading' | 'ready' | 'permission-needed' | 'unavailable'
+
+const soundStatus = ref<SoundCardStatus>('loading')
+
+const soundStatusLabel = computed(() => {
+  if (soundStatus.value === 'ready')
+    return t('sound.statusReady')
+  if (soundStatus.value === 'permission-needed')
+    return t('sound.statusPermissionNeeded')
+  if (soundStatus.value === 'unavailable')
+    return t('sound.statusUnavailable')
+  return '—'
+})
+
+function hasWebMicrophone(): boolean {
+  return typeof navigator !== 'undefined' && typeof navigator.mediaDevices?.getUserMedia === 'function'
+}
+
+async function loadSoundStatus() {
+  if (demo.value) {
+    soundStatus.value = 'ready'
+    return
+  }
+
+  if (getAppPlatform() === 'web' && !hasWebMicrophone()) {
+    soundStatus.value = 'unavailable'
+    return
+  }
+
+  try {
+    const { microphone } = await Sound.checkPermissions()
+    if (microphone === 'granted')
+      soundStatus.value = 'ready'
+    else
+      soundStatus.value = 'permission-needed'
+  }
+  catch {
+    soundStatus.value = 'unavailable'
+  }
+}
+
 onMounted(() => {
   loadAvailable()
   loadCameras()
+  loadSoundStatus()
 })
 </script>
 
@@ -248,6 +301,16 @@ onMounted(() => {
           <span v-if="cameraDisplay.unit" class="font-mono text-xs tabular-nums text-muted sm:text-sm">{{ cameraDisplay.unit }}</span>
         </span>
         <span class="mt-0.5 block truncate text-xs text-muted">{{ cameraDisplay.sub || '—' }}</span>
+      </NuxtLink>
+      <NuxtLink to="/sound" class="block min-w-0 border-t border-muted px-3 py-2.5 transition-colors hover:bg-accented">
+        <span class="block truncate text-xs font-medium text-muted sm:text-sm">{{ t('sound.title') }}</span>
+        <span class="mt-0.5 block truncate text-base font-medium text-primary">{{ soundStatusLabel }}</span>
+        <span class="mt-0.5 block truncate text-xs text-muted">{{ t('sound.tapToMeasure') }}</span>
+      </NuxtLink>
+      <NuxtLink to="/gps" class="block min-w-0 border-t border-muted px-3 py-2.5 transition-colors hover:bg-accented">
+        <span class="block truncate text-xs font-medium text-muted sm:text-sm">{{ t('status.gps') }}</span>
+        <span class="mt-0.5 block truncate text-base font-medium text-primary">{{ locationStatusLabel }}</span>
+        <span class="mt-0.5 block truncate text-xs text-muted">{{ t('gps.tapToOpen') }}</span>
       </NuxtLink>
     </div>
 

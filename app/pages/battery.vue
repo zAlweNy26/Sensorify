@@ -192,26 +192,24 @@ onBeforeUnmount(() => {
               {{ $n(level ?? 0, { key: 'compact', maximumFractionDigits: 0 }) }}
               <span class="text-2xl font-medium text-muted">%</span>
             </div>
-            <div class="flex min-w-0 flex-col gap-1 pb-2 text-sm">
-              <div class="flex items-center gap-1.5 text-muted">
-                <UIcon v-if="data?.isCharging" name="i-ph-lightning-fill" class="size-4 shrink-0 text-app-warn" />
-                <span>{{ stateLine || '—' }}</span>
-              </div>
-              <div class="flex items-baseline gap-1.5">
-                <span class="text-muted">{{ t('battery.realLevel') }}</span>
-                <span v-if="realLevel === null" class="font-mono font-medium text-highlighted">—</span>
-                <span v-else class="flex items-baseline gap-0.5">
-                  <span class="font-mono font-medium tabular-nums text-highlighted">
-                    {{ $n(realLevel, { key: 'compact', maximumFractionDigits: 0 }) }}
-                  </span>
-                  <span class="text-xs text-muted">%</span>
+            <div class="flex items-baseline gap-1.5">
+              <span class="text-muted">{{ t('battery.realLevel') }}</span>
+              <span v-if="realLevel === null" class="font-mono font-medium text-highlighted">—</span>
+              <span v-else class="flex items-baseline gap-0.5">
+                <span class="font-mono font-medium tabular-nums text-highlighted">
+                  {{ $n(realLevel, { key: 'compact', maximumFractionDigits: 0 }) }}
                 </span>
-              </div>
+                <span class="text-xs text-muted">%</span>
+              </span>
             </div>
           </div>
 
+          <div class="flex items-center gap-1.5 my-2 text-muted">
+            <UIcon v-if="data?.isCharging" name="i-ph-lightning-fill" class="size-4 shrink-0 text-app-warn" />
+            <span>{{ stateLine || '—' }}</span>
+          </div>
+
           <MeterTicks
-            class="mt-3.5"
             :value="level ?? 0"
             :label="t('battery.level')"
           />
@@ -248,8 +246,6 @@ onBeforeUnmount(() => {
             <DefRow :label="t('battery.healthLabel')" :value="data?.health ? batteryHealthLabel(data.health) : '—'" />
             <DefRow :label="t('battery.stateLabel')" :value="data?.status ? batteryStateLabel(data.status) : '—'" />
             <DefRow :label="t('battery.chargeMode')" :value="data?.chargeMode ? chargeModeLabel(data.chargeMode) : '—'" />
-            <DefRow :label="t('battery.chargingTime')" :value="formatMinutes(data?.chargingTime) ?? '—'" mono />
-            <DefRow :label="t('battery.dischargingTime')" :value="formatMinutes(data?.dischargingTime) ?? '—'" mono />
           </div>
         </PageSection>
 

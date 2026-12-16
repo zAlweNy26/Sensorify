@@ -11,6 +11,7 @@ install! 'cocoapods', :disable_input_output_paths => true
 def capacitor_pods
   pod 'Capacitor', :path => '../../node_modules/@capacitor/ios'
   pod 'CapacitorCommunityKeepAwake', :path => '../../node_modules/@capacitor-community/keep-awake'
+  pod 'CapacitorGeolocation', :path => '../../node_modules/@capacitor/geolocation'
   pod 'CapacitorPreferences', :path => '../../node_modules/@capacitor/preferences'
   pod 'CapacitorScreenOrientation', :path => '../../node_modules/@capacitor/screen-orientation'
   pod 'CapacitorShare', :path => '../../node_modules/@capacitor/share'
@@ -18,6 +19,7 @@ def capacitor_pods
   pod 'CapacitorStatusBar', :path => '../../node_modules/@capacitor/status-bar'
   pod 'DanyalweCapacitorBattery', :path => '../../node_modules/@danyalwe/capacitor-battery'
   pod 'DanyalweCapacitorCamera', :path => '../../node_modules/@danyalwe/capacitor-camera'
+  pod 'DanyalweCapacitorSound', :path => '../../node_modules/@danyalwe/capacitor-sound'
   pod 'DanyalweCapacitorConnection', :path => '../../node_modules/@danyalwe/capacitor-connection'
   pod 'DanyalweCapacitorSensors', :path => '../../node_modules/@danyalwe/capacitor-sensors'
   pod 'DanyalweCapacitorSysteminfo', :path => '../../node_modules/@danyalwe/capacitor-systeminfo'

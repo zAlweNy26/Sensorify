@@ -9,6 +9,7 @@ android {
 
 dependencies {
     implementation project(':capacitor-community-keep-awake')
+    implementation project(':capacitor-geolocation')
     implementation project(':capacitor-preferences')
     implementation project(':capacitor-screen-orientation')
     implementation project(':capacitor-share')
@@ -16,6 +17,7 @@ dependencies {
     implementation project(':capacitor-status-bar')
     implementation project(':danyalwe-capacitor-battery')
     implementation project(':danyalwe-capacitor-camera')
+    implementation project(':danyalwe-capacitor-sound')
     implementation project(':danyalwe-capacitor-connection')
     implementation project(':danyalwe-capacitor-sensors')
     implementation project(':danyalwe-capacitor-systeminfo')

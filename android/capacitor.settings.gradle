@@ -6,6 +6,9 @@ project(':capacitor-android').projectDir = new File('../node_modules/@capacitor/
 include ':capacitor-community-keep-awake'
 project(':capacitor-community-keep-awake').projectDir = new File('../node_modules/@capacitor-community/keep-awake/android')
 
+include ':capacitor-geolocation'
+project(':capacitor-geolocation').projectDir = new File('../node_modules/@capacitor/geolocation/android')
+
 include ':capacitor-preferences'
 project(':capacitor-preferences').projectDir = new File('../node_modules/@capacitor/preferences/android')
 
@@ -26,6 +29,9 @@ project(':danyalwe-capacitor-battery').projectDir = new File('../node_modules/@d
 
 include ':danyalwe-capacitor-camera'
 project(':danyalwe-capacitor-camera').projectDir = new File('../node_modules/@danyalwe/capacitor-camera/android')
+
+include ':danyalwe-capacitor-sound'
+project(':danyalwe-capacitor-sound').projectDir = new File('../node_modules/@danyalwe/capacitor-sound/android')
 
 include ':danyalwe-capacitor-connection'
 project(':danyalwe-capacitor-connection').projectDir = new File('../node_modules/@danyalwe/capacitor-connection/android')

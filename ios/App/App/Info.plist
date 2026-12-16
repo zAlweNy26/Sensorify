@@ -43,6 +43,12 @@
     </array>
     <key>UIViewControllerBasedStatusBarAppearance</key>
     <true/>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>This app uses the microphone to measure sound levels.</string>
+    <key>NSLocationWhenInUseUsageDescription</key>
+    <string>Sensorify uses your location to show coordinates, altitude, speed and a map preview.</string>
+    <key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+    <string>Sensorify uses your location to show coordinates, altitude, speed and a map preview.</string>
     <key>UIApplicationSceneManifest</key>
     <dict>
       <key>UIApplicationSupportsMultipleScenes</key>

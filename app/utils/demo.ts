@@ -1,7 +1,9 @@
+import type { Position } from '@capacitor/geolocation'
 import type { BatteryData, BatteryInfo } from '@danyalwe/capacitor-battery'
 import type { CameraInfoResult } from '@danyalwe/capacitor-camera'
 import type { ConnectionData } from '@danyalwe/capacitor-connection'
 import type { SensorInfos, SensorType } from '@danyalwe/capacitor-sensors'
+import type { SoundLevel } from '@danyalwe/capacitor-sound'
 import type { RuntimeInfo, SystemInformation } from '@danyalwe/capacitor-systeminfo'
 
 function wave(t: number, frequency: number, amplitude: number, phase = 0): number {
@@ -368,6 +370,34 @@ export function demoConnectionData(): ConnectionData {
         mobileRxBytes: 1.2 * 1024 ** 3,
         mobileTxBytes: 0.2 * 1024 ** 3,
       },
+    },
+  }
+}
+
+export function demoSoundLevel(t: number): SoundLevel {
+  const amplitude = Math.max(1, Math.round(1200 + wave(t, 0.9, 650) + wave(t, 2.7, 220, 1)))
+  return {
+    amplitude,
+    decibels: 20 * Math.log10(amplitude / 2700),
+    timestamp: Date.now(),
+  }
+}
+
+export function demoLocationPosition(t = 0): Position {
+  return {
+    timestamp: Date.now(),
+    coords: {
+      latitude: 41.9028 + wave(t, 0.12, 0.00045) + wave(t, 0.31, 0.00018, 1.2),
+      longitude: 12.4964 + wave(t, 0.09, 0.00055, 0.6) + wave(t, 0.27, 0.00016, 2.1),
+      accuracy: 7.5 + wave(t, 0.4, 1.2),
+      altitude: 52 + wave(t, 0.15, 1.5),
+      altitudeAccuracy: 4,
+      speed: Math.max(0, 1.4 + wave(t, 0.5, 0.25)),
+      heading: null,
+      magneticHeading: null,
+      trueHeading: null,
+      headingAccuracy: null,
+      course: null,
     },
   }
 }
