@@ -11,7 +11,7 @@ if (!meta) {
   })
 }
 
-const { t, locale } = useI18n()
+const { t, locale, n } = useI18n()
 const { chartWindow, unitSystem } = usePreferences()
 const {
   status,
@@ -28,9 +28,9 @@ const {
 const windowMs = ref<number>(chartWindow.value)
 
 const windows = computed(() => [
-  { value: 30_000, label: `${formatCompactNumber(30, locale.value, 0)} ${t('units.secShort')}` },
-  { value: 120_000, label: `${formatCompactNumber(2, locale.value, 0)} ${t('units.minShort')}` },
-  { value: 300_000, label: `${formatCompactNumber(5, locale.value, 0)} ${t('units.minShort')}` },
+  { value: 30_000, label: `${n(30, 'compact')} ${t('units.secShort')}` },
+  { value: 120_000, label: `${n(2, 'compact')} ${t('units.minShort')}` },
+  { value: 300_000, label: `${n(5, 'compact')} ${t('units.minShort')}` },
 ])
 
 const unit = computed(() => meta.unitKey
@@ -66,7 +66,11 @@ const readout = computed(() => {
   return resultant(displayValues.value)
 })
 
-const readoutText = computed(() => formatNumber(readout.value, locale.value, meta.decimals))
+const readoutText = computed(() =>
+  readout.value !== null && Number.isFinite(readout.value)
+    ? n(readout.value, { key: 'number', minimumFractionDigits: meta.decimals, maximumFractionDigits: meta.decimals })
+    : '—',
+)
 
 const statusLabel = computed(() => {
   switch (status.value) {
@@ -125,15 +129,15 @@ const specs = computed(() => {
     },
     {
       label: t('sensor.power'),
-      value: `${formatCompactNumber(data.power, locale.value, 2)} mA`,
+      value: `${n(data.power, { key: 'compact', maximumFractionDigits: 2 })} mA`,
     },
     {
       label: t('sensor.resolution'),
-      value: `${formatCompactNumber(resolution, locale.value, 4)}${suffix}`,
+      value: `${n(resolution, { key: 'compact', maximumFractionDigits: 4 })}${suffix}`,
     },
     {
       label: t('sensor.range'),
-      value: `±${formatCompactNumber(maxRange, locale.value, 2)}${suffix}`,
+      value: `±${n(maxRange, { key: 'compact', maximumFractionDigits: 2 })}${suffix}`,
     },
     {
       label: t('sensor.minDelay'),
@@ -214,7 +218,7 @@ const failed = computed(() => status.value === 'error')
       </template>
     </StatePanel>
 
-    <div v-else class="grid grid-cols-1 items-start gap-x-4 gap-y-5 md:grid-cols-2 lg:grid-cols-5">
+    <div v-else class="flex flex-col gap-4">
       <div class="min-w-0 lg:col-span-3">
         <div class="pt-1">
           <template v-if="showResultantLayout">
@@ -241,7 +245,7 @@ const failed = computed(() => status.value === 'error')
                 class="mt-0.5 font-mono text-lg font-medium tabular-nums"
                 :class="(displayValues[index] ?? 0) < 0 ? 'text-muted' : 'text-default'"
               >
-                {{ formatNumber(displayValues[index], locale, meta.decimals) }}
+                {{ displayValues[index] !== undefined && Number.isFinite(displayValues[index]) ? $n(displayValues[index], { key: 'number', minimumFractionDigits: meta.decimals, maximumFractionDigits: meta.decimals }) : '—' }}
               </div>
             </div>
           </div>
@@ -305,13 +309,13 @@ const failed = computed(() => status.value === 'error')
                   {{ label }}
                 </div>
                 <div class="font-mono py-0.5 text-right text-sm tabular-nums text-default">
-                  {{ formatNumber(stats[index]?.min, locale, meta.decimals) }}
+                  {{ stats[index]?.min !== undefined && Number.isFinite(stats[index]?.min) ? $n(stats[index]!.min, { key: 'number', minimumFractionDigits: meta.decimals, maximumFractionDigits: meta.decimals }) : '—' }}
                 </div>
                 <div class="font-mono py-0.5 text-right text-sm tabular-nums text-default">
-                  {{ formatNumber(stats[index]?.max, locale, meta.decimals) }}
+                  {{ stats[index]?.max !== undefined && Number.isFinite(stats[index]?.max) ? $n(stats[index]!.max, { key: 'number', minimumFractionDigits: meta.decimals, maximumFractionDigits: meta.decimals }) : '—' }}
                 </div>
                 <div class="font-mono py-0.5 text-right text-sm tabular-nums text-default">
-                  {{ formatNumber(stats[index]?.avg, locale, meta.decimals) }}
+                  {{ stats[index]?.avg !== undefined && Number.isFinite(stats[index]?.avg) ? $n(stats[index]!.avg, { key: 'number', minimumFractionDigits: meta.decimals, maximumFractionDigits: meta.decimals }) : '—' }}
                 </div>
               </template>
             </div>

@@ -284,7 +284,7 @@ onBeforeUnmount(async () => {
             <DefRow :label="t('connection.ssid')" :value="wifi.ssid || (wifi.hidden ? t('connection.hidden') : '—')" />
             <DefRow :label="t('connection.signal')" mono>
               <template #value>
-                <span>{{ wifi.rssi !== undefined ? `${formatCompactNumber(wifi.rssi, locale, 0)} dBm` : '—' }}</span>
+                <span>{{ wifi.rssi !== undefined ? `${$n(wifi.rssi, { key: 'compact', maximumFractionDigits: 0 })} dBm` : '—' }}</span>
                 <span class="inline-flex h-3 items-end gap-0.5">
                   <span
                     v-for="index in 4"
@@ -297,7 +297,7 @@ onBeforeUnmount(async () => {
               </template>
             </DefRow>
             <DefRow :label="t('connection.frequency')" :value="formatFrequency(wifi.frequency ? wifi.frequency * 1e6 : undefined, locale)" mono />
-            <DefRow :label="t('connection.linkSpeed')" :value="wifi.linkSpeed !== undefined ? `${formatCompactNumber(wifi.linkSpeed, locale, 0)} Mbps` : '—'" mono />
+            <DefRow :label="t('connection.linkSpeed')" :value="wifi.linkSpeed !== undefined ? `${$n(wifi.linkSpeed, { key: 'compact', maximumFractionDigits: 0 })} Mbps` : '—'" mono />
             <DefRow :label="t('connection.standard')" :value="wifi.standard ? wifiStandardLabel(wifi.standard) : '—'" />
             <DefRow :label="t('connection.security')" :value="wifi.securityType ? securityLabel(wifi.securityType) : '—'" />
             <DefRow :label="t('connection.bssid')" :value="wifi.bssid || '—'" mono />
@@ -310,7 +310,7 @@ onBeforeUnmount(async () => {
             <DefRow :label="t('connection.generation')" :value="cellular.generation?.toUpperCase() ?? '—'" mono />
             <DefRow :label="t('connection.signal')" mono>
               <template #value>
-                <span>{{ cellular.signalDbm !== undefined ? `${formatCompactNumber(cellular.signalDbm, locale, 0)} dBm` : '—' }}</span>
+                <span>{{ cellular.signalDbm !== undefined ? `${$n(cellular.signalDbm, { key: 'compact', maximumFractionDigits: 0 })} dBm` : '—' }}</span>
                 <span class="inline-flex h-3 items-end gap-0.5">
                   <span
                     v-for="index in 4"
@@ -333,7 +333,7 @@ onBeforeUnmount(async () => {
             <DefRow :label="t('connection.ipv6')" :value="ipv6.length > 0 ? ipv6.join(', ') : '—'" mono />
             <DefRow :label="t('connection.interface')" :value="link.interfaceName || '—'" mono />
             <DefRow :label="t('connection.dns')" :value="link.dnsServers?.join(', ') || '—'" mono />
-            <DefRow :label="t('connection.mtu')" :value="link.mtu !== undefined ? `${formatCompactNumber(link.mtu, locale, 0)} B` : '—'" mono />
+            <DefRow :label="t('connection.mtu')" :value="link.mtu !== undefined ? `${$n(link.mtu, { key: 'compact', maximumFractionDigits: 0 })} B` : '—'" mono />
             <DefRow :label="t('connection.proxy')" :value="link.proxy || '—'" mono />
           </div>
         </PageSection>

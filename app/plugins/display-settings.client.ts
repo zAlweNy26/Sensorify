@@ -1,6 +1,5 @@
 import { KeepAwake } from '@capacitor-community/keep-awake'
 import { ScreenOrientation } from '@capacitor/screen-orientation'
-import { usePreferences } from '~/composables/usePreferences'
 
 async function applyKeepAwake(enabled: boolean) {
   try {

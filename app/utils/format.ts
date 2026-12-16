@@ -16,22 +16,6 @@ export interface TickScale {
   ticks: number[]
 }
 
-export function formatNumber(value: number | null | undefined, locale: string, decimals = 2): string {
-  if (value === null || value === undefined || !Number.isFinite(value))
-    return '—'
-
-  return new Intl.NumberFormat(locale, {
-    minimumFractionDigits: decimals,
-    maximumFractionDigits: decimals,
-  }).format(value)
-}
-
-export function formatCompactNumber(value: number, locale: string, maximumFractionDigits = 1): string {
-  return new Intl.NumberFormat(locale, {
-    maximumFractionDigits,
-  }).format(value)
-}
-
 export function formatBytes(value: number | null | undefined, locale: string): string {
   if (value === null || value === undefined || !Number.isFinite(value) || value < 0)
     return '—'
@@ -52,7 +36,7 @@ export function formatBytes(value: number | null | undefined, locale: string): s
       : size >= 10
         ? 1
         : 2
-  return `${formatCompactNumber(size, locale, decimals)} ${units[unit]}`
+  return `${new Intl.NumberFormat(locale, { maximumFractionDigits: decimals }).format(size)} ${units[unit]}`
 }
 
 export function formatFrequency(value: number | null | undefined, locale: string): string {
@@ -60,12 +44,12 @@ export function formatFrequency(value: number | null | undefined, locale: string
     return '—'
 
   if (value >= 1e9)
-    return `${formatCompactNumber(value / 1e9, locale, 2)} GHz`
+    return `${new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(value / 1e9)} GHz`
 
   if (value >= 1e6)
-    return `${formatCompactNumber(value / 1e6, locale, 0)} MHz`
+    return `${new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }).format(value / 1e6)} MHz`
 
-  return `${formatCompactNumber(value, locale, 0)} Hz`
+  return `${new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }).format(value)} Hz`
 }
 
 export function formatMicroseconds(value: number | null | undefined, locale: string): string {
@@ -73,12 +57,13 @@ export function formatMicroseconds(value: number | null | undefined, locale: str
     return '—'
 
   if (value >= 1000) {
-    return `${formatCompactNumber(value / 1000, locale, value >= 10000
+    const decimals = value >= 10000
       ? 0
-      : 1)} ms`
+      : 1
+    return `${new Intl.NumberFormat(locale, { maximumFractionDigits: decimals }).format(value / 1000)} ms`
   }
 
-  return `${formatCompactNumber(value, locale, 0)} µs`
+  return `${new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }).format(value)} µs`
 }
 
 export function seriesStats(samples: SensorSample[], index: number): SeriesStats {
@@ -161,9 +146,13 @@ export function clampPercent(value: number | null | undefined): number {
   return Math.min(100, Math.max(0, value))
 }
 
-export function cleanValue(value: string | null | undefined): string {
-  if (!value || !value.trim() || /^unknown$/i.test(value.trim()))
+export function cleanValue(value: string | number | null | undefined): string {
+  if (value === null || value === undefined)
     return '—'
 
-  return value
+  const text = String(value)
+  if (!text.trim() || /^unknown$/i.test(text.trim()))
+    return '—'
+
+  return text
 }

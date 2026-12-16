@@ -3,9 +3,16 @@ import type { SensorType } from '@danyalwe/capacitor-sensors'
 import { Sensors } from '@danyalwe/capacitor-sensors'
 
 const { t } = useI18n()
+const appPlatform = getAppPlatform()
+const platformKeys = {
+  android: 'missing.platformAndroid',
+  ios: 'missing.platformIos',
+  web: 'missing.platformWeb',
+} as const
 const status = ref<'loading' | 'ready' | 'error'>('loading')
 const errorMessage = ref('')
 const missing = ref<SensorMeta[]>([])
+const isEmpty = computed(() => status.value === 'ready' && missing.value.length === 0)
 const { demoMode } = usePreferences()
 const demo = computed(() => demoMode.value || isDemoMode())
 
@@ -35,8 +42,11 @@ onMounted(load)
 
 <template>
   <div>
-    <p class="max-w-prose text-base leading-relaxed text-muted">
-      {{ t('missing.description') }}
+    <p
+      class="max-w-prose text-base leading-relaxed text-muted"
+      :class="isEmpty && 'mx-auto text-center'"
+    >
+      {{ t('missing.description', { platform: t(platformKeys[appPlatform]) }) }}
     </p>
 
     <div v-if="status === 'loading'" class="pt-2">
@@ -63,13 +73,14 @@ onMounted(load)
       </template>
     </StatePanel>
 
-    <StatePanel
-      v-else-if="missing.length === 0"
-      icon="i-ph-check-circle"
-      tone="success"
-      :title="t('missing.allAvailable')"
-      :description="t('missing.allAvailableHint')"
-    />
+    <div v-else-if="isEmpty" class="flex flex-col items-center text-center">
+      <StatePanel
+        icon="i-ph-check-circle"
+        tone="success"
+        :title="t('missing.allAvailable')"
+        :description="t('missing.allAvailableHint')"
+      />
+    </div>
 
     <div v-else class="mt-5">
       <PageSection :title="t('missing.title')" :aside="`${missing.length}`">

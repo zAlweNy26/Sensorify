@@ -19,6 +19,12 @@ export default defineI18nConfig(() => ({
       decimal: {
         style: 'decimal', minimumFractionDigits: 2, maximumFractionDigits: 2,
       },
+      number: {
+        style: 'decimal', minimumFractionDigits: 2, maximumFractionDigits: 2,
+      },
+      compact: {
+        style: 'decimal', maximumFractionDigits: 1,
+      },
       integer: {
         style: 'decimal', maximumFractionDigits: 0,
       },
@@ -32,6 +38,12 @@ export default defineI18nConfig(() => ({
       },
       decimal: {
         style: 'decimal', minimumFractionDigits: 2, maximumFractionDigits: 2,
+      },
+      number: {
+        style: 'decimal', minimumFractionDigits: 2, maximumFractionDigits: 2,
+      },
+      compact: {
+        style: 'decimal', maximumFractionDigits: 1,
       },
       integer: {
         style: 'decimal', maximumFractionDigits: 0,
@@ -47,6 +59,12 @@ export default defineI18nConfig(() => ({
       decimal: {
         style: 'decimal', minimumFractionDigits: 2, maximumFractionDigits: 2,
       },
+      number: {
+        style: 'decimal', minimumFractionDigits: 2, maximumFractionDigits: 2,
+      },
+      compact: {
+        style: 'decimal', maximumFractionDigits: 1,
+      },
       integer: {
         style: 'decimal', maximumFractionDigits: 0,
       },
@@ -61,6 +79,12 @@ export default defineI18nConfig(() => ({
       decimal: {
         style: 'decimal', minimumFractionDigits: 2, maximumFractionDigits: 2,
       },
+      number: {
+        style: 'decimal', minimumFractionDigits: 2, maximumFractionDigits: 2,
+      },
+      compact: {
+        style: 'decimal', maximumFractionDigits: 1,
+      },
       integer: {
         style: 'decimal', maximumFractionDigits: 0,
       },
@@ -74,6 +98,12 @@ export default defineI18nConfig(() => ({
       },
       decimal: {
         style: 'decimal', minimumFractionDigits: 2, maximumFractionDigits: 2,
+      },
+      number: {
+        style: 'decimal', minimumFractionDigits: 2, maximumFractionDigits: 2,
+      },
+      compact: {
+        style: 'decimal', maximumFractionDigits: 1,
       },
       integer: {
         style: 'decimal', maximumFractionDigits: 0,

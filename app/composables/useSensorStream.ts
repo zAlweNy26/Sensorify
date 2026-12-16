@@ -1,7 +1,6 @@
 import type { PluginListenerHandle } from '@capacitor/core'
 import type { SensorInfos, SensorResult, SensorType } from '@danyalwe/capacitor-sensors'
 import { Sensors } from '@danyalwe/capacitor-sensors'
-import { SAMPLING_RATE_INTERVALS } from '~/utils/settings'
 
 export type SensorStreamStatus = 'idle' | 'waiting' | 'live' | 'paused' | 'unavailable' | 'denied' | 'error'
 

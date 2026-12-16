@@ -1,6 +1,4 @@
 import { Preferences } from '@capacitor/preferences'
-import { usePreferences } from '~/composables/usePreferences'
-import { initializeSettings, LEGACY_SETTINGS_KEYS } from '~/utils/settings'
 
 export default defineNuxtPlugin({
   name: 'settings',

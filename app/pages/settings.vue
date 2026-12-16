@@ -1,14 +1,7 @@
 <script setup lang="ts">
 import type { ChartWindow, SamplingRate, UnitSystem } from '~/utils/settings'
-import {
-  CHART_WINDOW_OPTIONS,
-  parseChartWindow,
-  parseSamplingRate,
-  parseUnitSystem,
-  SAMPLING_RATE_INTERVALS,
-} from '~/utils/settings'
 
-const { t, locales, locale, setLocale } = useI18n()
+const { t, locales, locale, setLocale, n } = useI18n()
 const colorMode = useColorMode()
 const runtimeConfig = useRuntimeConfig()
 const {
@@ -66,8 +59,8 @@ const unitOptions = computed(() => [
 const chartWindowOptions = computed(() => CHART_WINDOW_OPTIONS.map(value => ({
   value,
   label: value === 30_000
-    ? `${formatCompactNumber(30, locale.value, 0)} ${t('units.secShort')}`
-    : `${formatCompactNumber(value / 60_000, locale.value, 0)} ${t('units.minShort')}`,
+    ? `${n(30, { key: 'compact', maximumFractionDigits: 0 })} ${t('units.secShort')}`
+    : `${n(value / 60_000, { key: 'compact', maximumFractionDigits: 0 })} ${t('units.minShort')}`,
 })))
 
 const samplingRateOptions = computed(() => [
@@ -89,10 +82,9 @@ const activeUnits = computed(() => unitSystem.value === 'metric'
   ? 'm/s² · °C · hPa · cm'
   : 'ft/s² · °F · inHg · in')
 
-const samplingFrequency = computed(() => formatCompactNumber(
+const samplingFrequency = computed(() => n(
   1000 / SAMPLING_RATE_INTERVALS[samplingRate.value],
-  locale.value,
-  0,
+  { key: 'compact', maximumFractionDigits: 0 },
 ))
 
 const samplingHint = computed(() => {

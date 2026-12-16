@@ -42,11 +42,11 @@ const cpuClusters = computed(() =>
 const softwareValue = computed(() => {
   const data = infos.value
   if (!data)
-    return '—'
+    return null
 
-  return cleanValue(data.sdkName
+  return data.sdkName
     ? `${data.sdkName} ${data.sdkVersion ?? ''}`.trim()
-    : data.sdkVersion?.toString())
+    : data.sdkVersion?.toString()
 })
 
 function featureLabel(feature: string): string {
@@ -153,38 +153,38 @@ onBeforeUnmount(() => {
 
       <PageSection :title="t('system.device')">
         <div>
-          <DefRow :label="t('system.brand')" :value="cleanValue(infos.brandName)" />
-          <DefRow :label="t('system.model')" :value="cleanValue(infos.modelID)" mono />
-          <DefRow :label="t('system.modelCode')" :value="cleanValue(infos.modelCodeName)" mono />
-          <DefRow :label="t('system.manufacturer')" :value="cleanValue(infos.manufacturer)" />
-          <DefRow :label="t('system.board')" :value="cleanValue(infos.boardName)" mono />
-          <DefRow :label="t('system.deviceId')" :value="cleanValue(infos.deviceID)" mono />
-          <DefRow :label="t('system.timezone')" :value="cleanValue(infos.timezone)" mono />
+          <DefRow :label="t('system.brand')" :value="infos.brandName" />
+          <DefRow :label="t('system.model')" :value="infos.modelID" mono />
+          <DefRow :label="t('system.modelCode')" :value="infos.modelCodeName" mono />
+          <DefRow :label="t('system.manufacturer')" :value="infos.manufacturer" />
+          <DefRow :label="t('system.board')" :value="infos.boardName" mono />
+          <DefRow :label="t('system.deviceId')" :value="infos.deviceID" mono />
+          <DefRow :label="t('system.timezone')" :value="infos.timezone" mono />
         </div>
       </PageSection>
 
       <PageSection :title="t('system.software')">
         <div>
-          <DefRow :label="t('system.os')" :value="cleanValue(infos.osName)" />
-          <DefRow :label="t('system.osVersion')" :value="cleanValue(infos.osVersion)" mono />
+          <DefRow :label="t('system.os')" :value="infos.osName" />
+          <DefRow :label="t('system.osVersion')" :value="infos.osVersion" mono />
           <DefRow :label="t('system.sdk')" :value="softwareValue" mono />
-          <DefRow :label="t('system.securityPatch')" :value="cleanValue(infos.securityPatch)" mono />
-          <DefRow :label="t('system.uiVersion')" :value="cleanValue(infos.uiVersion)" mono />
-          <DefRow :label="t('system.bootloader')" :value="cleanValue(infos.bootloaderVersion)" mono />
-          <DefRow :label="t('system.abis')" :value="cleanValue(infos.supportedABIs?.join(', '))" mono />
-          <DefRow :label="t('system.locales')" :value="cleanValue(infos.locales?.join(', '))" mono />
+          <DefRow :label="t('system.securityPatch')" :value="infos.securityPatch" mono />
+          <DefRow :label="t('system.uiVersion')" :value="infos.uiVersion" mono />
+          <DefRow :label="t('system.bootloader')" :value="infos.bootloaderVersion" mono />
+          <DefRow :label="t('system.abis')" :value="infos.supportedABIs?.join(', ')" mono />
+          <DefRow :label="t('system.locales')" :value="infos.locales?.join(', ')" mono />
         </div>
       </PageSection>
 
       <PageSection :title="t('system.processor')">
         <div>
-          <DefRow :label="t('system.cpu')" :value="cleanValue(infos.cpuModel)" />
-          <DefRow :label="t('system.cores')" :value="String(infos.totalCores ?? '—')" mono />
+          <DefRow :label="t('system.cpu')" :value="infos.cpuModel" />
+          <DefRow :label="t('system.cores')" :value="infos.totalCores" mono />
           <DefRow
             v-for="cluster in cpuClusters"
             :key="cluster.label"
             :label="t('system.cluster')"
-            :value="`${formatCompactNumber(cluster.cores, locale, 0)} × ${cluster.label}`"
+            :value="`${$n(cluster.cores, { key: 'compact', maximumFractionDigits: 0 })} × ${cluster.label}`"
             mono
           />
         </div>

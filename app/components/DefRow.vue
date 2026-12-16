@@ -23,7 +23,7 @@ withDefaults(defineProps<{
       class="ml-auto min-w-0 truncate text-right text-default"
       :class="mono ? 'font-mono text-sm tabular-nums' : ''"
     >
-      {{ value ?? '—' }}
+      {{ cleanValue(value) }}
     </span>
   </div>
 </template>

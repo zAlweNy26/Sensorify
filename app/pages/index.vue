@@ -3,7 +3,7 @@ import type { SensorType } from '@danyalwe/capacitor-sensors'
 import type { SensorGroup, SensorMeta } from '~/utils/sensors'
 import { Sensors } from '@danyalwe/capacitor-sensors'
 
-const { t, locale } = useI18n()
+const { t, locale, n } = useI18n()
 const { battery, network, runtime, system } = useDeviceSnapshot()
 
 const status = ref<'loading' | 'ready' | 'error'>('loading')
@@ -73,7 +73,7 @@ const batteryDisplay = computed(() => {
     : t('battery.discharging')
 
   return {
-    value: formatCompactNumber(data.level, locale.value, 0),
+    value: n(data.level, { key: 'compact', maximumFractionDigits: 0 }),
     unit: '%',
     sub: state,
     charging: data.isCharging,
@@ -91,7 +91,7 @@ const networkDisplay = computed(() => {
   const parts: string[] = []
 
   if (data.wifi?.rssi !== undefined)
-    parts.push(`${formatCompactNumber(data.wifi.rssi, locale.value, 0)} dBm`)
+    parts.push(`${n(data.wifi.rssi, { key: 'compact', maximumFractionDigits: 0 })} dBm`)
 
   if (data.wifi?.frequency !== undefined)
     parts.push(formatFrequency(data.wifi.frequency * 1e6, locale.value))
@@ -121,7 +121,7 @@ const storageDisplay = computed(() => {
     return { value: '—', unit: '', sub: '' }
 
   return {
-    value: formatCompactNumber(storagePercent.value, locale.value, 0),
+    value: n(storagePercent.value, { key: 'compact', maximumFractionDigits: 0 }),
     unit: '%',
     sub: `${formatBytes(runtime.value.usedHDD, locale.value)} / ${formatBytes(system.value.totalHDD, locale.value)}`,
   }

@@ -2,7 +2,7 @@
 import type { BatteryData, BatteryInfo } from '@danyalwe/capacitor-battery'
 import { Battery } from '@danyalwe/capacitor-battery'
 
-const { t, locale } = useI18n()
+const { t, n } = useI18n()
 const { unitSystem, demoMode } = usePreferences()
 const demo = computed(() => demoMode.value || isDemoMode())
 
@@ -58,7 +58,9 @@ function metric(value: number | undefined, decimals: number, unit: string) {
     ? convertUnitValue(value, unit, unitSystem.value)
     : null
   return {
-    text: formatNumber(converted, locale.value, decimals),
+    text: converted === null
+      ? '—'
+      : n(converted, { key: 'number', minimumFractionDigits: decimals, maximumFractionDigits: decimals }),
     unit: converted === null
       ? ''
       : getDisplayUnit(unit, unitSystem.value),
@@ -73,14 +75,14 @@ function formatMinutes(minutes?: number): string | null {
   const rest = Math.round(minutes % 60)
 
   if (hours > 0) {
-    const hourPart = `${formatCompactNumber(hours, locale.value, 0)} ${t('units.hourShort')}`
+    const hourPart = `${n(hours, { key: 'compact', maximumFractionDigits: 0 })} ${t('units.hourShort')}`
     const minutePart = rest > 0
-      ? `${formatCompactNumber(rest, locale.value, 0)} ${t('units.minShort')}`
+      ? `${n(rest, { key: 'compact', maximumFractionDigits: 0 })} ${t('units.minShort')}`
       : ''
     return `${hourPart} ${minutePart}`.trim()
   }
 
-  return `${formatCompactNumber(rest, locale.value, 0)} ${t('units.minShort')}`
+  return `${n(rest, { key: 'compact', maximumFractionDigits: 0 })} ${t('units.minShort')}`
 }
 
 function batteryStateLabel(value: string): string {
@@ -174,20 +176,16 @@ onBeforeUnmount(() => {
       :description="t('battery.noBatteryHint')"
     />
 
-    <div v-else class="grid grid-cols-1 items-start gap-x-4 gap-y-5 md:grid-cols-2">
+    <div v-else class="flex flex-col gap-5">
       <div class="min-w-0">
         <div>
           <div class="flex items-end gap-3">
-            <div class="flex items-baseline gap-0.5 font-mono text-6xl font-semibold leading-none tabular-nums tracking-tighter text-primary">
-              {{ formatCompactNumber(level ?? 0, locale, 0) }}
-              <span class="text-2xl font-medium tracking-tight text-muted">%</span>
+            <div class="flex items-baseline gap-0.5 font-mono text-6xl font-semibold leading-none tabular-nums tracking-wider text-primary">
+              {{ $n(level ?? 0, { key: 'compact', maximumFractionDigits: 0 }) }}
+              <span class="text-2xl font-medium text-muted">%</span>
             </div>
             <div class="flex items-center gap-1.5 pb-2 text-sm text-muted">
-              <UIcon
-                v-if="data?.isCharging"
-                name="i-ph-lightning-fill"
-                class="size-4 text-app-warn"
-              />
+              <UIcon v-if="data?.isCharging" name="i-ph-lightning-fill" class="size-4 text-app-warn" />
               <span>{{ stateLine || '—' }}</span>
             </div>
           </div>
@@ -198,8 +196,8 @@ onBeforeUnmount(() => {
             :label="t('battery.level')"
           />
           <div class="mt-1.5 flex justify-between">
-            <span class="font-mono text-xs tabular-nums text-dimmed">{{ formatCompactNumber(0, locale, 0) }}%</span>
-            <span class="font-mono text-xs tabular-nums text-dimmed">{{ formatCompactNumber(100, locale, 0) }}%</span>
+            <span class="font-mono text-xs tabular-nums text-dimmed">{{ $n(0, 'compact') }}%</span>
+            <span class="font-mono text-xs tabular-nums text-dimmed">{{ $n(100, 'compact') }}%</span>
           </div>
         </div>
 
@@ -237,9 +235,9 @@ onBeforeUnmount(() => {
 
         <PageSection :title="t('battery.batteryInfo')">
           <div>
-            <DefRow :label="t('battery.designCapacity')" :value="infos?.totalCapacity ? `${formatCompactNumber(infos.totalCapacity, locale, 0)} mAh` : '—'" mono />
-            <DefRow :label="t('battery.currentCapacity')" :value="data?.currentCapacity ? `${formatCompactNumber(data.currentCapacity, locale, 0)} mAh` : '—'" mono />
-            <DefRow :label="t('battery.technology')" :value="cleanValue(infos?.technology)" />
+            <DefRow :label="t('battery.designCapacity')" :value="infos?.totalCapacity ? `${$n(infos.totalCapacity, { key: 'compact', maximumFractionDigits: 0 })} mAh` : '—'" mono />
+            <DefRow :label="t('battery.currentCapacity')" :value="data?.currentCapacity ? `${$n(data.currentCapacity, { key: 'compact', maximumFractionDigits: 0 })} mAh` : '—'" mono />
+            <DefRow :label="t('battery.technology')" :value="infos?.technology" />
           </div>
         </PageSection>
       </div>

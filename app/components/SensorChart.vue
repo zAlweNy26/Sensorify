@@ -2,7 +2,6 @@
 import type { SensorSample } from '~/utils/format'
 import { defineChart, lineY } from '@tanstack/charts'
 import { scaleLinear } from '@tanstack/charts/scales/linear'
-import { formatCompactNumber, formatNumber, niceScale } from '~/utils/format'
 
 const props = defineProps<{
   samples: SensorSample[]
@@ -12,7 +11,7 @@ const props = defineProps<{
   decimals: number
 }>()
 
-const { t, locale } = useI18n()
+const { t, n } = useI18n()
 
 const DASHES = [
   '',
@@ -74,12 +73,10 @@ function relativeLabel(offset: number): string {
 
   const seconds = Math.round(offset / 1000)
   if (seconds < 60)
-    return `−${formatCompactNumber(seconds, locale.value)} ${t('units.secShort')}`
+    return `−${n(seconds, 'compact')} ${t('units.secShort')}`
 
   const minutes = offset / 60000
-  return `−${formatCompactNumber(minutes, locale.value, Number.isInteger(minutes)
-    ? 0
-    : 1)} ${t('units.minShort')}`
+  return `−${n(minutes, 'compact')} ${t('units.minShort')}`
 }
 
 function downsample<T>(rows: T[]): T[] {
@@ -166,7 +163,12 @@ const definition = computed(() => {
           tickLabels: { fontSize: 12 },
           ticks: {
             values: scale.ticks,
-            format: value => formatNumber(Number(value), locale.value, yDecimals),
+            format: (value) => {
+              const number = Number(value)
+              return Number.isFinite(number)
+                ? n(number, { key: 'number', minimumFractionDigits: yDecimals, maximumFractionDigits: yDecimals })
+                : '—'
+            },
           },
         },
       },
@@ -189,16 +191,14 @@ const definition = computed(() => {
         class="flex min-w-0 items-center gap-1.5 text-xs text-muted"
       >
         <span :style="legendLineStyle(index)" class="shrink-0" />
-        <span class="truncate font-mono tabular-nums">{{ label }} · {{ formatNumber(latest[index], locale, decimals) }}</span>
+        <span class="truncate font-mono tabular-nums">{{ label }} · {{ latest[index] !== undefined && Number.isFinite(latest[index]) ? $n(latest[index], { key: 'number', minimumFractionDigits: decimals, maximumFractionDigits: decimals }) : '—' }}</span>
       </span>
     </div>
     <UChart
       :definition="definition"
-      :height="168"
       :tooltip="false"
       :aria-label="ariaLabel"
       role="img"
-      class="mt-0.5"
       :ui="{ base: 'opacity-100' }"
     />
   </div>

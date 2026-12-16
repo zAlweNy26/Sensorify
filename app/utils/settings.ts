@@ -26,7 +26,11 @@ export const DEFAULT_KEEP_AWAKE = false
 export const DEFAULT_LOCK_ORIENTATION = false
 export const DEFAULT_DEMO_MODE = false
 
-export const CHART_WINDOW_OPTIONS: readonly ChartWindow[] = [30_000, 120_000, 300_000]
+export const CHART_WINDOW_OPTIONS: readonly ChartWindow[] = [
+  30_000,
+  120_000,
+  300_000,
+]
 
 export const SAMPLING_RATE_INTERVALS: Record<SamplingRate, number> = {
   fast: 50,

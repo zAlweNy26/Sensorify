@@ -1,13 +1,4 @@
 import type { ChartWindow, SamplingRate, UnitSystem } from '~/utils/settings'
-import {
-  DEFAULT_CHART_WINDOW,
-  DEFAULT_DEMO_MODE,
-  DEFAULT_KEEP_AWAKE,
-  DEFAULT_LOCK_ORIENTATION,
-  DEFAULT_SAMPLING_RATE,
-  DEFAULT_UNIT_SYSTEM,
-  SETTINGS_KEYS,
-} from '~/utils/settings'
 
 export function usePreferences() {
   const unitSystem = useState<UnitSystem>(SETTINGS_KEYS.unitSystem, () => DEFAULT_UNIT_SYSTEM)

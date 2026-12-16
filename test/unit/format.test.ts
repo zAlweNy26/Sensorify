@@ -3,18 +3,11 @@ import {
   cleanValue,
   formatBytes,
   formatFrequency,
-  formatNumber,
   niceScale,
   seriesStats,
 } from '../../app/utils/format'
 
 describe('format utilities', () => {
-  it('formats numbers with fixed decimals and locale separators', () => {
-    expect(formatNumber(9.81, 'en-GB', 2)).toBe('9.81')
-    expect(formatNumber(9.81, 'it-IT', 2)).toBe('9,81')
-    expect(formatNumber(null, 'en-GB', 2)).toBe('—')
-  })
-
   it('formats byte sizes with sensible precision', () => {
     expect(formatBytes(0, 'en-GB')).toBe('0 B')
     expect(formatBytes(1024, 'en-GB')).toBe('1 KB')
@@ -64,5 +57,6 @@ describe('format utilities', () => {
     expect(cleanValue('Unknown')).toBe('—')
     expect(cleanValue('  ')).toBe('—')
     expect(cleanValue(undefined)).toBe('—')
+    expect(cleanValue(0)).toBe('0')
   })
 })
