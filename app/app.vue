@@ -32,7 +32,7 @@ useHead(() => ({
 </script>
 
 <template>
-  <UApp :toaster="{ position: 'top-center', ui: { viewport: 'top-[calc(env(safe-area-inset-top,0px)+1rem)]' } }">
+  <UApp :toaster="{ position: 'top-center', ui: { viewport: 'top-safe-offset-4' } }">
     <a
       href="#main"
       class="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:rounded-md focus:bg-elevated focus:px-3 focus:py-2 focus:text-sm focus:text-highlighted"
@@ -40,7 +40,7 @@ useHead(() => ({
       {{ t('nav.skip') }}
     </a>
 
-    <div class="flex h-dvh w-full flex-col overflow-hidden bg-default pt-[env(safe-area-inset-top,0px)] pl-[env(safe-area-inset-left,0px)] pr-[env(safe-area-inset-right,0px)]">
+    <div class="flex h-dvh w-full flex-col overflow-hidden bg-default pt-safe px-safe">
       <NuxtRouteAnnouncer />
       <h1 class="sr-only">
         {{ title }}
@@ -50,7 +50,7 @@ useHead(() => ({
         <main
           id="main"
           tabindex="0"
-          class="relative min-h-0 flex-1 overflow-hidden pb-0 landscape:pb-[env(safe-area-inset-bottom,0px)] md:pb-[env(safe-area-inset-bottom,0px)]"
+          class="relative min-h-0 flex-1 overflow-hidden pb-0 landscape:pb-safe md:pb-safe"
         >
           <cap-router-outlet platform="auto" swipe-gesture="auto">
             <NuxtPage v-slot="{ Component, route: pageRoute }">

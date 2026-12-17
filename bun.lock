@@ -35,6 +35,7 @@
         "nuxt": "^4.7.1",
         "nuxt-svgo": "5.3.6",
         "tailwindcss": "^4.3.5",
+        "tailwindcss-safe-area": "^2.0.0",
         "typescript": "^6.0.3",
         "vue": "^3.5.47",
       },
@@ -2267,6 +2268,8 @@
     "tailwind-variants": ["tailwind-variants@3.2.2", "", { "peerDependencies": { "tailwind-merge": ">=3.0.0", "tailwindcss": "*" }, "optionalPeers": ["tailwind-merge"] }, "sha512-Mi4kHeMTLvKlM98XPnK+7HoBPmf4gygdFmqQPaDivc3DpYS6aIY6KiG/PgThrGvii5YZJqRsPz0aPyhoFzmZgg=="],
 
     "tailwindcss": ["tailwindcss@4.3.5", "", {}, "sha512-FcQk9BuffmEHJP2G0XmB2SplU1aLTI7j07Kunk+U74Ny+XiWOtzXz9aujFZ/avntw1e2cOv/3PkgzflQ7gX2vQ=="],
+
+    "tailwindcss-safe-area": ["tailwindcss-safe-area@2.0.0", "", { "peerDependencies": { "tailwindcss": "^4.0.0" } }, "sha512-pUk35FGSAmptpZ5JJQCk6uTKecQjYutvPYAEiof1Cs5WbI6aQwo13icrmQoCYPslm1+hFoIjNYYkHq4i+PPyAw=="],
 
     "tapable": ["tapable@2.3.6", "", {}, "sha512-PLvwBVHOkT+I3o03s88ZTNf9xid1+7kS5qGKxIXUsC8iEfpmvRYCzptLiajDcpbS8tVmMUlAFQk9NdgF1UUQWA=="],
 

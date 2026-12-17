@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { Map as MapLibreMap, Marker } from 'maplibre-gl'
+import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
 import 'maplibre-gl/dist/maplibre-gl.css'
 
 const { latitude, longitude } = defineProps<{
@@ -57,6 +58,8 @@ async function initMap() {
     if (!mapEl.value || unmounted)
       return
 
+    // MapLibre looks for its worker next to its own file, where Vite does not put it.
+    maplibre.setWorkerUrl(workerUrl)
     map = new maplibre.Map({
       container: mapEl.value,
       style: styleUrl(),
@@ -131,7 +134,7 @@ onBeforeUnmount(() => {
     <div
       v-show="!mapError"
       ref="mapEl"
-      class="absolute inset-0"
+      class="size-full"
     />
 
     <USkeleton

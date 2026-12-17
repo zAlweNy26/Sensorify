@@ -21,7 +21,7 @@ const items = computed(() => tabs.value.map(tab => ({
       link: 'h-full w-full flex-col justify-center gap-0.5 px-0 py-0 text-sm font-medium',
       linkLeadingIcon: 'size-5',
     }"
-    class="shrink-0 border-t border-muted bg-elevated pb-[env(safe-area-inset-bottom,0px)] landscape:hidden md:hidden"
+    class="shrink-0 border-t border-muted bg-elevated pb-safe landscape:hidden md:hidden"
     :aria-label="t('nav.primary')"
   />
 </template>

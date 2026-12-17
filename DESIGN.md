@@ -188,10 +188,11 @@ the Tailwind and Nuxt UI scales: `text-xs`/`sm`/`base`/`lg`/`xl`/`2xl`/`4xl`/`6x
 `rounded-sm`/`md`/`lg`/`xl`, `size-*`, `h-*`, `min-h-*`. Prefer Nuxt UI size
 props (`size="sm|md|lg"`) before overriding. Never write custom CSS classes or
 arbitrary pixel utilities (`text-[13.5px]`, `rounded-[10px]`,
-`tracking-[-0.01em]`). The only allowed arbitrary utilities are the
-environment-derived safe-area paddings (`pt-[env(safe-area-inset-top,0px)]`),
-the framework's page-transition/motion CSS, `data-[state=…]` variants, and the
-theme color tokens (`text-app-ok|warn|danger`).
+`tracking-[-0.01em]`). Safe-area spacing uses the `tailwindcss-safe-area`
+utilities (`pt-safe`, `px-safe`, `top-safe-offset-4`). The only allowed
+arbitrary utilities are the framework's page-transition/motion CSS,
+`data-[state=…]` variants, and the theme color tokens
+(`text-app-ok|warn|danger`).
 
 **The Tabular Rule.** Any value that can change while the user watches is set
 in Plex Mono with `font-variant-numeric: tabular-nums`. Never set changing
