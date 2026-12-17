@@ -52,7 +52,7 @@ describe('sensor permissions', () => {
     })
     sensorsMock.requestPermissions.mockResolvedValue({ sensors: 'granted' })
     sensorsMock.addListener.mockResolvedValue({
-      remove: vi.fn(),
+      remove: vi.fn(async () => {}),
     })
     sensorsMock.start.mockResolvedValue(undefined)
     sensorsMock.stop.mockResolvedValue(undefined)

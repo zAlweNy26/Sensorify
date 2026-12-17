@@ -6,6 +6,9 @@ project(':capacitor-android').projectDir = new File('../node_modules/@capacitor/
 include ':capacitor-community-keep-awake'
 project(':capacitor-community-keep-awake').projectDir = new File('../node_modules/@capacitor-community/keep-awake/android')
 
+include ':capacitor-app'
+project(':capacitor-app').projectDir = new File('../node_modules/@capacitor/app/android')
+
 include ':capacitor-geolocation'
 project(':capacitor-geolocation').projectDir = new File('../node_modules/@capacitor/geolocation/android')
 
@@ -15,14 +18,8 @@ project(':capacitor-preferences').projectDir = new File('../node_modules/@capaci
 include ':capacitor-screen-orientation'
 project(':capacitor-screen-orientation').projectDir = new File('../node_modules/@capacitor/screen-orientation/android')
 
-include ':capacitor-share'
-project(':capacitor-share').projectDir = new File('../node_modules/@capacitor/share/android')
-
 include ':capacitor-splash-screen'
 project(':capacitor-splash-screen').projectDir = new File('../node_modules/@capacitor/splash-screen/android')
-
-include ':capacitor-status-bar'
-project(':capacitor-status-bar').projectDir = new File('../node_modules/@capacitor/status-bar/android')
 
 include ':danyalwe-capacitor-battery'
 project(':danyalwe-capacitor-battery').projectDir = new File('../node_modules/@danyalwe/capacitor-battery/android')
@@ -30,14 +27,14 @@ project(':danyalwe-capacitor-battery').projectDir = new File('../node_modules/@d
 include ':danyalwe-capacitor-camera'
 project(':danyalwe-capacitor-camera').projectDir = new File('../node_modules/@danyalwe/capacitor-camera/android')
 
-include ':danyalwe-capacitor-sound'
-project(':danyalwe-capacitor-sound').projectDir = new File('../node_modules/@danyalwe/capacitor-sound/android')
-
 include ':danyalwe-capacitor-connection'
 project(':danyalwe-capacitor-connection').projectDir = new File('../node_modules/@danyalwe/capacitor-connection/android')
 
 include ':danyalwe-capacitor-sensors'
 project(':danyalwe-capacitor-sensors').projectDir = new File('../node_modules/@danyalwe/capacitor-sensors/android')
+
+include ':danyalwe-capacitor-sound'
+project(':danyalwe-capacitor-sound').projectDir = new File('../node_modules/@danyalwe/capacitor-sound/android')
 
 include ':danyalwe-capacitor-systeminfo'
 project(':danyalwe-capacitor-systeminfo').projectDir = new File('../node_modules/@danyalwe/capacitor-systeminfo/android')

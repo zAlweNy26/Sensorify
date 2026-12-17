@@ -1,4 +1,4 @@
-import type { UnitSystem } from '~/utils/settings'
+import type { UnitSystem } from './settings'
 
 interface ImperialUnit {
   unit: string
@@ -23,6 +23,8 @@ const IMPERIAL_UNITS: Record<string, ImperialUnit> = {
     convert: value => value / 2.54,
   },
 }
+
+export const CONVERTIBLE_UNITS = Object.keys(IMPERIAL_UNITS)
 
 export function hasUnitConversion(unit: string): boolean {
   return unit in IMPERIAL_UNITS

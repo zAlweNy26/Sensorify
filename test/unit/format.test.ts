@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest'
 import {
   cleanValue,
   formatBytes,
+  formatFixed,
   formatFrequency,
-  niceScale,
   seriesStats,
 } from '../../app/utils/format'
 
@@ -43,13 +43,11 @@ describe('format utilities', () => {
     expect(seriesStats(samples, 5)).toEqual({ min: null, max: null, avg: null })
   })
 
-  it('produces a scale that brackets the data', () => {
-    const scale = niceScale(9.86, 9.94)
-    expect(scale.min).toBeLessThanOrEqual(9.86)
-    expect(scale.max).toBeGreaterThanOrEqual(9.94)
-    expect(scale.step).toBeGreaterThan(0)
-    expect(scale.ticks.at(0)).toBe(scale.min)
-    expect(scale.ticks.at(-1)).toBe(scale.max)
+  it('formats fixed decimals and falls back for missing values', () => {
+    expect(formatFixed(1234.5, 'en-GB', 2)).toBe('1,234.50')
+    expect(formatFixed(0, 'it-IT', 1)).toBe('0,0')
+    expect(formatFixed(null, 'en-GB', 2)).toBe('—')
+    expect(formatFixed(Number.NaN, 'en-GB', 2)).toBe('—')
   })
 
   it('cleans unknown device strings', () => {

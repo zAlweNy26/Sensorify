@@ -2,7 +2,7 @@
 import type { Map as MapLibreMap, Marker } from 'maplibre-gl'
 import 'maplibre-gl/dist/maplibre-gl.css'
 
-const props = defineProps<{
+const { latitude, longitude } = defineProps<{
   latitude: number
   longitude: number
 }>()
@@ -13,7 +13,7 @@ const colorMode = useColorMode()
 const LIGHT_STYLE = 'https://tiles.openfreemap.org/styles/positron'
 const DARK_STYLE = 'https://tiles.openfreemap.org/styles/dark'
 
-const mapEl = ref<HTMLDivElement | null>(null)
+const mapEl = useTemplateRef('mapEl')
 const mapReady = ref(false)
 const mapError = ref(false)
 
@@ -60,7 +60,7 @@ async function initMap() {
     map = new maplibre.Map({
       container: mapEl.value,
       style: styleUrl(),
-      center: [props.longitude, props.latitude],
+      center: [longitude, latitude],
       zoom: 15,
       attributionControl: false,
       cooperativeGestures: true,
@@ -80,7 +80,7 @@ async function initMap() {
     const markerEl = document.createElement('div')
     markerEl.className = 'size-4 rounded-full border-2 border-default bg-primary'
     marker = new maplibre.Marker({ element: markerEl })
-      .setLngLat([props.longitude, props.latitude])
+      .setLngLat([longitude, latitude])
       .addTo(map)
   }
   catch {
@@ -89,13 +89,13 @@ async function initMap() {
 }
 
 watch(
-  () => [props.latitude, props.longitude] as const,
-  ([latitude, longitude]) => {
+  () => [longitude, latitude] as [number, number],
+  (center) => {
     if (!map)
       return
-    marker?.setLngLat([longitude, latitude])
+    marker?.setLngLat(center)
     map.easeTo({
-      center: [longitude, latitude],
+      center,
       duration: 400,
     })
   },

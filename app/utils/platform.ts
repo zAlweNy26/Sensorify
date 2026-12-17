@@ -8,3 +8,7 @@ export function getAppPlatform(): AppPlatform {
     return platform
   return 'web'
 }
+
+export function hasWebMicrophone(): boolean {
+  return typeof navigator !== 'undefined' && typeof navigator.mediaDevices?.getUserMedia === 'function'
+}

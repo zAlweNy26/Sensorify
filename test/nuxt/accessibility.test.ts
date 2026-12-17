@@ -2,7 +2,6 @@ import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { describe, expect, it } from 'vitest'
 import DefRow from '~/components/DefRow.vue'
 import MeterBar from '~/components/MeterBar.vue'
-import PageSection from '~/components/PageSection.vue'
 
 describe('shared data components', () => {
   it('renders DefRow as semantic definition terms without truncating values', async () => {

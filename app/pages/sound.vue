@@ -2,24 +2,52 @@
 import type { SoundLevel } from '@danyalwe/capacitor-sound'
 import type { SensorSample } from '~/utils/format'
 import { Sound } from '@danyalwe/capacitor-sound'
+import { useIntervalFn } from '@vueuse/core'
 
-type Status = 'loading' | 'ready' | 'error' | 'denied' | 'unsupported'
+definePageMeta({ titleKey: 'sound.title', parent: '/' })
 
-const { t, n } = useI18n()
-const { demoMode } = usePreferences()
-const demo = computed(() => demoMode.value || isDemoMode())
+const WINDOW_MS = 10_000
+const DEMO_INTERVAL_MS = 250
 
-const status = ref<Status>('loading')
-const errorMessage = ref('')
+const { t, n, locale } = useI18n()
+const { demo } = usePreferences()
+
 const latest = ref<SoundLevel | null>(null)
 const samples = ref<SensorSample[]>([])
-let demoTimer: ReturnType<typeof setInterval> | undefined
 
-const noiseValue = computed(() =>
-  latest.value
-    ? n(latest.value.decibels, { key: 'number', minimumFractionDigits: 1, maximumFractionDigits: 1 })
-    : '—',
-)
+const { resume: startDemo } = useIntervalFn(pushDemoLevel, DEMO_INTERVAL_MS, { immediate: false })
+
+const { status, errorMessage, reload } = useDeviceData({
+  loadDemo() {
+    pushDemoLevel()
+    startDemo()
+  },
+  async load() {
+    latest.value = null
+    samples.value = []
+
+    if (getAppPlatform() === 'web' && !hasWebMicrophone())
+      throw new Error('Microphone not supported')
+    if (!await requestMicrophone())
+      throw new Error('Microphone permission denied')
+  },
+  stream: {
+    plugin: Sound,
+    listen: () => Sound.addListener('soundLevel', pushLevel),
+  },
+})
+
+const microphoneIssue = computed(() => {
+  if (status.value !== 'error')
+    return null
+  if (/permission|denied|not allowed|notallowed/i.test(errorMessage.value))
+    return 'denied'
+  if (/not available|not supported|unsupported/i.test(errorMessage.value))
+    return 'unsupported'
+  return null
+})
+
+const noiseValue = computed(() => formatFixed(latest.value?.decibels, locale.value, 1))
 
 const amplitudeValue = computed(() =>
   latest.value
@@ -33,29 +61,18 @@ const amplitudeText = computed(() => `${t('sound.amplitude')} = ${amplitudeValue
 const statusLiveText = computed(() => {
   if (status.value === 'ready')
     return t('sound.statusReady')
-  if (status.value === 'denied')
+  if (microphoneIssue.value === 'denied')
     return t('sound.permissionDenied')
-  if (status.value === 'unsupported')
+  if (microphoneIssue.value === 'unsupported')
     return t('sound.unsupported')
   if (status.value === 'error')
     return t('common.errorTitle')
   return ''
 })
 
-function hasWebMicrophone(): boolean {
-  return typeof navigator !== 'undefined' && typeof navigator.mediaDevices?.getUserMedia === 'function'
-}
-
-function isPermissionDenied(cause: unknown): boolean {
-  const message = cause instanceof Error
-    ? cause.message
-    : String(cause)
-  return /permission|denied|not allowed|notallowed/i.test(message)
-}
-
 function pushLevel(level: SoundLevel) {
   latest.value = level
-  const cutoff = level.timestamp - 10000
+  const cutoff = level.timestamp - WINDOW_MS
   samples.value = [
     ...samples.value,
     {
@@ -65,172 +82,76 @@ function pushLevel(level: SoundLevel) {
   ].filter(sample => sample.t >= cutoff)
 }
 
-async function cleanup() {
-  if (demoTimer !== undefined) {
-    clearInterval(demoTimer)
-    demoTimer = undefined
-  }
-
-  if (demo.value)
-    return
-
-  await Sound.stop().catch(() => {})
-  await Sound.removeAllListeners().catch(() => {})
+function pushDemoLevel() {
+  pushLevel(demoSoundLevel(Date.now() / 1000))
 }
 
-async function load() {
-  await cleanup()
-  status.value = 'loading'
-  errorMessage.value = ''
-  latest.value = null
-  samples.value = []
-
-  if (demo.value) {
-    pushLevel(demoSoundLevel(Date.now() / 1000))
-    demoTimer = setInterval(() => {
-      pushLevel(demoSoundLevel(Date.now() / 1000))
-    }, 250)
-    status.value = 'ready'
-    return
-  }
-
-  if (getAppPlatform() === 'web' && !hasWebMicrophone()) {
-    status.value = 'unsupported'
-    return
-  }
-
-  try {
-    let permission = await Sound.checkPermissions()
-    if (permission.microphone !== 'granted')
-      permission = await Sound.requestPermissions()
-
-    if (permission.microphone !== 'granted') {
-      status.value = 'denied'
-      return
-    }
-
-    await Sound.addListener('soundLevel', pushLevel)
-    await Sound.start()
-    status.value = 'ready'
-  }
-  catch (cause) {
-    await cleanup()
-
-    if (isPermissionDenied(cause)) {
-      status.value = 'denied'
-      return
-    }
-
-    const message = cause instanceof Error
-      ? cause.message
-      : String(cause)
-    if (/not available|not supported|unsupported/i.test(message)) {
-      status.value = 'unsupported'
-      errorMessage.value = message
-      return
-    }
-
-    status.value = 'error'
-    errorMessage.value = message
-  }
+async function requestMicrophone(): Promise<boolean> {
+  const { microphone } = await Sound.checkPermissions()
+  return microphone === 'granted'
+    || (await Sound.requestPermissions()).microphone === 'granted'
 }
-
-onMounted(load)
-onBeforeUnmount(() => {
-  void cleanup()
-})
 </script>
 
 <template>
   <div>
     <span class="sr-only" role="status" aria-live="polite">{{ statusLiveText }}</span>
-    <div v-if="status === 'loading'" class="space-y-2">
-      <USkeleton class="h-14 w-32" />
-      <USkeleton class="h-6 w-full" />
-      <USkeleton class="h-24 w-full" />
-    </div>
-
     <StatePanel
-      v-else-if="status === 'denied'"
+      v-if="microphoneIssue === 'denied'"
       icon="i-ph-microphone-slash"
       tone="warning"
       :title="t('sound.permissionDenied')"
       :description="t('sound.permissionHint')"
-    >
-      <template #action>
-        <UButton color="primary" size="sm" class="min-h-11" @click="load">
-          {{ t('common.retry') }}
-        </UButton>
-      </template>
-    </StatePanel>
+      @retry="reload"
+    />
 
     <StatePanel
-      v-else-if="status === 'unsupported'"
+      v-else-if="microphoneIssue === 'unsupported'"
       icon="i-ph-microphone-slash"
-      tone="muted"
       :title="t('sound.unsupported')"
-      :description="errorMessage || t('sound.unsupportedHint')"
-    >
-      <template #action>
-        <UButton color="primary" size="sm" class="min-h-11" @click="load">
-          {{ t('common.retry') }}
-        </UButton>
-      </template>
-    </StatePanel>
+      :description="t('sound.unsupportedHint')"
+      @retry="reload"
+    />
 
-    <StatePanel
-      v-else-if="status === 'error'"
-      icon="i-ph-warning-circle"
-      tone="error"
-      :title="t('common.errorTitle')"
-      :description="errorMessage"
-    >
-      <template #action>
-        <UButton color="primary" size="sm" class="min-h-11" @click="load">
-          {{ t('common.retry') }}
-        </UButton>
+    <PageState v-else :status="status" :error="errorMessage" @retry="reload">
+      <template #loading>
+        <div class="space-y-2">
+          <USkeleton class="h-14 w-32" />
+          <USkeleton class="h-6 w-full" />
+          <USkeleton class="h-24 w-full" />
+        </div>
       </template>
-    </StatePanel>
 
-    <div v-else class="flex flex-col gap-5">
-      <div>
-        <UBadge
-          v-if="demo"
-          color="neutral"
-          variant="outline"
-          size="md"
-          icon="i-ph-flask"
-          class="mb-2 rounded-full font-medium text-app-warn ring-muted"
-        >
-          {{ t('sensor.preview') }}
-        </UBadge>
-        <div class="flex items-baseline gap-2">
-          <span class="font-mono text-6xl font-semibold leading-none tabular-nums tracking-tighter text-primary">
-            {{ noiseValue }}
-          </span>
-          <span class="font-mono text-lg font-medium text-muted">dB</span>
+      <div class="flex flex-col gap-5">
+        <div>
+          <DemoBadge v-if="demo" class="mb-2" />
+          <div class="flex items-baseline gap-2">
+            <span class="font-mono text-6xl font-semibold leading-none tabular-nums tracking-tighter text-primary">
+              {{ noiseValue }}
+            </span>
+            <span class="font-mono text-lg font-medium text-muted">dB</span>
+          </div>
+          <div class="mt-2 text-sm text-muted">
+            {{ noiseText }}
+          </div>
+          <div class="text-sm text-muted">
+            {{ amplitudeText }}
+          </div>
         </div>
-        <div class="mt-2 text-sm text-muted">
-          {{ noiseText }}
-        </div>
-        <div class="text-sm text-muted">
-          {{ amplitudeText }}
-        </div>
+
+        <SensorChart
+          :samples="samples"
+          :window-ms="WINDOW_MS"
+          :labels="[t('sound.noise')]"
+          :decimals="1"
+        />
+
+        <PageSection :title="t('sound.title')">
+          <p class="mt-1 text-sm leading-relaxed text-muted">
+            {{ t('sound.info') }}
+          </p>
+        </PageSection>
       </div>
-
-      <SensorChart
-        :samples="samples"
-        :window-ms="10000"
-        :labels="[t('sound.noise')]"
-        unit="dB"
-        :decimals="1"
-      />
-
-      <PageSection :title="t('sound.title')">
-        <p class="mt-1 text-sm leading-relaxed text-muted">
-          {{ t('sound.info') }}
-        </p>
-      </PageSection>
-    </div>
+    </PageState>
   </div>
 </template>

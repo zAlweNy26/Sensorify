@@ -2,25 +2,8 @@ export function useNavTabs() {
   const { t } = useI18n()
   const route = useRoute()
 
-  const homeRoutes = [
-    '/',
-    '/system',
-    '/camera',
-    '/battery',
-    '/connection',
-    '/sound',
-    '/gps',
-  ]
-
-  function isActive(to: string): boolean {
-    if (to === '/')
-      return homeRoutes.includes(route.path) || route.path.startsWith('/sensor/')
-
-    if (to === '/settings')
-      return route.path === '/settings' || route.path.startsWith('/settings/') || route.path === '/privacy'
-
-    return route.path === to || route.path.startsWith(`${to}/`)
-  }
+  // A page without a parent is a tab itself. The matched path has no trailing slash.
+  const activePath = computed(() => route.meta.parent ?? route.matched[0]?.path)
 
   return computed(() => {
     const items = [
@@ -45,7 +28,7 @@ export function useNavTabs() {
     ]
 
     return items.map((tab) => {
-      const active = isActive(tab.to)
+      const active = tab.to === activePath.value
 
       return {
         'to': tab.to,

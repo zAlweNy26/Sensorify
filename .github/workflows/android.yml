@@ -6,30 +6,104 @@ on:
   pull_request:
     branches: [master]
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: Sensorify
+
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v3
-      - name: set up JDK 17
-        uses: actions/setup-java@v3
+      - uses: actions/checkout@v7
         with:
-          java-version: '17'
-          distribution: adopt
-      - name: Grant execute permission for gradlew
-        run: chmod +x gradlew
-      - name: Generate Release APK
-        run: ./gradlew assembleRelease -x lint
-      - name: Sign APK
-        uses: r0adkll/sign-android-release@v1
-        id: sign_app
+          path: Sensorify
+          persist-credentials: false
+
+      # package.json points to some plugins as ../capacitor-plugins/packages/*
+      - name: Check out the Capacitor plugins
+        uses: actions/checkout@v7
         with:
-          releaseDirectory: app/build/outputs/apk/release
-          signingKeyBase64: ${{ secrets.KEY_BASE64 }}
-          alias: ${{ secrets.KEY_ALIAS }}
-          keyStorePassword: ${{ secrets.STORE_PASSWORD }}
-          keyPassword: ${{ secrets.KEY_PASSWORD }}
-      - uses: actions/upload-artifact@v2
+          repository: zAlweNy26/capacitor-plugins
+          path: capacitor-plugins
+          persist-credentials: false
+
+      - uses: oven-sh/setup-bun@v2
+
+      # The Capacitor CLI runs on Node.
+      - uses: actions/setup-node@v7
         with:
-          name: release.apk
-          path: ${{steps.sign_app.outputs.signedReleaseFile}}
+          node-version: 24
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+
+      - name: Build the Capacitor plugins
+        working-directory: capacitor-plugins
+        run: |
+          bun install --frozen-lockfile
+          bun run build
+
+      # The postinstall script runs `cap sync`, which fails until the web app is built.
+      - name: Install dependencies
+        run: |
+          bun install --frozen-lockfile --ignore-scripts
+          bunx nuxt prepare
+
+      - name: Lint
+        run: bun run lint
+
+      - name: Type check
+        run: bun run typecheck
+
+      - name: Test
+        run: bun run test --run
+
+      - name: Build the web app and sync it to Android
+        run: |
+          bun run generate
+          bunx cap sync android
+
+      # Pull requests only check that the release builds: they never see the signing key.
+      - name: Build the unsigned release
+        if: github.event_name == 'pull_request'
+        working-directory: Sensorify/android
+        run: ./gradlew assembleRelease
+
+      - name: Build the signed release
+        if: github.event_name == 'push'
+        working-directory: Sensorify/android
+        env:
+          KEY_BASE64: ${{ secrets.KEY_BASE64 }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+        run: |
+          keystore="$RUNNER_TEMP/release.keystore"
+          trap 'rm -f "$keystore"' EXIT
+          printf '%s' "$KEY_BASE64" | base64 --decode > "$keystore"
+          ./gradlew assembleRelease bundleRelease \
+            -Pandroid.injected.signing.store.file="$keystore" \
+            -Pandroid.injected.signing.store.password="$STORE_PASSWORD" \
+            -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
+            -Pandroid.injected.signing.key.password="$KEY_PASSWORD"
+
+      - name: Upload the APK and the Play Store bundle
+        if: github.event_name == 'push'
+        uses: actions/upload-artifact@v7
+        with:
+          name: sensorify-release
+          path: |
+            Sensorify/android/app/build/outputs/apk/release/*.apk
+            Sensorify/android/app/build/outputs/bundle/release/*.aab
+          if-no-files-found: error

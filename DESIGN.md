@@ -172,7 +172,6 @@ into a terminal.
 
 - **Display** (Plex Mono 600, 60px/1, −0.05em / `text-6xl tracking-tighter`): the
   live resultant or level; one per screen.
-- **Headline** (Plex Sans 600, 18px / `text-lg`): app bar page titles.
 - **Title** (Plex Sans 600, 16px / `text-base`): section headings and data
   values.
 - **Body** (Plex Sans 400, 16px/1.5 / `text-base`): rows, prose, descriptions;
@@ -207,13 +206,13 @@ The system is flat. Depth is tonal: the page sits on `bg`, modules and status
 strips use `bg-elevated`, pressed/selected states use `bg-accented`. Hairline
 borders (`1px` at `--ui-border-muted` / `--ui-border`) separate rows and
 regions. There are no decorative drop shadows; the only animation of depth is
-the circular theme view-transition, and it is disabled under
+the theme cross-fade view-transition, and it is disabled under
 `prefers-reduced-motion`.
 
 ### Shadow Vocabulary
 
 - **None at rest** (`box-shadow: none`): every card, row, and panel.
-- **View-transition only**: the theme circle clip-path animation, not a shadow.
+- **View-transition only**: the theme cross-fade, not a shadow.
 
 ### Named Rules
 
@@ -229,14 +228,13 @@ icon controls and 46–64px for rows and tabs.
 ### Nuxt UI First
 
 **The Nuxt UI First Rule.** Always reach for a Nuxt UI component before writing
-custom markup: `UHeader`, `UPageSection`, `UChart`, `UButton`, `UBadge`,
+custom markup: `UPageSection`, `UChart`, `UButton`, `UBadge`,
 `UProgress`, `UTabs`, `UNavigationMenu`, `URadioGroup`, `UEmpty`, `UAlert`,
 `USkeleton`, `UIcon`, `ULink`. Restyle with the `ui` prop or utility classes
 instead of forking the component. Hand-roll only when Nuxt UI has no matching
 primitive (meter ticks, signal bars) or when the element is a pure
-layout/routing primitive (NuxtLink row wrappers, definition rows). `AppBar`,
-`PageSection` and `SensorChart` are thin wrappers over `UHeader`, `UPageSection`
-and `UChart`: they only add shell styling, localized labels, and the
+layout/routing primitive (NuxtLink row wrappers, definition rows). `PageSection`
+and `SensorChart` are thin wrappers over `UPageSection` and `UChart`: they only add shell styling, localized labels, and the
 legend/readout content.
 
 ### Buttons
@@ -264,8 +262,8 @@ legend/readout content.
 
 ### Navigation
 
-- **App bar:** 56px, page title 18/600 (`text-lg`), optional 36px back button, theme
-  toggle on the right; safe-area top padding.
+- **No app bar:** pages start at the content, below the safe-area top padding. The
+  page title is a screen-reader-only `h1`; theme is changed in Settings.
 - **Bottom tabs:** 64px + safe-area bottom, shown on portrait phones; three tabs
   (Home, Missing, Settings); 20px icons (`size-5`); 14px labels (`text-sm`);
   active state is green with a 20×2px top marker and `aria-current="page"`.
@@ -279,8 +277,8 @@ legend/readout content.
   paired sections; Settings: Display spanning two rows beside Sensors/About).
   Definition rows wrap their value below the label rather than truncating it
   when a column narrows or a translation is long.
-- **Detail back:** returns to the parent tab (`/` for sensors, battery,
-  connection, system; `/settings` for privacy).
+- **Detail pages:** keep their parent tab active (`/` for sensors, battery,
+  connection, system; `/settings` for privacy); tapping it returns there.
 
 ### Signature: Instrument chart
 

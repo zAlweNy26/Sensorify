@@ -1,4 +1,13 @@
+import type { Ref } from 'vue'
+import type { PreferenceName, SettingsStorage } from '~/utils/settings'
 import { Preferences } from '@capacitor/preferences'
+
+const storage: SettingsStorage = {
+  get: async key => (await Preferences.get({ key })).value,
+  set: async (key, value) => {
+    await Preferences.set({ key, value })
+  },
+}
 
 export default defineNuxtPlugin({
   name: 'settings',
@@ -7,75 +16,39 @@ export default defineNuxtPlugin({
   async setup(nuxtApp) {
     const i18n = nuxtApp.$i18n
     const colorMode = useColorMode()
-    const { unitSystem, chartWindow, samplingRate, keepAwake, lockOrientation, demoMode } = usePreferences()
-    const legacyLocaleCookie = useCookie<string | null>(LEGACY_SETTINGS_KEYS.localeCookie)
+    const preferences = usePreferences()
 
-    await initializeSettings(
-      {
-        get: async key => (await Preferences.get({ key })).value,
-        set: async (key, value) => {
-          await Preferences.set({ key, value })
-        },
-      },
-      {
-        setColorMode: (value) => {
+    const locales = i18n.locales.value.map(item => item.code)
+    const browserLocale = locales.find(code => code === i18n.getBrowserLocale())
+
+    await Promise.all([
+      bindSetting(storage, {
+        name: 'colorMode',
+        values: COLOR_MODES,
+        default: 'system',
+        source: () => colorMode.preference as (typeof COLOR_MODES)[number],
+        apply: (value) => {
           colorMode.preference = value
         },
-        setLocale: locale => i18n.setLocale(locale as Parameters<typeof i18n.setLocale>[0]),
-        setUnitSystem: (value) => {
-          unitSystem.value = value
-        },
-        setChartWindow: (value) => {
-          chartWindow.value = value
-        },
-        setSamplingRate: (value) => {
-          samplingRate.value = value
-        },
-        setKeepAwake: (value) => {
-          keepAwake.value = value
-        },
-        setLockOrientation: (value) => {
-          lockOrientation.value = value
-        },
-        setDemoMode: (value) => {
-          demoMode.value = value
-        },
-        getBrowserLocale: () => i18n.getBrowserLocale(),
-        getSupportedLocales: () => i18n.locales.value.map(item => item.code),
-        getDefaultLocale: () => i18n.defaultLocale,
-        watchColorMode: (callback) => {
-          watch(() => colorMode.preference, callback)
-        },
-        watchLocale: (callback) => {
-          watch(() => i18n.locale.value, callback)
-        },
-        watchUnitSystem: (callback) => {
-          watch(() => unitSystem.value, callback)
-        },
-        watchChartWindow: (callback) => {
-          watch(() => String(chartWindow.value), callback)
-        },
-        watchSamplingRate: (callback) => {
-          watch(() => samplingRate.value, callback)
-        },
-        watchKeepAwake: (callback) => {
-          watch(() => String(keepAwake.value), callback)
-        },
-        watchLockOrientation: (callback) => {
-          watch(() => String(lockOrientation.value), callback)
-        },
-        watchDemoMode: (callback) => {
-          watch(() => String(demoMode.value), callback)
-        },
-      },
-      {
-        getColorMode: () => window.localStorage.getItem(LEGACY_SETTINGS_KEYS.colorMode),
-        clearColorMode: () => window.localStorage.removeItem(LEGACY_SETTINGS_KEYS.colorMode),
-        getLocale: () => legacyLocaleCookie.value ?? null,
-        clearLocale: () => {
-          legacyLocaleCookie.value = null
-        },
-      },
-    )
+      }),
+      bindSetting(storage, {
+        name: 'locale',
+        values: locales,
+        default: browserLocale ?? i18n.defaultLocale,
+        source: i18n.locale,
+        apply: value => i18n.setLocale(value),
+      }),
+      ...(Object.keys(PREFERENCES) as PreferenceName[]).map((name) => {
+        const preference = preferences[name] as Ref<string | number | boolean>
+        return bindSetting<string | number | boolean>(storage, {
+          ...PREFERENCES[name],
+          name,
+          source: preference,
+          apply: (value) => {
+            preference.value = value
+          },
+        })
+      }),
+    ])
   },
 })

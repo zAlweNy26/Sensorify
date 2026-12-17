@@ -5,6 +5,8 @@ interface PolicySection {
   email?: string
 }
 
+definePageMeta({ titleKey: 'privacy.title', parent: '/settings' })
+
 const contactEmail = 'alwe.dev@gmail.com'
 const lastUpdated = '2026-12-16'
 

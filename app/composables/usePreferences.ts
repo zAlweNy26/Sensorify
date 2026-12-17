@@ -1,37 +1,20 @@
-import type { ChartWindow, SamplingRate, UnitSystem } from '~/utils/settings'
+import type { PreferenceName, PreferenceValue } from '~/utils/settings'
+
+function usePreference<Name extends PreferenceName>(name: Name) {
+  return useState<PreferenceValue<Name>>(`settings.${name}`, () => PREFERENCES[name].default)
+}
 
 export function usePreferences() {
-  const unitSystem = useState<UnitSystem>(SETTINGS_KEYS.unitSystem, () => DEFAULT_UNIT_SYSTEM)
-  const chartWindow = useState<ChartWindow>(SETTINGS_KEYS.chartWindow, () => DEFAULT_CHART_WINDOW)
-  const samplingRate = useState<SamplingRate>(SETTINGS_KEYS.samplingRate, () => DEFAULT_SAMPLING_RATE)
-  const keepAwake = useState<boolean>(SETTINGS_KEYS.keepAwake, () => DEFAULT_KEEP_AWAKE)
-  const lockOrientation = useState<boolean>(SETTINGS_KEYS.lockOrientation, () => DEFAULT_LOCK_ORIENTATION)
-  const demoMode = useState<boolean>(SETTINGS_KEYS.demoMode, () => DEFAULT_DEMO_MODE)
+  const demoMode = usePreference('demoMode')
 
   return {
-    unitSystem,
-    chartWindow,
-    samplingRate,
-    keepAwake,
-    lockOrientation,
+    unitSystem: usePreference('unitSystem'),
+    chartWindow: usePreference('chartWindow'),
+    samplingRate: usePreference('samplingRate'),
+    keepAwake: usePreference('keepAwake'),
+    lockOrientation: usePreference('lockOrientation'),
     demoMode,
-    setUnitSystem: (value: UnitSystem) => {
-      unitSystem.value = value
-    },
-    setChartWindow: (value: ChartWindow) => {
-      chartWindow.value = value
-    },
-    setSamplingRate: (value: SamplingRate) => {
-      samplingRate.value = value
-    },
-    setKeepAwake: (value: boolean) => {
-      keepAwake.value = value
-    },
-    setLockOrientation: (value: boolean) => {
-      lockOrientation.value = value
-    },
-    setDemoMode: (value: boolean) => {
-      demoMode.value = value
-    },
+    /** Whether to show sample data: the saved setting, or `?demo` in development. */
+    demo: computed(() => demoMode.value || isDemoMode()),
   }
 }

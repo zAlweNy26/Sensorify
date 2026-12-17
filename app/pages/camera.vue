@@ -1,20 +1,15 @@
 <script setup lang="ts">
 import type {
   CameraDevice,
-  CameraHardwareLevel,
   CameraResolution,
   CameraSensorDetails,
   CameraVideoResolution,
 } from '@danyalwe/capacitor-camera'
-import { CameraInfo } from '@danyalwe/capacitor-camera'
+
+definePageMeta({ titleKey: 'camera.title', parent: '/' })
 
 const { t, n } = useI18n()
-const { demoMode } = usePreferences()
-const demo = computed(() => demoMode.value || isDemoMode())
-
-const status = ref<'loading' | 'ready' | 'error'>('loading')
-const errorMessage = ref('')
-const cameras = ref<CameraDevice[]>([])
+const { cameras, status, errorMessage, reload } = useCameras()
 
 function formatResolution(resolution?: CameraResolution): string | null {
   if (!resolution)
@@ -35,14 +30,6 @@ function megapixels(resolution?: CameraResolution): string | null {
   return t('camera.megapixelsValue', {
     value: n(value, { maximumFractionDigits: 1 }),
   })
-}
-
-function facingLabel(facing: CameraDevice['facing']): string {
-  const key = `camera.facing.${facing}`
-  const translated = t(key)
-  return translated === key
-    ? facing
-    : translated
 }
 
 function formatFrameRate(fps?: number): string | null {
@@ -158,17 +145,6 @@ function minFocusDistance(sensor: CameraSensorDetails): string | null {
   return `${n(sensor.minFocusDistanceDiopters, { maximumFractionDigits: 1 })} dpt`
 }
 
-function hardwareLevel(level?: CameraHardwareLevel): string | null {
-  if (!level)
-    return null
-
-  const key = `camera.hardwareLevel.${level}`
-  const translated = t(key)
-  return translated === key
-    ? level
-    : translated
-}
-
 function capabilityList(sensor: CameraSensorDetails): string | null {
   if (!sensor.capabilities)
     return null
@@ -220,7 +196,9 @@ function sensorRows(camera: CameraDevice) {
     },
     {
       label: t('camera.sensorHardwareLevel'),
-      value: hardwareLevel(sensor.hardwareLevel),
+      value: sensor.hardwareLevel
+        ? t(`camera.hardwareLevel.${sensor.hardwareLevel}`, sensor.hardwareLevel)
+        : null,
     },
     {
       label: t('camera.sensorCapabilities'),
@@ -238,57 +216,12 @@ function hasDetails(camera: CameraDevice): boolean {
     || camera.sensor,
   )
 }
-
-async function load() {
-  status.value = 'loading'
-  errorMessage.value = ''
-
-  try {
-    if (demo.value) {
-      cameras.value = demoCameraInfos().cameras
-      status.value = 'ready'
-      return
-    }
-
-    cameras.value = (await CameraInfo.getInfos()).cameras
-    status.value = 'ready'
-  }
-  catch (cause) {
-    status.value = 'error'
-    errorMessage.value = cause instanceof Error
-      ? cause.message
-      : String(cause)
-  }
-}
-
-onMounted(load)
 </script>
 
 <template>
-  <div>
-    <div v-if="status === 'loading'" class="space-y-2">
-      <USkeleton class="h-3 w-1/4" />
-      <USkeleton class="h-9 w-full" />
-      <USkeleton class="h-9 w-full" />
-      <USkeleton class="h-9 w-full" />
-    </div>
-
+  <PageState :status="status" :error="errorMessage" @retry="reload">
     <StatePanel
-      v-else-if="status === 'error'"
-      icon="i-ph-warning-circle"
-      tone="error"
-      :title="t('common.errorTitle')"
-      :description="errorMessage"
-    >
-      <template #action>
-        <UButton color="primary" size="sm" @click="load">
-          {{ t('common.retry') }}
-        </UButton>
-      </template>
-    </StatePanel>
-
-    <StatePanel
-      v-else-if="cameras.length === 0"
+      v-if="cameras.length === 0"
       icon="i-ph-camera"
       :title="t('camera.noCameras')"
       :description="t('camera.noCamerasHint')"
@@ -301,7 +234,7 @@ onMounted(load)
         :title="t('camera.name', { number: index + 1 })"
       >
         <div>
-          <DefRow :label="t('camera.facingLabel')" :value="facingLabel(camera.facing)" />
+          <DefRow :label="t('camera.facingLabel')" :value="t(`camera.facing.${camera.facing}`, camera.facing)" />
           <DefRow :label="t('camera.megapixels')" :value="megapixels(camera.maxPhotoResolution)" mono />
           <DefRow :label="t('camera.photoResolution')" :value="formatResolution(camera.maxPhotoResolution)" mono />
           <DefRow :label="t('camera.videoResolution')" :value="formatResolution(camera.maxVideoResolution)" mono />
@@ -320,10 +253,7 @@ onMounted(load)
               <UBadge
                 v-for="feature in cameraFeatures(camera)"
                 :key="feature"
-                color="neutral"
-                variant="outline"
                 size="lg"
-                class="rounded-full px-2.5 py-1 text-sm text-muted ring-muted"
               >
                 {{ feature }}
               </UBadge>
@@ -332,7 +262,7 @@ onMounted(load)
         </div>
 
         <details v-if="hasDetails(camera)" class="mt-2">
-          <summary class="flex min-h-11 cursor-pointer select-none items-center text-sm font-medium text-muted transition-colors hover:text-primary">
+          <summary class="flex min-h-10 cursor-pointer select-none items-center text-sm font-medium text-muted transition-colors hover:text-primary">
             {{ t('camera.moreDetails') }}
           </summary>
 
@@ -345,10 +275,8 @@ onMounted(load)
                 <UBadge
                   v-for="resolution in camera.photoResolutions"
                   :key="`${resolution.width}x${resolution.height}`"
-                  color="neutral"
-                  variant="outline"
                   size="sm"
-                  class="rounded-full px-2 py-0.5 font-mono text-xs tabular-nums text-muted ring-muted"
+                  class="font-mono tabular-nums"
                 >
                   {{ formatShortResolution(resolution) }}
                 </UBadge>
@@ -363,10 +291,8 @@ onMounted(load)
                 <UBadge
                   v-for="resolution in camera.videoResolutions"
                   :key="`${resolution.width}x${resolution.height}`"
-                  color="neutral"
-                  variant="outline"
                   size="sm"
-                  class="rounded-full px-2 py-0.5 font-mono text-xs tabular-nums text-muted ring-muted"
+                  class="font-mono tabular-nums"
                 >
                   {{ videoResolutionLabel(resolution) }}
                 </UBadge>
@@ -389,5 +315,5 @@ onMounted(load)
         </details>
       </PageSection>
     </div>
-  </div>
+  </PageState>
 </template>

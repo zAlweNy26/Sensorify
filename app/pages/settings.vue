@@ -1,23 +1,13 @@
 <script setup lang="ts">
-import type { ChartWindow, SamplingRate, UnitSystem } from '~/utils/settings'
+import type { SamplingRate, UnitSystem } from '~/utils/settings'
+
+definePageMeta({ titleKey: 'settings.title' })
 
 const { t, locales, locale, setLocale, n } = useI18n()
 const colorMode = useColorMode()
 const runtimeConfig = useRuntimeConfig()
-const {
-  unitSystem,
-  chartWindow,
-  samplingRate,
-  keepAwake,
-  lockOrientation,
-  demoMode,
-  setUnitSystem,
-  setChartWindow,
-  setSamplingRate,
-  setKeepAwake,
-  setLockOrientation,
-  setDemoMode,
-} = usePreferences()
+const { unitSystem, chartWindow, samplingRate, keepAwake, lockOrientation, demoMode } = usePreferences()
+const chartWindows = useChartWindows()
 
 const reviewUrl = 'https://play.google.com/store/apps/details?id=it.alwe.sensorify'
 const version = computed(() => String(runtimeConfig.public.appVersion ?? ''))
@@ -45,7 +35,7 @@ const languageOptions = computed(() => locales.value.map(item => ({
   label: item.name ?? item.code,
 })))
 
-const unitOptions = computed(() => [
+const unitOptions = computed<{ value: UnitSystem, label: string }[]>(() => [
   {
     value: 'metric',
     label: t('settings.metric'),
@@ -56,81 +46,46 @@ const unitOptions = computed(() => [
   },
 ])
 
-const chartWindowOptions = computed(() => CHART_WINDOW_OPTIONS.map(value => ({
-  value,
-  label: value === 30_000
-    ? `${n(30, { key: 'compact', maximumFractionDigits: 0 })} ${t('units.secShort')}`
-    : `${n(value / 60_000, { key: 'compact', maximumFractionDigits: 0 })} ${t('units.minShort')}`,
-})))
-
-const samplingRateOptions = computed(() => [
+const samplingRateOptions = computed<{ value: SamplingRate, label: string, hint: string }[]>(() => [
   {
     value: 'fast',
     label: t('settings.samplingFast'),
+    hint: t('settings.samplingFastHint'),
   },
   {
     value: 'balanced',
     label: t('settings.samplingBalanced'),
+    hint: t('settings.samplingBalancedHint'),
   },
   {
     value: 'saver',
     label: t('settings.samplingSaver'),
+    hint: t('settings.samplingSaverHint'),
   },
 ])
 
-const activeUnits = computed(() => unitSystem.value === 'metric'
-  ? ['m/s²', '°C', 'hPa', 'cm']
-  : ['ft/s²', '°F', 'inHg', 'in'])
+const activeUnits = computed(() => CONVERTIBLE_UNITS.map(unit => getDisplayUnit(unit, unitSystem.value)))
 
-const samplingFrequency = computed(() => n(
-  1000 / SAMPLING_RATE_INTERVALS[samplingRate.value],
-  { key: 'compact', maximumFractionDigits: 0 },
-))
+const samplingFrequency = computed(() => n(1000 / SAMPLING_RATE_INTERVALS[samplingRate.value], 'integer'))
+const samplingHint = computed(() => samplingRateOptions.value.find(option => option.value === samplingRate.value)?.hint)
 
-const samplingHint = computed(() => {
-  if (samplingRate.value === 'fast')
-    return t('settings.samplingFastHint')
-  if (samplingRate.value === 'balanced')
-    return t('settings.samplingBalancedHint')
-  return t('settings.samplingSaverHint')
-})
+// The tabs emit twice per tap, and a second call would restart the fade.
+let requestedTheme = colorMode.preference
 
-function tabsUi(columns: 2 | 3) {
-  return {
-    root: 'w-full',
-    list: columns === 2
-      ? 'grid w-full grid-cols-2 gap-0.5 rounded-xl border border-muted bg-elevated p-1'
-      : 'grid w-full grid-cols-3 gap-0.5 rounded-xl border border-muted bg-elevated p-1',
-    indicator: 'inset-y-1 rounded-lg bg-primary shadow-none',
-    trigger: 'min-h-11 justify-center rounded-lg px-0 py-2 text-sm',
-    leadingIcon: 'size-3.5',
+function setTheme(preference: string) {
+  if (preference === requestedTheme)
+    return
+  requestedTheme = preference
+
+  const apply = () => {
+    colorMode.preference = preference
+    return nextTick()
   }
-}
 
-function setAppearance(value: string | number) {
-  colorMode.preference = String(value) as 'system' | 'light' | 'dark'
-}
-
-function setUnits(value: string | number) {
-  const parsed = parseUnitSystem(String(value))
-  if (parsed)
-    setUnitSystem(parsed as UnitSystem)
-}
-
-function setWindow(value: string | number) {
-  const parsed = parseChartWindow(String(value))
-  if (parsed)
-    setChartWindow(parsed as ChartWindow)
-}
-
-function setSampling(value: string | number) {
-  const parsed = parseSamplingRate(String(value))
-  if (parsed)
-    setSamplingRate(parsed as SamplingRate)
-}
-
-async function selectLocale(code: string) {
-  await setLocale(code as typeof locale.value)
+  if (document.startViewTransition)
+    document.startViewTransition(apply)
+  else
+    void apply()
 }
 </script>
 
@@ -138,21 +93,12 @@ async function selectLocale(code: string) {
   <div class="grid w-full grid-cols-1 items-start gap-x-4 gap-y-5 md:grid-cols-2">
     <PageSection :title="t('settings.display')" class="md:row-span-2">
       <div class="flex flex-col gap-5 pt-1">
-        <div>
-          <div class="mb-2 text-sm font-medium text-default">
-            {{ t('settings.appearance') }}
-          </div>
-          <div role="group" :aria-label="t('settings.appearance')">
-            <UTabs
-              :model-value="colorMode.preference"
-              :items="appearance"
-              :content="false"
-              size="sm"
-              :ui="tabsUi(3)"
-              @update:model-value="setAppearance"
-            />
-          </div>
-        </div>
+        <SettingTabs
+          :model-value="colorMode.preference"
+          :label="t('settings.appearance')"
+          :options="appearance"
+          @update:model-value="setTheme"
+        />
 
         <div>
           <div class="mb-2 text-sm font-medium text-default">
@@ -170,125 +116,38 @@ async function selectLocale(code: string) {
               group: 'p-1.5',
               item: 'min-h-12 px-3 py-2.5 text-base gap-2',
             }"
-            @update:model-value="code => selectLocale(String(code))"
+            @update:model-value="setLocale"
           />
         </div>
 
-        <div>
-          <div class="mb-2 text-sm font-medium text-default">
-            {{ t('settings.units') }}
-          </div>
-          <div role="group" :aria-label="t('settings.units')">
-            <UTabs
-              :model-value="unitSystem"
-              :items="unitOptions"
-              :content="false"
-              size="sm"
-              :ui="tabsUi(2)"
-              @update:model-value="setUnits"
-            />
-          </div>
+        <SettingTabs v-model="unitSystem" :label="t('settings.units')" :options="unitOptions">
           <p class="mt-2 flex flex-wrap gap-x-2 font-mono text-xs tabular-nums text-muted">
             <span v-for="unit in activeUnits" :key="unit">{{ unit }}</span>
           </p>
-        </div>
+        </SettingTabs>
 
-        <div class="flex items-start justify-between gap-4">
-          <div>
-            <div class="text-sm font-medium text-default">
-              {{ t('settings.keepAwake') }}
-            </div>
-            <p class="mt-1 text-xs text-muted">
-              {{ t('settings.keepAwakeHint') }}
-            </p>
-          </div>
-          <USwitch
-            :model-value="keepAwake"
-            :aria-label="t('settings.keepAwake')"
-            size="xl"
-            class="mt-0.5 shrink-0"
-            @update:model-value="setKeepAwake"
-          />
-        </div>
+        <USwitch v-model="keepAwake" :label="t('settings.keepAwake')" :description="t('settings.keepAwakeHint')" />
 
-        <div class="flex items-start justify-between gap-4">
-          <div>
-            <div class="text-sm font-medium text-default">
-              {{ t('settings.lockOrientation') }}
-            </div>
-            <p class="mt-1 text-xs text-muted">
-              {{ t('settings.lockOrientationHint') }}
-            </p>
-          </div>
-          <USwitch
-            :model-value="lockOrientation"
-            :aria-label="t('settings.lockOrientation')"
-            size="xl"
-            class="mt-0.5 shrink-0"
-            @update:model-value="setLockOrientation"
-          />
-        </div>
+        <USwitch v-model="lockOrientation" :label="t('settings.lockOrientation')" :description="t('settings.lockOrientationHint')" />
       </div>
     </PageSection>
 
     <PageSection :title="t('settings.sensors')">
       <div class="flex flex-col gap-5 pt-1">
-        <div>
-          <div class="mb-2 text-sm font-medium text-default">
-            {{ t('settings.chartWindow') }}
-          </div>
-          <div role="group" :aria-label="t('settings.chartWindow')">
-            <UTabs
-              :model-value="chartWindow"
-              :items="chartWindowOptions"
-              :content="false"
-              size="sm"
-              :ui="tabsUi(3)"
-              @update:model-value="setWindow"
-            />
-          </div>
+        <SettingTabs v-model="chartWindow" :label="t('settings.chartWindow')" :options="chartWindows">
           <p class="mt-2 text-xs text-muted">
             {{ t('settings.chartWindowHint') }}
           </p>
-        </div>
+        </SettingTabs>
 
-        <div>
-          <div class="mb-2 text-sm font-medium text-default">
-            {{ t('settings.samplingRate') }}
-          </div>
-          <div role="group" :aria-label="t('settings.samplingRate')">
-            <UTabs
-              :model-value="samplingRate"
-              :items="samplingRateOptions"
-              :content="false"
-              size="sm"
-              :ui="tabsUi(3)"
-              @update:model-value="setSampling"
-            />
-          </div>
+        <SettingTabs v-model="samplingRate" :label="t('settings.samplingRate')" :options="samplingRateOptions">
           <p class="mt-2 flex flex-wrap gap-x-2 text-xs text-muted">
             <span class="font-mono tabular-nums">{{ samplingFrequency }} Hz</span>
             <span>{{ samplingHint }}</span>
           </p>
-        </div>
+        </SettingTabs>
 
-        <div class="flex items-start justify-between gap-4">
-          <div>
-            <div class="text-sm font-medium text-default">
-              {{ t('settings.demoMode') }}
-            </div>
-            <p class="mt-1 text-xs text-muted">
-              {{ t('settings.demoModeHint') }}
-            </p>
-          </div>
-          <USwitch
-            :model-value="demoMode"
-            :aria-label="t('settings.demoMode')"
-            size="xl"
-            class="mt-0.5 shrink-0"
-            @update:model-value="setDemoMode"
-          />
-        </div>
+        <USwitch v-model="demoMode" :label="t('settings.demoMode')" :description="t('settings.demoModeHint')" />
       </div>
     </PageSection>
 

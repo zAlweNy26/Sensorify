@@ -1,16 +1,13 @@
 <script setup lang="ts">
-const props = withDefaults(defineProps<{
+const { value } = defineProps<{
   value?: number | null
   label: string
-}>(), {
-  value: null,
-})
+}>()
 
-const percent = computed(() => {
-  if (props.value === null || props.value === undefined || !Number.isFinite(props.value))
-    return null
-  return clampPercent(props.value)
-})
+// `null` renders the bar as indeterminate.
+const percent = computed(() => isFiniteNumber(value)
+  ? clampPercent(value)
+  : null)
 </script>
 
 <template>

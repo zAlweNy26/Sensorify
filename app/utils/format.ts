@@ -9,15 +9,41 @@ export interface SeriesStats {
   avg: number | null
 }
 
-export interface TickScale {
-  min: number
-  max: number
-  step: number
-  ticks: number[]
+const numberFormats = new Map<string, Intl.NumberFormat>()
+
+export function numberFormat(locale: string, options: Intl.NumberFormatOptions): Intl.NumberFormat {
+  const key = `${locale}:${JSON.stringify(options)}`
+  const cached = numberFormats.get(key)
+  if (cached)
+    return cached
+
+  const formatter = new Intl.NumberFormat(locale, options)
+  numberFormats.set(key, formatter)
+  return formatter
+}
+
+export function isFiniteNumber(value: number | null | undefined): value is number {
+  return typeof value === 'number' && Number.isFinite(value)
+}
+
+export function toErrorMessage(cause: unknown): string {
+  return cause instanceof Error
+    ? cause.message
+    : String(cause)
+}
+
+export function formatFixed(value: number | null | undefined, locale: string, decimals: number): string {
+  if (!isFiniteNumber(value))
+    return '—'
+
+  return numberFormat(locale, {
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals,
+  }).format(value)
 }
 
 export function formatBytes(value: number | null | undefined, locale: string): string {
-  if (value === null || value === undefined || !Number.isFinite(value) || value < 0)
+  if (!isFiniteNumber(value) || value < 0)
     return '—'
 
   const units = ['B', 'KB', 'MB', 'GB', 'TB']
@@ -36,34 +62,34 @@ export function formatBytes(value: number | null | undefined, locale: string): s
       : size >= 10
         ? 1
         : 2
-  return `${new Intl.NumberFormat(locale, { maximumFractionDigits: decimals }).format(size)} ${units[unit]}`
+  return `${numberFormat(locale, { maximumFractionDigits: decimals }).format(size)} ${units[unit]}`
 }
 
 export function formatFrequency(value: number | null | undefined, locale: string): string {
-  if (value === null || value === undefined || !Number.isFinite(value))
+  if (!isFiniteNumber(value))
     return '—'
 
   if (value >= 1e9)
-    return `${new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(value / 1e9)} GHz`
+    return `${numberFormat(locale, { maximumFractionDigits: 2 }).format(value / 1e9)} GHz`
 
   if (value >= 1e6)
-    return `${new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }).format(value / 1e6)} MHz`
+    return `${numberFormat(locale, { maximumFractionDigits: 0 }).format(value / 1e6)} MHz`
 
-  return `${new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }).format(value)} Hz`
+  return `${numberFormat(locale, { maximumFractionDigits: 0 }).format(value)} Hz`
 }
 
 export function formatMicroseconds(value: number | null | undefined, locale: string): string {
-  if (value === null || value === undefined || !Number.isFinite(value))
+  if (!isFiniteNumber(value))
     return '—'
 
   if (value >= 1000) {
     const decimals = value >= 10000
       ? 0
       : 1
-    return `${new Intl.NumberFormat(locale, { maximumFractionDigits: decimals }).format(value / 1000)} ms`
+    return `${numberFormat(locale, { maximumFractionDigits: decimals }).format(value / 1000)} ms`
   }
 
-  return `${new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }).format(value)} µs`
+  return `${numberFormat(locale, { maximumFractionDigits: 0 }).format(value)} µs`
 }
 
 export function seriesStats(samples: SensorSample[], index: number): SeriesStats {
@@ -74,7 +100,7 @@ export function seriesStats(samples: SensorSample[], index: number): SeriesStats
 
   for (const sample of samples) {
     const value = sample.values[index]
-    if (value === undefined || !Number.isFinite(value))
+    if (!isFiniteNumber(value))
       continue
 
     min = min === null
@@ -96,51 +122,8 @@ export function seriesStats(samples: SensorSample[], index: number): SeriesStats
   }
 }
 
-export function niceScale(min: number, max: number, tickCount = 4): TickScale {
-  if (!Number.isFinite(min) || !Number.isFinite(max)) {
-    return {
-      min: 0,
-      max: 1,
-      step: 0.25,
-      ticks: [0, 0.25, 0.5, 0.75, 1],
-    }
-  }
-
-  if (min === max) {
-    const pad = Math.abs(min) > 0
-      ? Math.abs(min) * 0.1
-      : 1
-    min -= pad
-    max += pad
-  }
-
-  const rawStep = (max - min) / Math.max(1, tickCount)
-  const magnitude = 10 ** Math.floor(Math.log10(rawStep))
-  const normalized = rawStep / magnitude
-  const step = (normalized <= 1
-    ? 1
-    : normalized <= 2
-      ? 2
-      : normalized <= 5
-        ? 5
-        : 10) * magnitude
-  const niceMin = Number((Math.floor(min / step) * step).toFixed(10))
-  const niceMax = Number((Math.ceil(max / step) * step).toFixed(10))
-
-  const ticks: number[] = []
-  for (let value = niceMin; value <= niceMax + step / 2; value += step)
-    ticks.push(Number(value.toFixed(10)))
-
-  return {
-    min: niceMin,
-    max: niceMax,
-    step,
-    ticks,
-  }
-}
-
 export function clampPercent(value: number | null | undefined): number {
-  if (value === null || value === undefined || !Number.isFinite(value))
+  if (!isFiniteNumber(value))
     return 0
 
   return Math.min(100, Math.max(0, value))

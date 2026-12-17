@@ -1,16 +1,10 @@
 <script setup lang="ts">
+definePageMeta({ titleKey: 'sensor.title', parent: '/' })
+
 const route = useRoute()
 const { t, locale, n } = useI18n()
 const key = String(route.params.id || '')
-const meta = sensorByKey(key)
-
-if (!meta) {
-  throw createError({
-    statusCode: 404,
-    statusMessage: t('sensor.notFound'),
-    fatal: true,
-  })
-}
+const meta = requireSensor(key)
 const { chartWindow, unitSystem } = usePreferences()
 const {
   status,
@@ -24,13 +18,8 @@ const {
   togglePause,
 } = useSensorStream(meta.type, meta.key)
 
-const windowMs = ref<number>(chartWindow.value)
-
-const windows = computed(() => [
-  { value: 30_000, label: `${n(30, 'compact')} ${t('units.secShort')}` },
-  { value: 120_000, label: `${n(2, 'compact')} ${t('units.minShort')}` },
-  { value: 300_000, label: `${n(5, 'compact')} ${t('units.minShort')}` },
-])
+const windowMs = ref(chartWindow.value)
+const windows = useChartWindows()
 
 const unit = computed(() => meta.unitKey
   ? t(`units.${meta.unitKey}`)
@@ -64,12 +53,6 @@ const readout = computed(() => {
 
   return resultant(displayValues.value)
 })
-
-const readoutText = computed(() =>
-  readout.value !== null && Number.isFinite(readout.value)
-    ? n(readout.value, { key: 'number', minimumFractionDigits: meta.decimals, maximumFractionDigits: meta.decimals })
-    : '—',
-)
 
 const statusLabel = computed(() => {
   switch (status.value) {
@@ -106,10 +89,20 @@ const windowSamples = computed(() => {
 
 const stats = computed(() => seriesLabels.value.map((_, index) => seriesStats(windowSamples.value, index)))
 
-function formatStat(value: number | undefined): string {
-  if (value === undefined || !Number.isFinite(value))
-    return '—'
-  return n(value, { key: 'number', minimumFractionDigits: meta.decimals, maximumFractionDigits: meta.decimals })
+function requireSensor(sensorKey: string): SensorMeta {
+  const sensor = sensorByKey(sensorKey)
+  if (!sensor) {
+    throw createError({
+      status: 404,
+      statusText: t('sensor.notFound'),
+      fatal: true,
+    })
+  }
+  return sensor
+}
+
+function format(value: number | null | undefined): string {
+  return formatFixed(value, locale.value, meta.decimals)
 }
 
 const specs = computed(() => {
@@ -154,10 +147,6 @@ const specs = computed(() => {
     },
   ]
 })
-
-const unavailable = computed(() => status.value === 'unavailable')
-const denied = computed(() => status.value === 'denied')
-const failed = computed(() => status.value === 'error')
 </script>
 
 <template>
@@ -165,16 +154,7 @@ const failed = computed(() => status.value === 'error')
     <div class="flex items-center justify-between">
       <span class="text-sm font-medium text-muted">{{ t(`groups.${meta.group}`) }}</span>
       <div class="flex items-center gap-2">
-        <UBadge
-          v-if="demo"
-          color="neutral"
-          variant="outline"
-          size="md"
-          icon="i-ph-flask"
-          class="rounded-full font-medium text-app-warn ring-muted"
-        >
-          {{ t('sensor.preview') }}
-        </UBadge>
+        <DemoBadge v-if="demo" />
         <span class="flex items-center gap-1.5 text-sm font-medium" :class="statusClass" role="status" aria-live="polite">
           {{ statusLabel }}
         </span>
@@ -182,45 +162,35 @@ const failed = computed(() => status.value === 'error')
     </div>
 
     <StatePanel
-      v-if="unavailable"
+      v-if="status === 'unavailable'"
       icon="i-ph-device-mobile"
       :title="t('sensor.unavailable')"
       :description="t('sensor.unavailableHint')"
     >
       <template #action>
-        <UButton to="/missing" color="primary" size="sm" class="min-h-11">
+        <UButton to="/missing" color="primary" size="sm" class="min-h-10">
           {{ t('missing.title') }}
         </UButton>
       </template>
     </StatePanel>
 
     <StatePanel
-      v-else-if="denied"
+      v-else-if="status === 'denied'"
       icon="i-ph-lock"
       tone="warning"
       :title="t('common.permissionDenied')"
       :description="t('common.permissionHint')"
-    >
-      <template #action>
-        <UButton color="primary" size="sm" class="min-h-11" @click="retry">
-          {{ t('common.retry') }}
-        </UButton>
-      </template>
-    </StatePanel>
+      @retry="retry"
+    />
 
     <StatePanel
-      v-else-if="failed"
+      v-else-if="status === 'error'"
       icon="i-ph-warning-circle"
       tone="error"
       :title="t('common.errorTitle')"
       :description="error ?? undefined"
-    >
-      <template #action>
-        <UButton color="primary" size="sm" class="min-h-11" @click="retry">
-          {{ t('common.retry') }}
-        </UButton>
-      </template>
-    </StatePanel>
+      @retry="retry"
+    />
 
     <div v-else class="grid grid-cols-1 gap-x-5 gap-y-4 md:grid-cols-5">
       <div class="min-w-0 md:col-span-3">
@@ -234,7 +204,7 @@ const failed = computed(() => status.value === 'error')
                 v-if="readout !== null"
                 class="font-mono text-6xl font-semibold leading-none tabular-nums tracking-tighter"
                 :class="status === 'live' ? 'text-primary' : 'text-highlighted'"
-              >{{ readoutText }}</span>
+              >{{ format(readout) }}</span>
               <USkeleton v-else class="h-15 w-36 rounded-md" />
               <span v-if="unit" class="pb-2 font-mono text-base tabular-nums text-muted">{{ unit }}</span>
             </div>
@@ -249,7 +219,7 @@ const failed = computed(() => status.value === 'error')
                 class="mt-0.5 font-mono text-lg font-medium tabular-nums"
                 :class="(displayValues[index] ?? 0) < 0 ? 'text-muted' : 'text-default'"
               >
-                {{ displayValues[index] !== undefined && Number.isFinite(displayValues[index]) ? $n(displayValues[index], { key: 'number', minimumFractionDigits: meta.decimals, maximumFractionDigits: meta.decimals }) : '—' }}
+                {{ format(displayValues[index]) }}
               </div>
             </div>
           </div>
@@ -264,7 +234,7 @@ const failed = computed(() => status.value === 'error')
                 root: 'inline-flex',
                 list: 'w-auto rounded-xl border border-muted bg-elevated p-0.5',
                 indicator: 'inset-y-0.5 rounded-md',
-                trigger: 'min-h-11 font-mono rounded-md px-3 py-2 text-sm tabular-nums',
+                trigger: 'min-h-10 font-mono rounded-md px-3 py-2 text-sm tabular-nums',
               }"
               :aria-label="t('sensor.window')"
             />
@@ -287,7 +257,6 @@ const failed = computed(() => status.value === 'error')
               :samples="displaySamples"
               :window-ms="windowMs"
               :labels="seriesLabels"
-              :unit="unit"
               :decimals="meta.decimals"
             />
           </div>
@@ -320,13 +289,13 @@ const failed = computed(() => status.value === 'error')
                     {{ label }}
                   </th>
                   <td class="py-0.5 text-right font-mono tabular-nums text-default">
-                    {{ formatStat(stats[index]?.min) }}
+                    {{ format(stats[index]?.min) }}
                   </td>
                   <td class="py-0.5 text-right font-mono tabular-nums text-default">
-                    {{ formatStat(stats[index]?.max) }}
+                    {{ format(stats[index]?.max) }}
                   </td>
                   <td class="py-0.5 text-right font-mono tabular-nums text-default">
-                    {{ formatStat(stats[index]?.avg) }}
+                    {{ format(stats[index]?.avg) }}
                   </td>
                 </tr>
               </tbody>

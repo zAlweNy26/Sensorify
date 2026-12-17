@@ -1,13 +1,10 @@
 <script setup lang="ts">
-const props = withDefaults(defineProps<{
+const { title, aside } = defineProps<{
   title?: string
   aside?: string
-}>(), {
-  title: undefined,
-  aside: undefined,
-})
+}>()
 
-const hasHeader = computed(() => Boolean(props.title || props.aside))
+const hasHeader = computed(() => Boolean(title || aside))
 </script>
 
 <template>

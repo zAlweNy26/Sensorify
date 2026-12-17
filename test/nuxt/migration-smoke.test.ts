@@ -54,7 +54,7 @@ function mockDeviceLifecycle() {
     totalCapacity: 5500,
   })
   batteryMock.addListener.mockResolvedValue({
-    remove: vi.fn(),
+    remove: vi.fn(async () => {}),
   })
   batteryMock.start.mockResolvedValue(undefined)
   batteryMock.stop.mockResolvedValue(undefined)
@@ -92,7 +92,7 @@ function mockDeviceLifecycle() {
     uiVersion: 'V816',
   })
   systemInfoMock.addListener.mockResolvedValue({
-    remove: vi.fn(),
+    remove: vi.fn(async () => {}),
   })
   systemInfoMock.start.mockResolvedValue(undefined)
   systemInfoMock.stop.mockResolvedValue(undefined)
@@ -180,12 +180,48 @@ describe('nuxt ui migration smoke', () => {
         samples,
         windowMs: 30_000,
         labels: ['X'],
-        unit: 'm/s²',
         decimals: 2,
       },
     })
 
     expect(wrapper.find('svg').exists()).toBe(true)
+  })
+
+  it('keeps a flat sensor series inside the chart scale', async () => {
+    const now = Date.now()
+    const wrapper = await mountSuspended(SensorChart, {
+      props: {
+        samples: [0, 1, 2].map(index => ({
+          t: now - index * 1000,
+          values: [5],
+        })).reverse(),
+        windowMs: 30_000,
+        labels: ['X'],
+        decimals: 2,
+      },
+    })
+
+    expect(wrapper.find('svg').html()).not.toContain('NaN')
+    expect(wrapper.text()).toContain('4.4')
+    expect(wrapper.text()).toContain('5.6')
+  })
+
+  it('labels closely spaced chart ticks with enough decimals', async () => {
+    const now = Date.now()
+    const wrapper = await mountSuspended(SensorChart, {
+      props: {
+        samples: [9.801, 9.809].map((value, index) => ({
+          t: now + index * 1000,
+          values: [value],
+        })),
+        windowMs: 30_000,
+        labels: ['X'],
+        decimals: 2,
+      },
+    })
+
+    expect(wrapper.text()).toContain('9.802')
+    expect(wrapper.text()).toContain('9.804')
   })
 
   describe('device pages await the plugin start', () => {
@@ -342,7 +378,7 @@ describe('nuxt ui migration smoke', () => {
       connectionMock.requestPermissions.mockResolvedValue({ connection: 'granted' })
       connectionMock.getInfos.mockResolvedValue({ sims: [] })
       connectionMock.addListener.mockResolvedValue({
-        remove: vi.fn(),
+        remove: vi.fn(async () => {}),
       })
       connectionMock.stop.mockResolvedValue(undefined)
       connectionMock.removeAllListeners.mockResolvedValue(undefined)

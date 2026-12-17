@@ -6,14 +6,8 @@
     "home": "Inicio",
     "missing": "Faltantes",
     "settings": "Ajustes",
-    "back": "Atrás",
     "primary": "Navegación principal",
     "skip": "Saltar al contenido"
-  },
-  "theme": {
-    "toggle": "Cambiar tema",
-    "light": "Modo claro",
-    "dark": "Modo oscuro"
   },
   "units": {
     "secShort": "s",
@@ -39,7 +33,6 @@
   },
   "sound": {
     "title": "Sonómetro",
-    "subtitle": "Mide los niveles de sonido del micrófono",
     "statusReady": "Listo",
     "statusPermissionNeeded": "Permiso necesario",
     "statusUnavailable": "No disponible",
@@ -54,7 +47,6 @@
   },
   "gps": {
     "title": "GPS",
-    "subtitle": "Coordenadas, altitud, velocidad y mapa",
     "statusReady": "Listo",
     "statusPermissionNeeded": "Permiso necesario",
     "statusUnavailable": "No disponible",
@@ -72,9 +64,7 @@
     "live": "En directo",
     "waiting": "Esperando una posición",
     "waitingHint": "Obteniendo tu posición. Muévete a una zona abierta si tarda demasiado.",
-    "tapToEnable": "Toca para activar",
     "tapToOpen": "Toca para abrir",
-    "tapToEnableHint": "Abre GPS para permitir el acceso a la ubicación y ver coordenadas en tiempo real.",
     "permissionDenied": "Permiso de ubicación denegado",
     "permissionHint": "Permite el acceso a la ubicación para Sensorify en los ajustes del sistema y vuelve a intentarlo.",
     "locationDisabled": "Los servicios de ubicación están desactivados",
@@ -315,8 +305,6 @@
     "healthLabel": "Salud",
     "stateLabel": "Estado",
     "chargeMode": "Modo de carga",
-    "chargingTime": "Tiempo de carga",
-    "dischargingTime": "Tiempo restante",
     "batteryInfo": "Batería",
     "designCapacity": "Capacidad de diseño",
     "currentCapacity": "Capacidad actual",

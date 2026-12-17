@@ -1,4 +1,5 @@
-import type { UnitSystem } from '~/utils/settings'
+import type { UnitSystem } from './settings'
+import { formatFixed, isFiniteNumber, numberFormat } from './format'
 
 export type CoordinateAxis = 'latitude' | 'longitude'
 
@@ -12,46 +13,6 @@ export type LocationErrorKind
 const METERS_TO_FEET = 3.280839895
 const MS_TO_KMH = 3.6
 const MS_TO_MPH = 2.2369362920544
-
-const numberFormatCache = new Map<string, Intl.NumberFormat>()
-const relativeTimeFormatCache = new Map<string, Intl.RelativeTimeFormat>()
-const dateTimeFormatCache = new Map<string, Intl.DateTimeFormat>()
-
-function numberFormat(locale: string, options: Intl.NumberFormatOptions): Intl.NumberFormat {
-  const key = `${locale}:${JSON.stringify(options)}`
-  let formatter = numberFormatCache.get(key)
-  if (!formatter) {
-    formatter = new Intl.NumberFormat(locale, options)
-    numberFormatCache.set(key, formatter)
-  }
-  return formatter
-}
-
-function relativeTimeFormat(locale: string): Intl.RelativeTimeFormat {
-  let formatter = relativeTimeFormatCache.get(locale)
-  if (!formatter) {
-    formatter = new Intl.RelativeTimeFormat(locale, { numeric: 'auto' })
-    relativeTimeFormatCache.set(locale, formatter)
-  }
-  return formatter
-}
-
-function timeFormat(locale: string): Intl.DateTimeFormat {
-  let formatter = dateTimeFormatCache.get(locale)
-  if (!formatter) {
-    formatter = new Intl.DateTimeFormat(locale, {
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit',
-    })
-    dateTimeFormatCache.set(locale, formatter)
-  }
-  return formatter
-}
-
-function isFiniteNumber(value: number | null | undefined): value is number {
-  return typeof value === 'number' && Number.isFinite(value)
-}
 
 export function formatCoordinate(
   value: number | null | undefined,
@@ -136,12 +97,8 @@ export function formatDistance(
   const unit = system === 'imperial'
     ? 'ft'
     : 'm'
-  const value = numberFormat(locale, {
-    minimumFractionDigits: fractionDigits,
-    maximumFractionDigits: fractionDigits,
-  }).format(converted)
 
-  return `${value} ${unit}`
+  return `${formatFixed(converted, locale, fractionDigits)} ${unit}`
 }
 
 export function formatSpeed(
@@ -159,12 +116,8 @@ export function formatSpeed(
   const unit = system === 'imperial'
     ? 'mph'
     : 'km/h'
-  const value = numberFormat(locale, {
-    minimumFractionDigits: fractionDigits,
-    maximumFractionDigits: fractionDigits,
-  }).format(converted)
 
-  return `${value} ${unit}`
+  return `${formatFixed(converted, locale, fractionDigits)} ${unit}`
 }
 
 export function formatFixAge(
@@ -176,7 +129,7 @@ export function formatFixAge(
     return '—'
 
   const seconds = Math.max(0, Math.round((now - timestamp) / 1000))
-  const relative = relativeTimeFormat(locale)
+  const relative = new Intl.RelativeTimeFormat(locale, { numeric: 'auto' })
 
   if (seconds < 60)
     return relative.format(-seconds, 'second')
@@ -195,7 +148,11 @@ export function formatFixTime(
   if (!isFiniteNumber(timestamp))
     return '—'
 
-  return timeFormat(locale).format(new Date(timestamp))
+  return new Intl.DateTimeFormat(locale, {
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+  }).format(new Date(timestamp))
 }
 
 interface LocationErrorCode {

@@ -104,7 +104,7 @@ function makePosition(overrides: Record<string, unknown> = {}) {
 function mockDeviceLifecycle() {
   batteryMock.getInfos.mockResolvedValue({ hasBattery: true })
   batteryMock.addListener.mockResolvedValue({
-    remove: vi.fn(),
+    remove: vi.fn(async () => {}),
   })
   batteryMock.start.mockResolvedValue(undefined)
   batteryMock.stop.mockResolvedValue(undefined)
@@ -112,7 +112,7 @@ function mockDeviceLifecycle() {
 
   systemInfoMock.getInfos.mockResolvedValue({ features: [], locales: [] })
   systemInfoMock.addListener.mockResolvedValue({
-    remove: vi.fn(),
+    remove: vi.fn(async () => {}),
   })
   systemInfoMock.start.mockResolvedValue(undefined)
   systemInfoMock.stop.mockResolvedValue(undefined)
@@ -120,7 +120,7 @@ function mockDeviceLifecycle() {
 
   connectionMock.getInfos.mockResolvedValue({ sims: [] })
   connectionMock.addListener.mockResolvedValue({
-    remove: vi.fn(),
+    remove: vi.fn(async () => {}),
   })
   connectionMock.requestPermissions.mockResolvedValue({ connection: 'granted' })
   connectionMock.start.mockResolvedValue(undefined)

@@ -3,15 +3,16 @@ import type { SensorSample } from '~/utils/format'
 import { defineChart, lineY } from '@tanstack/charts'
 import { scaleLinear } from '@tanstack/charts/scales/linear'
 
-const props = defineProps<{
+const { samples, windowMs, labels, decimals } = defineProps<{
   samples: SensorSample[]
   windowMs: number
   labels: string[]
-  unit: string
   decimals: number
 }>()
 
-const { t, n } = useI18n()
+const { t, n, locale } = useI18n()
+
+const Y_TICKS = 4
 
 const DASHES = [
   '',
@@ -46,10 +47,10 @@ function legendLineStyle(index: number): Record<string, string> {
   }
 }
 
-const latest = computed(() => props.samples.at(-1)?.values ?? [])
+const latest = computed(() => samples.at(-1)?.values ?? [])
 
 const legendColumns = computed(() => {
-  const count = props.labels.length
+  const count = labels.length
   if (count <= 1)
     return 1
   if (count === 2)
@@ -63,7 +64,7 @@ const legendColumns = computed(() => {
 
 const ariaLabel = computed(() =>
   t('sensor.chartAria', {
-    series: props.labels.join(', '),
+    series: labels.join(', '),
   }),
 )
 
@@ -73,7 +74,7 @@ function relativeLabel(offset: number): string {
 
   const seconds = Math.round(offset / 1000)
   if (seconds < 60)
-    return `−${n(seconds, 'compact')} ${t('units.secShort')}`
+    return `−${n(seconds, 'integer')} ${t('units.secShort')}`
 
   const minutes = offset / 60000
   return `−${n(minutes, 'compact')} ${t('units.minShort')}`
@@ -93,14 +94,36 @@ function downsample<T>(rows: T[]): T[] {
   return sampled
 }
 
-const definition = computed(() => {
-  const now = props.samples.at(-1)?.t ?? Date.now()
-  const spanMs = props.windowMs
-  const span = spanMs / 1000
-  const start = now - spanMs
+/** A rounded scale around the values. A flat line gets some room above and below. */
+function yScale(values: number[]) {
+  let min = values.reduce((a, b) => Math.min(a, b), Number.POSITIVE_INFINITY)
+  let max = values.reduce((a, b) => Math.max(a, b), Number.NEGATIVE_INFINITY)
 
-  const series = props.labels.map((_, seriesIndex) =>
-    props.samples
+  if (values.length === 0) {
+    min = 0
+    max = 1
+  }
+  else if (min === max) {
+    const padding = Math.abs(min) * 0.1 || 1
+    min -= padding
+    max += padding
+  }
+
+  return scaleLinear().domain([min, max]).nice(Y_TICKS)
+}
+
+/** Enough decimals to tell two neighbouring ticks apart. The margin absorbs rounding errors. */
+function decimalsForStep(step: number): number {
+  return Math.max(0, Math.ceil(-Math.log10(step) - 1e-6))
+}
+
+const definition = computed(() => {
+  const now = samples.at(-1)?.t ?? Date.now()
+  const span = windowMs / 1000
+  const start = now - windowMs
+
+  const series = labels.map((_, seriesIndex) =>
+    samples
       .filter((sample) => {
         const value = sample.values[seriesIndex]
         return sample.t >= start && value !== undefined && Number.isFinite(value)
@@ -111,26 +134,9 @@ const definition = computed(() => {
       })),
   )
 
-  let min = Number.POSITIVE_INFINITY
-  let max = Number.NEGATIVE_INFINITY
-  for (const rows of series) {
-    for (const row of rows) {
-      min = Math.min(min, row.v)
-      max = Math.max(max, row.v)
-    }
-  }
-
-  if (!Number.isFinite(min) || !Number.isFinite(max)) {
-    min = 0
-    max = 1
-  }
-
-  const scale = niceScale(min, max, 4)
-  const yDecimals = scale.step >= 1
-    ? 0
-    : scale.step >= 0.1
-      ? 1
-      : 2
+  const y = yScale(series.flatMap(rows => rows.map(row => row.v)))
+  const yTicks = y.ticks(Y_TICKS)
+  const yDecimals = decimalsForStep(yTicks[1]! - yTicks[0]!)
 
   return defineChart({
     marks: series.map((rows, index) =>
@@ -157,18 +163,13 @@ const definition = computed(() => {
         },
       },
       y: {
-        scale: scaleLinear().domain([scale.min, scale.max]),
+        scale: y,
         grid: { stroke: 'var(--ui-border-muted)' },
         axis: {
           tickLabels: { fontSize: 12 },
           ticks: {
-            values: scale.ticks,
-            format: (value) => {
-              const number = Number(value)
-              return Number.isFinite(number)
-                ? n(number, { key: 'number', minimumFractionDigits: yDecimals, maximumFractionDigits: yDecimals })
-                : '—'
-            },
+            values: yTicks,
+            format: value => formatFixed(Number(value), locale.value, yDecimals),
           },
         },
       },
@@ -191,7 +192,7 @@ const definition = computed(() => {
         class="flex min-w-0 items-center gap-1.5 text-xs text-muted"
       >
         <span :style="legendLineStyle(index)" class="shrink-0" />
-        <span class="truncate font-mono tabular-nums">{{ label }} · {{ latest[index] !== undefined && Number.isFinite(latest[index]) ? $n(latest[index], { key: 'number', minimumFractionDigits: decimals, maximumFractionDigits: decimals }) : '—' }}</span>
+        <span class="truncate font-mono tabular-nums">{{ label }} · {{ formatFixed(latest[index], locale, decimals) }}</span>
       </span>
     </div>
     <UChart

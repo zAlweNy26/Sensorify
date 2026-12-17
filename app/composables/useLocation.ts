@@ -1,6 +1,7 @@
 import type { PermissionStatus, Position, PositionOptions } from '@capacitor/geolocation'
 import type { LocationErrorKind } from '~/utils/location'
 import { Geolocation } from '@capacitor/geolocation'
+import { useIntervalFn } from '@vueuse/core'
 
 export type LocationStatus
   = | 'loading'
@@ -27,8 +28,7 @@ function isGranted(permission: PermissionStatus | null | undefined): boolean {
 
 export function useLocation(options: UseLocationOptions = {}) {
   const watch = options.watch ?? false
-  const { demoMode } = usePreferences()
-  const demo = computed(() => demoMode.value || isDemoMode())
+  const { demo } = usePreferences()
 
   const status = ref<LocationStatus>('loading')
   const permissionDenied = ref(false)
@@ -37,21 +37,17 @@ export function useLocation(options: UseLocationOptions = {}) {
   const now = ref(Date.now())
 
   let watchId: string | null = null
-  let demoTimer: ReturnType<typeof setInterval> | null = null
-  let ticker: ReturnType<typeof setInterval> | null = null
+  let demoStart = 0
   let session = 0
   let unmounted = false
 
-  function stopTimers() {
-    if (demoTimer) {
-      clearInterval(demoTimer)
-      demoTimer = null
-    }
-    if (ticker) {
-      clearInterval(ticker)
-      ticker = null
-    }
+  function tick() {
+    now.value = Date.now()
+    if (demo.value)
+      position.value = demoLocationPosition((now.value - demoStart) / 1000)
   }
+
+  const { pause: stopTicking, resume: startTicking } = useIntervalFn(tick, 1000, { immediate: false })
 
   async function releaseWatch() {
     const id = watchId
@@ -69,7 +65,7 @@ export function useLocation(options: UseLocationOptions = {}) {
 
   async function stop() {
     session += 1
-    stopTimers()
+    stopTicking()
     await releaseWatch()
   }
 
@@ -97,21 +93,11 @@ export function useLocation(options: UseLocationOptions = {}) {
     now.value = Date.now()
 
     if (demo.value) {
-      if (watch) {
-        const startedAt = Date.now()
-        const update = () => {
-          const elapsed = (Date.now() - startedAt) / 1000
-          position.value = demoLocationPosition(elapsed)
-          now.value = Date.now()
-          status.value = 'ready'
-        }
-        update()
-        demoTimer = setInterval(update, 1000)
-      }
-      else {
-        position.value = demoLocationPosition(0)
-        status.value = 'ready'
-      }
+      demoStart = Date.now()
+      tick()
+      status.value = 'ready'
+      if (watch)
+        startTicking()
       return
     }
 
@@ -190,9 +176,7 @@ export function useLocation(options: UseLocationOptions = {}) {
     }
 
     status.value = 'waiting'
-    ticker = setInterval(() => {
-      now.value = Date.now()
-    }, 1000)
+    startTicking()
 
     let failed = false
     try {
@@ -202,7 +186,7 @@ export function useLocation(options: UseLocationOptions = {}) {
 
         if (error) {
           failed = true
-          stopTimers()
+          stopTicking()
           applyError(error)
           void releaseWatch()
           return
@@ -232,7 +216,7 @@ export function useLocation(options: UseLocationOptions = {}) {
     catch (error) {
       if (!isCurrent())
         return
-      stopTimers()
+      stopTicking()
       applyError(error)
     }
   }

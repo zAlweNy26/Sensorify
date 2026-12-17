@@ -1,14 +1,16 @@
 import type { PluginListenerHandle } from '@capacitor/core'
 import type { SensorInfos, SensorResult, SensorType } from '@danyalwe/capacitor-sensors'
 import { Sensors } from '@danyalwe/capacitor-sensors'
+import { useIntervalFn, useTimeoutFn } from '@vueuse/core'
 
 export type SensorStreamStatus = 'idle' | 'waiting' | 'live' | 'paused' | 'unavailable' | 'denied' | 'error'
 
 const MAX_POINTS = 6000
+const WATCHDOG_MS = 5000
 
 export function useSensorStream(type: SensorType, key: string) {
   const { t } = useI18n()
-  const { samplingRate, demoMode } = usePreferences()
+  const { samplingRate, demo: demoEnabled } = usePreferences()
   const status = ref<SensorStreamStatus>('idle')
   const error = ref<string | null>(null)
   const values = ref<number[]>([])
@@ -18,84 +20,79 @@ export function useSensorStream(type: SensorType, key: string) {
   const demo = ref(false)
 
   let listener: PluginListenerHandle | undefined
-  let timer: ReturnType<typeof setInterval> | undefined
-  let watchdog: ReturnType<typeof setTimeout> | undefined
   let pending: SensorResult | null = null
   let demoStart = 0
-  let active = false
+  let session = 0
 
-  function flushMs() {
-    return SAMPLING_RATE_INTERVALS[samplingRate.value]
-  }
+  const { pause: stopFlushing, resume: startFlushing } = useIntervalFn(
+    flush,
+    () => SAMPLING_RATE_INTERVALS[samplingRate.value],
+    { immediate: false },
+  )
+
+  const { start: startWatchdog, stop: stopWatchdog } = useTimeoutFn(() => {
+    if (status.value === 'waiting' && samples.value.length === 0)
+      status.value = 'unavailable'
+  }, WATCHDOG_MS, { immediate: false })
 
   function commit(result: SensorResult) {
-    if (!active || paused.value)
+    if (paused.value)
       return
 
     values.value = result.values
-    const next = samples.value.length >= MAX_POINTS
-      ? samples.value.slice(samples.value.length - MAX_POINTS + 1)
-      : samples.value.slice()
-    next.push({
-      t: Date.now(),
-      values: result.values,
-    })
-    samples.value = next
-
-    if (status.value !== 'paused')
-      status.value = 'live'
+    samples.value = [
+      ...samples.value.slice(-(MAX_POINTS - 1)),
+      {
+        t: Date.now(),
+        values: result.values,
+      },
+    ]
+    status.value = 'live'
   }
 
-  function flushTimer() {
-    if (timer)
-      clearInterval(timer)
-
-    timer = setInterval(() => {
-      if (pending) {
-        const result = pending
-        pending = null
-        commit(result)
-      }
-    }, flushMs())
+  function flush() {
+    const result = demo.value
+      ? {
+          values: demoSensorValues(key, (Date.now() - demoStart) / 1000),
+        }
+      : pending
+    pending = null
+    if (result)
+      commit(result)
   }
 
   function startDemo() {
     demo.value = true
     infos.value = demoSensorInfos(key, t('demo.vendor'))
     demoStart = Date.now()
-    status.value = 'live'
-    values.value = demoSensorValues(key, 0)
-    samples.value = [
-      { t: demoStart, values: values.value },
-    ]
-    timer = setInterval(() => {
-      commit({
-        values: demoSensorValues(key, (Date.now() - demoStart) / 1000),
-      })
-    }, flushMs())
+    flush()
+    startFlushing()
   }
 
   async function start() {
-    if (active)
-      return
+    const current = ++session
+    const isCurrent = () => current === session
 
-    active = true
     status.value = 'waiting'
     error.value = null
 
-    if (demoMode.value || isDemoMode()) {
+    if (demoEnabled.value) {
       startDemo()
       return
     }
 
     try {
       const { sensors } = await Sensors.getAvailableSensors()
+      if (!isCurrent())
+        return
       if (!sensors.includes(type)) {
         status.value = 'unavailable'
         return
       }
 
       const initialized = await Sensors.init({ type })
+      if (!isCurrent())
+        return
       if (!initialized) {
         status.value = 'unavailable'
         return
@@ -103,68 +100,53 @@ export function useSensorStream(type: SensorType, key: string) {
 
       infos.value = initialized.infos
 
-      try {
-        const permission = await Sensors.requestPermissions({ type })
-        if (permission.sensors === 'denied') {
-          status.value = 'denied'
-          return
-        }
-      }
-      catch {
-        // Permission APIs are not available everywhere; the listener reports real failures.
+      // Permission APIs are not available everywhere; the listener reports real failures.
+      const permission = await Sensors.requestPermissions({ type }).catch(() => null)
+      if (!isCurrent())
+        return
+      if (permission?.sensors === 'denied') {
+        status.value = 'denied'
+        return
       }
 
-      listener = await Sensors.addListener(type, (data) => {
+      const handle = await Sensors.addListener(type, (data) => {
         pending = data
       })
+      if (!isCurrent()) {
+        await handle.remove().catch(() => {})
+        return
+      }
+
+      listener = handle
       await Sensors.start({ type })
-      flushTimer()
-      watchdog = setTimeout(() => {
-        if (active && status.value === 'waiting' && samples.value.length === 0)
-          status.value = 'unavailable'
-      }, 5000)
+      if (!isCurrent())
+        return
+
+      startFlushing()
+      startWatchdog()
     }
     catch (cause) {
-      error.value = cause instanceof Error
-        ? cause.message
-        : String(cause)
+      if (!isCurrent())
+        return
+      error.value = toErrorMessage(cause)
       status.value = 'error'
     }
   }
 
   async function stop() {
-    active = false
-
-    if (timer) {
-      clearInterval(timer)
-      timer = undefined
-    }
-
-    if (watchdog) {
-      clearTimeout(watchdog)
-      watchdog = undefined
-    }
-
+    session += 1
+    stopFlushing()
+    stopWatchdog()
     pending = null
 
-    try {
-      await listener?.remove()
-    }
-    catch {
-      // Ignore teardown failures.
-    }
-
+    const handle = listener
     listener = undefined
+    if (demo.value)
+      return
 
-    if (!demo.value) {
-      try {
-        await Sensors.stop({ type })
-        await Sensors.removeAllListeners()
-      }
-      catch {
-        // Ignore teardown failures.
-      }
-    }
+    // Teardown failures leave nothing to recover.
+    await handle?.remove().catch(() => {})
+    await Sensors.stop({ type }).catch(() => {})
   }
 
   async function retry() {

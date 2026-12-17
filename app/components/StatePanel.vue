@@ -1,14 +1,17 @@
 <script setup lang="ts">
-withDefaults(defineProps<{
+const {
+  icon = 'i-ph-info',
+  tone = 'muted',
+} = defineProps<{
   icon?: string
   title: string
   description?: string
   tone?: 'muted' | 'error' | 'warning' | 'success'
-}>(), {
-  icon: 'i-ph-info',
-  description: undefined,
-  tone: 'muted',
-})
+  /** Shows a retry button when set. Usually passed as `@retry`. */
+  onRetry?: () => void
+}>()
+
+const { t } = useI18n()
 
 const toneClass = {
   muted: 'text-dimmed',
@@ -35,8 +38,12 @@ const toneClass = {
     <template #leading>
       <UIcon :name="icon" class="size-7" :class="toneClass[tone]" />
     </template>
-    <template v-if="$slots.action" #actions>
-      <slot name="action" />
+    <template v-if="$slots.action || onRetry" #actions>
+      <slot name="action">
+        <UButton color="primary" size="sm" class="min-h-10" @click="onRetry?.()">
+          {{ t('common.retry') }}
+        </UButton>
+      </slot>
     </template>
   </UEmpty>
 </template>

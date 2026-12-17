@@ -1,16 +1,14 @@
 <script setup lang="ts">
 import type { LocationErrorKind } from '~/utils/location'
-import { useLocation } from '~/composables/useLocation'
-import { formatCoordinate, formatDistance, formatDms, formatFixAge, formatFixTime, formatSpeed } from '~/utils/location'
-
-type IssueTone = 'warning' | 'error'
 
 interface LocationIssue {
   icon: string
-  tone: IssueTone
+  tone: 'warning' | 'error'
   title: string
   description: string
 }
+
+definePageMeta({ titleKey: 'gps.title', parent: '/' })
 
 const { t, locale } = useI18n()
 const { unitSystem } = usePreferences()
@@ -65,46 +63,33 @@ const issue = computed<LocationIssue | null>(() => {
   return null
 })
 
-const waitingPanel = computed(() => ({
-  icon: 'i-ph-crosshair',
-  tone: 'muted' as const,
-  title: t('gps.waiting'),
-  description: t('gps.waitingHint'),
-}))
-
-const liveIcon = computed(() => {
-  if (status.value === 'ready')
-    return 'i-ph-broadcast'
-  if (status.value === 'waiting')
-    return 'i-ph-spinner-gap'
-  return 'i-ph-warning-circle'
+const live = computed(() => {
+  if (status.value === 'ready') {
+    return {
+      icon: 'i-ph-broadcast',
+      class: 'text-app-ok',
+      label: t('gps.live'),
+    }
+  }
+  if (status.value === 'waiting') {
+    return {
+      icon: 'i-ph-spinner-gap',
+      class: 'text-app-warn',
+      label: t('gps.waiting'),
+    }
+  }
+  return {
+    icon: 'i-ph-warning-circle',
+    class: 'text-app-danger',
+    label: issue.value?.title ?? t('gps.unavailable'),
+  }
 })
-
-const liveTone = computed(() => {
-  if (status.value === 'ready')
-    return 'text-app-ok'
-  if (status.value === 'waiting')
-    return 'text-app-warn'
-  return 'text-app-danger'
-})
-
-const liveLabel = computed(() => {
-  if (status.value === 'ready')
-    return t('gps.live')
-  if (status.value === 'waiting')
-    return t('gps.waiting')
-  return issue.value?.title ?? t('gps.unavailable')
-})
-
-function retry() {
-  void start()
-}
 </script>
 
 <template>
   <div class="flex w-full flex-col gap-5">
     <span class="sr-only" role="status" aria-live="polite">
-      {{ status === 'ready' || status === 'waiting' ? liveLabel : '' }}
+      {{ status === 'ready' || status === 'waiting' ? live.label : '' }}
     </span>
     <div v-if="status === 'loading'" class="space-y-2">
       <USkeleton class="h-44 w-full rounded-lg" />
@@ -113,31 +98,23 @@ function retry() {
     </div>
 
     <StatePanel
+      v-else-if="issue && !coords"
+      v-bind="issue"
+      @retry="start"
+    />
+
+    <StatePanel
       v-else-if="!coords"
-      :icon="issue?.icon ?? waitingPanel.icon"
-      :tone="issue?.tone ?? waitingPanel.tone"
-      :title="issue?.title ?? waitingPanel.title"
-      :description="issue?.description ?? waitingPanel.description"
-    >
-      <template v-if="issue" #action>
-        <UButton color="primary" size="sm" class="min-h-11" @click="retry">
-          {{ t('common.retry') }}
-        </UButton>
-      </template>
-    </StatePanel>
+      icon="i-ph-crosshair"
+      :title="t('gps.waiting')"
+      :description="t('gps.waitingHint')"
+    />
 
     <template v-else>
       <PageSection :title="t('gps.mapTitle')">
         <template #aside>
-          <UBadge
-            color="neutral"
-            variant="outline"
-            size="md"
-            :icon="liveIcon"
-            class="rounded-full font-medium ring-muted"
-            :class="liveTone"
-          >
-            {{ liveLabel }}
+          <UBadge :icon="live.icon" :class="live.class">
+            {{ live.label }}
           </UBadge>
         </template>
         <LocationMap :latitude="coords.latitude" :longitude="coords.longitude" />
@@ -151,7 +128,7 @@ function retry() {
         :icon="issue.icon"
         :title="issue.title"
         :description="issue.description"
-        :actions="[{ label: t('common.retry'), color: 'neutral', variant: 'outline', size: 'sm', class: 'min-h-11', onClick: retry }]"
+        :actions="[{ label: t('common.retry'), color: 'neutral', variant: 'outline', size: 'sm', class: 'min-h-10', onClick: start }]"
         :ui="{ title: 'text-sm font-medium', description: 'mt-0.5 text-sm' }"
       />
 
@@ -167,8 +144,8 @@ function retry() {
               </span>
             </template>
           </DefRow>
-          <DefRow :label="t('gps.lastUpdate')" :value="formatFixTime(position.timestamp, locale)" mono />
-          <DefRow :label="t('gps.fixAge')" :value="formatFixAge(position.timestamp, now, locale)" />
+          <DefRow :label="t('gps.lastUpdate')" :value="formatFixTime(position?.timestamp, locale)" mono />
+          <DefRow :label="t('gps.fixAge')" :value="formatFixAge(position?.timestamp, now, locale)" />
         </PageSection>
 
         <PageSection :title="t('gps.readings')">

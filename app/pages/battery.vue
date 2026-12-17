@@ -1,25 +1,18 @@
 <script setup lang="ts">
-import type { PluginListenerHandle } from '@capacitor/core'
-import type { BatteryData, BatteryInfo } from '@danyalwe/capacitor-battery'
-import { Battery } from '@danyalwe/capacitor-battery'
+definePageMeta({ titleKey: 'battery.title', parent: '/' })
 
-const { t, n } = useI18n()
-const { unitSystem, demoMode } = usePreferences()
-const demo = computed(() => demoMode.value || isDemoMode())
-
-const status = ref<'loading' | 'ready' | 'error'>('loading')
-const errorMessage = ref('')
-const infos = ref<BatteryInfo>()
-const data = ref<BatteryData>()
+const { t, n, locale } = useI18n()
+const { unitSystem } = usePreferences()
+const { infos, data, status, errorMessage, reload } = useBattery()
 
 const level = computed(() => data.value?.level ?? null)
 
 const realLevel = computed(() => {
   const current = data.value?.currentCapacity
   const total = infos.value?.totalCapacity
-  if (typeof current !== 'number' || typeof total !== 'number' || !Number.isFinite(current) || !Number.isFinite(total) || total <= 0)
+  if (!isFiniteNumber(current) || !isFiniteNumber(total) || total <= 0)
     return null
-  return Math.min(100, Math.max(0, (current / total) * 100))
+  return clampPercent((current / total) * 100)
 })
 
 const stateLine = computed(() => {
@@ -28,7 +21,7 @@ const stateLine = computed(() => {
     return ''
 
   const label = battery.status
-    ? batteryStateLabel(battery.status)
+    ? batteryLabel('state', battery.status)
     : battery.isCharging
       ? t('battery.charging')
       : t('battery.discharging')
@@ -63,16 +56,12 @@ const metrics = computed(() => [
 ])
 
 function metric(value: number | undefined, decimals: number, unit: string) {
-  const converted = value !== undefined && Number.isFinite(value)
-    ? convertUnitValue(value, unit, unitSystem.value)
-    : null
+  if (!isFiniteNumber(value))
+    return { text: '—', unit: '' }
+
   return {
-    text: converted === null
-      ? '—'
-      : n(converted, { key: 'number', minimumFractionDigits: decimals, maximumFractionDigits: decimals }),
-    unit: converted === null
-      ? ''
-      : getDisplayUnit(unit, unitSystem.value),
+    text: formatFixed(convertUnitValue(value, unit, unitSystem.value), locale.value, decimals),
+    unit: getDisplayUnit(unit, unitSystem.value),
   }
 }
 
@@ -84,114 +73,39 @@ function formatMinutes(minutes?: number): string | null {
   const rest = Math.round(minutes % 60)
 
   if (hours > 0) {
-    const hourPart = `${n(hours, { key: 'compact', maximumFractionDigits: 0 })} ${t('units.hourShort')}`
+    const hourPart = `${n(hours, 'integer')} ${t('units.hourShort')}`
     const minutePart = rest > 0
-      ? `${n(rest, { key: 'compact', maximumFractionDigits: 0 })} ${t('units.minShort')}`
+      ? `${n(rest, 'integer')} ${t('units.minShort')}`
       : ''
     return `${hourPart} ${minutePart}`.trim()
   }
 
-  return `${n(rest, { key: 'compact', maximumFractionDigits: 0 })} ${t('units.minShort')}`
+  return `${n(rest, 'integer')} ${t('units.minShort')}`
 }
 
-function batteryStateLabel(value: string): string {
-  const key = `battery.state.${value.toLowerCase()}`
-  const translated = t(key)
-  return translated === key
-    ? value.replaceAll('_', ' ')
-    : translated
+function batteryLabel(group: 'state' | 'health' | 'mode', value?: string): string | undefined {
+  return value && t(`battery.${group}.${value.toLowerCase()}`, value.replaceAll('_', ' '))
 }
 
-function batteryHealthLabel(value: string): string {
-  const key = `battery.health.${value.toLowerCase()}`
-  const translated = t(key)
-  return translated === key
-    ? value.replaceAll('_', ' ')
-    : translated
+function capacity(value?: number): string | undefined {
+  return value
+    ? `${n(value, 'integer')} mAh`
+    : undefined
 }
-
-function chargeModeLabel(value: string): string {
-  const key = `battery.mode.${value.toLowerCase()}`
-  const translated = t(key)
-  return translated === key
-    ? value
-    : translated
-}
-
-let handle: PluginListenerHandle | null = null
-let started = false
-
-async function cleanup() {
-  const current = handle
-  handle = null
-  if (current)
-    await current.remove().catch(() => {})
-  if (started) {
-    started = false
-    await Battery.stop().catch(() => {})
-  }
-}
-
-async function load() {
-  status.value = 'loading'
-  errorMessage.value = ''
-  await cleanup()
-
-  try {
-    if (demo.value) {
-      infos.value = demoBatteryInfos()
-      data.value = demoBatteryData()
-      status.value = 'ready'
-      return
-    }
-
-    infos.value = await Battery.getInfos()
-    handle = await Battery.addListener('batteryChange', (next) => {
-      data.value = next
-    })
-    await Battery.start()
-    started = true
-    status.value = 'ready'
-  }
-  catch (cause) {
-    status.value = 'error'
-    errorMessage.value = cause instanceof Error
-      ? cause.message
-      : String(cause)
-  }
-}
-
-onMounted(load)
-
-onBeforeUnmount(() => {
-  void cleanup()
-})
 </script>
 
 <template>
-  <div>
-    <div v-if="status === 'loading'" class="space-y-2">
-      <USkeleton class="h-14 w-32" />
-      <USkeleton class="h-6 w-full" />
-      <USkeleton class="h-24 w-full" />
-    </div>
+  <PageState :status="status" :error="errorMessage" @retry="reload">
+    <template #loading>
+      <div class="space-y-2">
+        <USkeleton class="h-14 w-32" />
+        <USkeleton class="h-6 w-full" />
+        <USkeleton class="h-24 w-full" />
+      </div>
+    </template>
 
     <StatePanel
-      v-else-if="status === 'error'"
-      icon="i-ph-warning-circle"
-      tone="error"
-      :title="t('common.errorTitle')"
-      :description="errorMessage"
-    >
-      <template #action>
-        <UButton color="primary" size="sm" class="min-h-11" @click="load">
-          {{ t('common.retry') }}
-        </UButton>
-      </template>
-    </StatePanel>
-
-    <StatePanel
-      v-else-if="infos && infos.hasBattery === false"
+      v-if="infos?.hasBattery === false"
       icon="i-ph-battery-empty"
       :title="t('battery.noBattery')"
       :description="t('battery.noBatteryHint')"
@@ -202,7 +116,7 @@ onBeforeUnmount(() => {
         <div>
           <div class="flex items-end gap-3">
             <div class="flex shrink-0 items-baseline gap-0.5 font-mono text-6xl font-semibold leading-none tabular-nums tracking-tighter text-primary">
-              {{ $n(level ?? 0, { key: 'compact', maximumFractionDigits: 0 }) }}
+              {{ $n(level ?? 0, 'integer') }}
               <span class="text-2xl font-medium text-muted">%</span>
             </div>
             <div class="flex items-baseline gap-1.5">
@@ -210,7 +124,7 @@ onBeforeUnmount(() => {
               <span v-if="realLevel === null" class="font-mono font-medium text-highlighted">—</span>
               <span v-else class="flex items-baseline gap-0.5">
                 <span class="font-mono font-medium tabular-nums text-highlighted">
-                  {{ $n(realLevel, { key: 'compact', maximumFractionDigits: 0 }) }}
+                  {{ $n(realLevel, 'integer') }}
                 </span>
                 <span class="text-xs text-muted">%</span>
               </span>
@@ -256,20 +170,20 @@ onBeforeUnmount(() => {
       <div class="flex min-w-0 flex-col gap-5">
         <PageSection :title="t('battery.status')">
           <div>
-            <DefRow :label="t('battery.healthLabel')" :value="data?.health ? batteryHealthLabel(data.health) : '—'" />
-            <DefRow :label="t('battery.stateLabel')" :value="data?.status ? batteryStateLabel(data.status) : '—'" />
-            <DefRow :label="t('battery.chargeMode')" :value="data?.chargeMode ? chargeModeLabel(data.chargeMode) : '—'" />
+            <DefRow :label="t('battery.healthLabel')" :value="batteryLabel('health', data?.health)" />
+            <DefRow :label="t('battery.stateLabel')" :value="batteryLabel('state', data?.status)" />
+            <DefRow :label="t('battery.chargeMode')" :value="batteryLabel('mode', data?.chargeMode)" />
           </div>
         </PageSection>
 
         <PageSection :title="t('battery.batteryInfo')">
           <div>
-            <DefRow :label="t('battery.designCapacity')" :value="infos?.totalCapacity ? `${$n(infos.totalCapacity, { key: 'compact', maximumFractionDigits: 0 })} mAh` : '—'" mono />
-            <DefRow :label="t('battery.currentCapacity')" :value="data?.currentCapacity ? `${$n(data.currentCapacity, { key: 'compact', maximumFractionDigits: 0 })} mAh` : '—'" mono />
+            <DefRow :label="t('battery.designCapacity')" :value="capacity(infos?.totalCapacity)" mono />
+            <DefRow :label="t('battery.currentCapacity')" :value="capacity(data?.currentCapacity)" mono />
             <DefRow :label="t('battery.technology')" :value="infos?.technology" />
           </div>
         </PageSection>
       </div>
     </div>
-  </div>
+  </PageState>
 </template>

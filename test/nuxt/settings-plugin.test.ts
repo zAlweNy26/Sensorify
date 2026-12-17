@@ -60,12 +60,6 @@ const SettingsProbe = defineComponent({
       keepAwake,
       lockOrientation,
       demoMode,
-      setUnitSystem,
-      setChartWindow,
-      setSamplingRate,
-      setKeepAwake,
-      setLockOrientation,
-      setDemoMode,
     } = usePreferences()
     return () => h('div', [
       h('span', `${colorMode.preference}|${locale.value}|${unitSystem.value}|${chartWindow.value}|${samplingRate.value}|${keepAwake.value}|${lockOrientation.value}|${demoMode.value}`),
@@ -84,37 +78,37 @@ const SettingsProbe = defineComponent({
       h('button', {
         id: 'units',
         onClick: () => {
-          setUnitSystem('metric')
+          unitSystem.value = 'metric'
         },
       }, 'units'),
       h('button', {
         id: 'window',
         onClick: () => {
-          setChartWindow(300_000)
+          chartWindow.value = 300_000
         },
       }, 'window'),
       h('button', {
         id: 'sampling',
         onClick: () => {
-          setSamplingRate('saver')
+          samplingRate.value = 'saver'
         },
       }, 'sampling'),
       h('button', {
         id: 'keep-awake',
         onClick: () => {
-          setKeepAwake(false)
+          keepAwake.value = false
         },
       }, 'keep-awake'),
       h('button', {
         id: 'orientation',
         onClick: () => {
-          setLockOrientation(true)
+          lockOrientation.value = true
         },
       }, 'orientation'),
       h('button', {
         id: 'demo',
         onClick: () => {
-          setDemoMode(false)
+          demoMode.value = false
         },
       }, 'demo'),
     ])

@@ -6,14 +6,8 @@
     "home": "Start",
     "missing": "Fehlend",
     "settings": "Einstellungen",
-    "back": "Zurück",
     "primary": "Hauptnavigation",
     "skip": "Zum Inhalt springen"
-  },
-  "theme": {
-    "toggle": "Design wechseln",
-    "light": "Helles Design",
-    "dark": "Dunkles Design"
   },
   "units": {
     "secShort": "s",
@@ -39,7 +33,6 @@
   },
   "sound": {
     "title": "Schallpegelmesser",
-    "subtitle": "Mikrofon-Schallpegel messen",
     "statusReady": "Bereit",
     "statusPermissionNeeded": "Berechtigung erforderlich",
     "statusUnavailable": "Nicht verfügbar",
@@ -54,7 +47,6 @@
   },
   "gps": {
     "title": "GPS",
-    "subtitle": "Koordinaten, Höhe, Geschwindigkeit und Karte",
     "statusReady": "Bereit",
     "statusPermissionNeeded": "Berechtigung erforderlich",
     "statusUnavailable": "Nicht verfügbar",
@@ -72,9 +64,7 @@
     "live": "Live",
     "waiting": "Warte auf Positionsbestimmung",
     "waitingHint": "Deine Position wird ermittelt. Gehe an einen freien Ort, wenn es zu lange dauert.",
-    "tapToEnable": "Zum Aktivieren tippen",
     "tapToOpen": "Zum Öffnen tippen",
-    "tapToEnableHint": "Öffne GPS, um Standortzugriff zu erlauben und Live-Koordinaten zu sehen.",
     "permissionDenied": "Standortberechtigung verweigert",
     "permissionHint": "Erlaube Sensorify den Standortzugriff in den Systemeinstellungen und versuche es erneut.",
     "locationDisabled": "Standortdienste sind ausgeschaltet",
@@ -315,8 +305,6 @@
     "healthLabel": "Zustand",
     "stateLabel": "Status",
     "chargeMode": "Lademodus",
-    "chargingTime": "Ladezeit",
-    "dischargingTime": "Restlaufzeit",
     "batteryInfo": "Akku",
     "designCapacity": "Nennkapazität",
     "currentCapacity": "Aktuelle Kapazität",

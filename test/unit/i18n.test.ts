@@ -1,14 +1,22 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 
-const locales = ['en-GB', 'it-IT', 'fr-FR', 'es-ES', 'de-DE']
+const locales = [
+  'en-GB',
+  'it-IT',
+  'fr-FR',
+  'es-ES',
+  'de-DE',
+]
 
 function leafKeys(value: unknown, prefix = ''): string[] {
   if (!value || typeof value !== 'object' || Array.isArray(value))
     return [prefix]
 
   return Object.entries(value)
-    .flatMap(([key, child]) => leafKeys(child, prefix ? `${prefix}.${key}` : key))
+    .flatMap(([key, child]) => leafKeys(child, prefix
+      ? `${prefix}.${key}`
+      : key))
     .sort()
 }
 

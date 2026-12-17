@@ -1,12 +1,9 @@
 <script setup lang="ts">
-withDefaults(defineProps<{
+defineProps<{
   label: string
   value?: string | number | null
   mono?: boolean
-}>(), {
-  value: null,
-  mono: false,
-})
+}>()
 </script>
 
 <template>
