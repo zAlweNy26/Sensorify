@@ -334,6 +334,10 @@ describe('nuxt ui migration smoke', () => {
       expect(wrapper.text()).toContain('HDR video')
       expect(wrapper.text()).not.toContain('Yes')
       expect(wrapper.text()).toContain('back-wide, back-tele')
+      expect(wrapper.text()).not.toContain('Supported photo resolutions')
+
+      await wrapper.get('button[aria-expanded="false"]').trigger('click')
+
       expect(wrapper.text()).toContain('Supported photo resolutions')
       expect(wrapper.text()).toContain('Supported video resolutions')
       expect(wrapper.text()).toContain('Sensor & optics')

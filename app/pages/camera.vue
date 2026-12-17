@@ -209,6 +209,21 @@ function sensorRows(camera: CameraDevice) {
   return rows.filter((row): row is { label: string, value: string } => row.value !== null)
 }
 
+function shareReading(): ShareReading {
+  return {
+    value: t('camera.count', cameras.value.length),
+    rows: cameras.value.map(camera => ({
+      label: t(`camera.facing.${camera.facing}`, camera.facing),
+      value: [
+        megapixels(camera.maxPhotoResolution),
+        formatResolution(camera.maxVideoResolution),
+      ]
+        .filter(Boolean)
+        .join(' · '),
+    })),
+  }
+}
+
 function hasDetails(camera: CameraDevice): boolean {
   return Boolean(
     camera.photoResolutions?.length
@@ -227,93 +242,106 @@ function hasDetails(camera: CameraDevice): boolean {
       :description="t('camera.noCamerasHint')"
     />
 
-    <div v-else class="grid grid-cols-1 items-start gap-x-4 gap-y-5 md:grid-cols-2">
-      <PageSection
-        v-for="(camera, index) in cameras"
-        :key="camera.id"
-        :title="t('camera.name', { number: index + 1 })"
-      >
-        <div>
-          <DefRow :label="t('camera.facingLabel')" :value="t(`camera.facing.${camera.facing}`, camera.facing)" />
-          <DefRow :label="t('camera.megapixels')" :value="megapixels(camera.maxPhotoResolution)" mono />
-          <DefRow :label="t('camera.photoResolution')" :value="formatResolution(camera.maxPhotoResolution)" mono />
-          <DefRow :label="t('camera.videoResolution')" :value="formatResolution(camera.maxVideoResolution)" mono />
-          <DefRow
-            v-for="row in metadataRows(camera)"
-            :key="row.label"
-            :label="row.label"
-            :value="row.value"
-            :mono="row.mono"
-          />
-          <div v-if="cameraFeatures(camera).length" class="border-b border-muted py-2">
-            <h3 class="mb-1.5 text-sm font-medium text-muted">
-              {{ t('camera.features') }}
-            </h3>
-            <div class="flex flex-wrap gap-1.5">
-              <UBadge
-                v-for="feature in cameraFeatures(camera)"
-                :key="feature"
-                size="lg"
-              >
-                {{ feature }}
-              </UBadge>
-            </div>
-          </div>
-        </div>
+    <div v-else>
+      <div class="mb-2 flex items-center justify-between">
+        <span class="text-sm font-medium text-muted">{{ t('camera.count', cameras.length) }}</span>
+        <ShareButton :title="t('camera.title')" :reading="shareReading" />
+      </div>
 
-        <details v-if="hasDetails(camera)" class="mt-2">
-          <summary class="flex min-h-10 cursor-pointer select-none items-center text-sm font-medium text-muted transition-colors hover:text-primary">
-            {{ t('camera.moreDetails') }}
-          </summary>
-
-          <div class="space-y-3 pt-1">
-            <div v-if="camera.photoResolutions?.length">
+      <div class="grid grid-cols-1 items-start gap-x-4 gap-y-5 md:grid-cols-2">
+        <PageSection
+          v-for="(camera, index) in cameras"
+          :key="camera.id"
+          :title="t('camera.name', { number: index + 1 })"
+        >
+          <div>
+            <DefRow :label="t('camera.facingLabel')" :value="t(`camera.facing.${camera.facing}`, camera.facing)" />
+            <DefRow :label="t('camera.megapixels')" :value="megapixels(camera.maxPhotoResolution)" mono />
+            <DefRow :label="t('camera.photoResolution')" :value="formatResolution(camera.maxPhotoResolution)" mono />
+            <DefRow :label="t('camera.videoResolution')" :value="formatResolution(camera.maxVideoResolution)" mono />
+            <DefRow
+              v-for="row in metadataRows(camera)"
+              :key="row.label"
+              :label="row.label"
+              :value="row.value"
+              :mono="row.mono"
+            />
+            <div v-if="cameraFeatures(camera).length" class="border-b border-muted py-2">
               <h3 class="mb-1.5 text-sm font-medium text-muted">
-                {{ t('camera.supportedPhotoResolutions') }}
+                {{ t('camera.features') }}
               </h3>
               <div class="flex flex-wrap gap-1.5">
                 <UBadge
-                  v-for="resolution in camera.photoResolutions"
-                  :key="`${resolution.width}x${resolution.height}`"
-                  size="sm"
-                  class="font-mono tabular-nums"
+                  v-for="feature in cameraFeatures(camera)"
+                  :key="feature"
+                  size="lg"
                 >
-                  {{ formatShortResolution(resolution) }}
+                  {{ feature }}
                 </UBadge>
               </div>
-            </div>
-
-            <div v-if="camera.videoResolutions?.length">
-              <h3 class="mb-1.5 text-sm font-medium text-muted">
-                {{ t('camera.supportedVideoResolutions') }}
-              </h3>
-              <div class="flex flex-wrap gap-1.5">
-                <UBadge
-                  v-for="resolution in camera.videoResolutions"
-                  :key="`${resolution.width}x${resolution.height}`"
-                  size="sm"
-                  class="font-mono tabular-nums"
-                >
-                  {{ videoResolutionLabel(resolution) }}
-                </UBadge>
-              </div>
-            </div>
-
-            <div v-if="sensorRows(camera).length" class="border-t border-muted pt-2">
-              <h3 class="mb-1 text-sm font-medium text-muted">
-                {{ t('camera.sensor') }}
-              </h3>
-              <DefRow
-                v-for="row in sensorRows(camera)"
-                :key="row.label"
-                :label="row.label"
-                :value="row.value"
-                mono
-              />
             </div>
           </div>
-        </details>
-      </PageSection>
+
+          <UAccordion
+            v-if="hasDetails(camera)"
+            class="mt-3"
+            :items="[{ label: t('camera.moreDetails') }]"
+            trailing-icon="i-ph-caret-down"
+            :ui="{
+              trigger: 'min-h-12 rounded-lg border border-muted bg-elevated px-3 py-2 text-base text-default transition-colors hover:border-primary/50 active:bg-accented',
+              trailingIcon: 'size-4 text-muted',
+              body: 'space-y-3 pb-0 pt-3',
+            }"
+          >
+            <template #body>
+              <div v-if="camera.photoResolutions?.length">
+                <h3 class="mb-1.5 text-sm font-medium text-muted">
+                  {{ t('camera.supportedPhotoResolutions') }}
+                </h3>
+                <div class="flex flex-wrap gap-1.5">
+                  <UBadge
+                    v-for="resolution in camera.photoResolutions"
+                    :key="`${resolution.width}x${resolution.height}`"
+                    size="sm"
+                    class="font-mono tabular-nums"
+                  >
+                    {{ formatShortResolution(resolution) }}
+                  </UBadge>
+                </div>
+              </div>
+
+              <div v-if="camera.videoResolutions?.length">
+                <h3 class="mb-1.5 text-sm font-medium text-muted">
+                  {{ t('camera.supportedVideoResolutions') }}
+                </h3>
+                <div class="flex flex-wrap gap-1.5">
+                  <UBadge
+                    v-for="resolution in camera.videoResolutions"
+                    :key="`${resolution.width}x${resolution.height}`"
+                    size="sm"
+                    class="font-mono tabular-nums"
+                  >
+                    {{ videoResolutionLabel(resolution) }}
+                  </UBadge>
+                </div>
+              </div>
+
+              <div v-if="sensorRows(camera).length" class="border-t border-muted pt-2">
+                <h3 class="mb-1 text-sm font-medium text-muted">
+                  {{ t('camera.sensor') }}
+                </h3>
+                <DefRow
+                  v-for="row in sensorRows(camera)"
+                  :key="row.label"
+                  :label="row.label"
+                  :value="row.value"
+                  mono
+                />
+              </div>
+            </template>
+          </UAccordion>
+        </PageSection>
+      </div>
     </div>
   </PageState>
 </template>

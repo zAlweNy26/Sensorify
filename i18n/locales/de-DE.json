@@ -23,7 +23,9 @@
     "permissionHint": "Erlaube den Zugriff auf Sensordaten und versuche es erneut.",
     "unavailable": "Nicht verfügbar",
     "pause": "Pausieren",
-    "resume": "Fortsetzen"
+    "resume": "Fortsetzen",
+    "share": "Teilen",
+    "shareFailed": "Der Messwert konnte nicht geteilt werden. Versuche es erneut."
   },
   "status": {
     "battery": "Akku",
@@ -80,6 +82,7 @@
   },
   "camera": {
     "title": "Kamera",
+    "count": "{count} Kamera | {count} Kameras",
     "name": "Kamera {number}",
     "facingLabel": "Ausrichtung",
     "facing": {
@@ -490,6 +493,8 @@
     "legalBasesBody": "Soweit die EU-Datenschutz-Grundverordnung auf die Verarbeitung auf deinem Gerät Anwendung findet, stützen wir uns auf deine Einwilligung bei berechtigungsbasierter Verarbeitung (Artikel 6 Absatz 1 Buchstabe a) und auf die Erforderlichkeit, die Funktionen der App auf deine Anfrage bereitzustellen (Artikel 6 Absatz 1 Buchstabe b). Wir erhalten deine Messwerte nicht und verwenden deine Daten nicht für Werbung, Profiling oder automatisierte Entscheidungen.",
     "thirdPartiesTitle": "Weitergabe und Dritte",
     "thirdPartiesBody": "Wir verkaufen, vermieten oder teilen deine Daten nicht. Sensorify enthält keine Analyse-, Tracking- oder Werbe-SDKs und sendet keine Messwerte an uns. {store} verwaltet Installation, Updates oder Bewertungen nach seiner eigenen Datenschutzrichtlinie; beim Öffnen der App-Seite gelangst du zum Dienst dieses Anbieters. Wenn die Kartenvorschau angezeigt wird, werden Kartenkacheln von OpenFreeMap (openfreemap.org) angefordert; dabei werden Netzwerkmetadaten und der angezeigte Kartenausschnitt übermittelt, wodurch dein ungefährer Standort preisgegeben wird.",
+    "sharingTitle": "Wenn du einen Messwert teilst",
+    "sharingBody": "Wenn du auf Teilen tippst, erstellt Sensorify einen Text und ein Bild mit den wichtigsten Werten dieser Seite und übergibt sie an die von dir gewählte App, die sie nach ihrer eigenen Datenschutzrichtlinie verarbeitet. Auf dem GPS-Bildschirm enthalten sie deine genauen Koordinaten. WLAN-Namen, Netzwerkadressen, SIM-Details und Gerätekennungen sind nie enthalten. Das Bild ist der einzige Messwert, der gespeichert wird: Es bleibt im Cache der App, bis du erneut teilst oder der Cache geleert wird.",
     "storeAndroid": "Google Play",
     "storeIos": "Der App Store",
     "storeWeb": "Der Anbieter, über den du die App beziehst",

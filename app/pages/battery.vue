@@ -92,6 +92,27 @@ function capacity(value?: number): string | undefined {
     ? `${n(value, 'integer')} mAh`
     : undefined
 }
+
+function shareReading(): ShareReading {
+  return {
+    value: n(level.value ?? 0, 'integer'),
+    unit: '%',
+    rows: [
+      {
+        label: t('battery.stateLabel'),
+        value: batteryLabel('state', data.value?.status),
+      },
+      ...metrics.value.map(({ label, text, unit }) => ({
+        label,
+        value: `${text} ${unit}`.trim(),
+      })),
+      {
+        label: t('battery.healthLabel'),
+        value: batteryLabel('health', data.value?.health),
+      },
+    ],
+  }
+}
 </script>
 
 <template>
@@ -129,6 +150,12 @@ function capacity(value?: number): string | undefined {
                 <span class="text-xs text-muted">%</span>
               </span>
             </div>
+            <ShareButton
+              class="ml-auto self-start"
+              :title="t('battery.title')"
+              :reading="shareReading"
+              :disabled="level === null"
+            />
           </div>
 
           <div class="flex items-center gap-1.5 my-2 text-muted">

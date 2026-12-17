@@ -32,7 +32,7 @@ useHead(() => ({
 </script>
 
 <template>
-  <UApp>
+  <UApp :toaster="{ position: 'top-center', ui: { viewport: 'top-[calc(env(safe-area-inset-top,0px)+1rem)]' } }">
     <a
       href="#main"
       class="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:rounded-md focus:bg-elevated focus:px-3 focus:py-2 focus:text-sm focus:text-highlighted"

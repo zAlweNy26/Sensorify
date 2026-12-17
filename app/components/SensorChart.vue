@@ -14,21 +14,12 @@ const { t, n, locale } = useI18n()
 
 const Y_TICKS = 4
 
-const DASHES = [
-  '',
-  '6 4',
-  '1.5 3',
-  '8 3 2 3',
-  '12 4',
-  '2 2.5 6 2.5',
-]
-
 function colorFor(index: number): string {
   return `var(--app-chart-${(index % 4) + 1})`
 }
 
 function dashFor(index: number): string | undefined {
-  return DASHES[index % DASHES.length] || undefined
+  return SERIES_DASHES[index % SERIES_DASHES.length] || undefined
 }
 
 function legendLineStyle(index: number): Record<string, string> {

@@ -108,6 +108,30 @@ function format(value: number | null | undefined): string {
   return formatFixed(value, locale.value, meta.decimals)
 }
 
+function shareReading(): ShareReading {
+  return {
+    label: meta.axes === 3
+      ? t('sensor.resultant')
+      : undefined,
+    value: readout.value === null
+      ? undefined
+      : format(readout.value),
+    unit: unit.value,
+    rows: seriesLabels.value.length > 1
+      ? seriesLabels.value.map((label, index) => ({
+          label,
+          value: `${format(displayValues.value[index])} ${unit.value}`.trim(),
+        }))
+      : [],
+    chart: {
+      samples: windowSamples.value,
+      series: seriesLabels.value.length,
+    },
+    time: samples.value.at(-1)?.t,
+    demo: demo.value,
+  }
+}
+
 const specs = computed(() => {
   const data = infos.value
   if (!data)
@@ -161,6 +185,11 @@ const specs = computed(() => {
         <span class="flex items-center gap-1.5 text-sm font-medium" :class="statusClass" role="status" aria-live="polite">
           {{ statusLabel }}
         </span>
+        <ShareButton
+          :title="t(`sensors.${meta.key}.title`)"
+          :reading="shareReading"
+          :disabled="values.length === 0"
+        />
       </div>
     </div>
 

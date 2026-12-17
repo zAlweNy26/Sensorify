@@ -1,6 +1,6 @@
 {
   "name": "sensorify",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "type": "module",
   "private": true,
   "scripts": {
@@ -19,7 +19,9 @@
     "test:watch": "vitest --watch",
     "test:coverage": "vitest --coverage",
     "test:unit": "vitest --project unit",
-    "test:nuxt": "vitest --project nuxt"
+    "test:nuxt": "vitest --project nuxt",
+    "capacitor:sync:before": "bun scripts/sync-ios-version.ts",
+    "bump:build": "bun scripts/bump-build.ts"
   },
   "dependencies": {
     "@antfu/eslint-config": "^10.0.0",
@@ -27,10 +29,12 @@
     "@capacitor/android": "^9.2.0",
     "@capacitor/app": "^9",
     "@capacitor/core": "^9.2.0",
+    "@capacitor/filesystem": "^9.0.0",
     "@capacitor/geolocation": "^9.0.0",
     "@capacitor/ios": "^9.2.0",
     "@capacitor/preferences": "^9",
     "@capacitor/screen-orientation": "^9.0.2",
+    "@capacitor/share": "^9.0.2",
     "@capacitor/splash-screen": "^9.0.2",
     "@capgo/capacitor-transitions": "^9.0.2",
     "@danyalwe/capacitor-battery": "file:../capacitor-plugins/packages/battery",
@@ -44,7 +48,7 @@
     "@nuxt/ui": "^4.13.3",
     "@nuxtjs/i18n": "10.8.0",
     "@tanstack/charts": "^1.5.1",
-    "@vueuse/core": "^14.4.0",
+    "@vueuse/core": "^15.1.0",
     "eslint": "^10.17.0",
     "maplibre-gl": "^6.22.0",
     "nuxt": "^4.7.1",
@@ -58,11 +62,12 @@
     "@iconify-json/lucide": "^1.2.167",
     "@iconify-json/ph": "^1.2.2",
     "@prettier/plugin-xml": "^3.4.2",
+    "@types/bun": "^1.4.5",
     "@vitest/coverage-v8": "^5.1.2",
     "@vue/test-utils": "^2.6.0",
     "eslint-plugin-format": "^2.0.1",
     "happy-dom": "^21.0.4",
     "vitest": "^5.1.2",
-    "vue-tsc": "^3.4.2"
+    "vue-tsc": "^3.4.3"
   }
 }

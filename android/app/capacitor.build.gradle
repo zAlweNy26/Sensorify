@@ -10,9 +10,11 @@ android {
 dependencies {
     implementation project(':capacitor-community-keep-awake')
     implementation project(':capacitor-app')
+    implementation project(':capacitor-filesystem')
     implementation project(':capacitor-geolocation')
     implementation project(':capacitor-preferences')
     implementation project(':capacitor-screen-orientation')
+    implementation project(':capacitor-share')
     implementation project(':capacitor-splash-screen')
     implementation project(':danyalwe-capacitor-battery')
     implementation project(':danyalwe-capacitor-camera')

@@ -237,6 +237,16 @@ export const sensorGroups: SensorGroup[] = [
   'other',
 ]
 
+/** Tells chart lines apart without relying on colour. */
+export const SERIES_DASHES = [
+  '',
+  '6 4',
+  '1.5 3',
+  '8 3 2 3',
+  '12 4',
+  '2 2.5 6 2.5',
+]
+
 export function sensorByKey(key: string): SensorMeta | undefined {
   return sensorCatalog.find(sensor => sensor.key === key)
 }

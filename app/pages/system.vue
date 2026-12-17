@@ -42,12 +42,37 @@ const softwareValue = computed(() => {
     ? `${data.sdkName} ${data.sdkVersion ?? ''}`.trim()
     : data.sdkVersion?.toString()
 })
+
+/** Leaves out the device ID: it identifies the user. */
+function shareReading(): ShareReading {
+  const data = infos.value
+  return {
+    value: cleanValue(data?.modelID),
+    rows: [
+      {
+        label: t('system.os'),
+        value: [data?.osName, data?.osVersion].filter(Boolean).join(' '),
+      },
+      {
+        label: t('system.cpu'),
+        value: data?.cpuModel,
+      },
+      ...meters.value.map(meter => ({
+        label: meter.label,
+        value: `${formatBytes(meter.used, locale.value)} / ${formatBytes(meter.total, locale.value)}`,
+      })),
+    ],
+  }
+}
 </script>
 
 <template>
   <PageState :status="status" :error="errorMessage" @retry="reload">
     <div v-if="infos" class="grid grid-cols-1 items-start gap-x-4 gap-y-5 md:grid-cols-2">
       <PageSection :title="t('system.resources')" class="md:col-span-2">
+        <template #aside>
+          <ShareButton :title="t('system.title')" :reading="shareReading" />
+        </template>
         <div class="space-y-3.5 pt-1">
           <div v-for="meter in meters" :key="meter.label">
             <div class="flex items-baseline justify-between gap-3 text-sm">

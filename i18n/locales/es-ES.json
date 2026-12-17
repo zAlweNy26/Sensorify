@@ -23,7 +23,9 @@
     "permissionHint": "Permite el acceso a los datos de los sensores y vuelve a intentarlo.",
     "unavailable": "No disponible",
     "pause": "Pausar",
-    "resume": "Reanudar"
+    "resume": "Reanudar",
+    "share": "Compartir",
+    "shareFailed": "No se ha podido compartir la lectura. Inténtalo de nuevo."
   },
   "status": {
     "battery": "Batería",
@@ -80,6 +82,7 @@
   },
   "camera": {
     "title": "Cámara",
+    "count": "{count} cámara | {count} cámaras",
     "name": "Cámara {number}",
     "facingLabel": "Orientación",
     "facing": {
@@ -490,6 +493,8 @@
     "legalBasesBody": "Cuando el Reglamento General de Protección de Datos de la UE se aplica al tratamiento realizado en tu dispositivo, nos basamos en tu consentimiento para el tratamiento basado en permisos (artículo 6, apartado 1, letra a) y en la necesidad de ofrecer las funciones de la app a tu solicitud (artículo 6, apartado 1, letra b). No recibimos tus lecturas ni usamos tus datos para publicidad, elaboración de perfiles ni decisiones automatizadas.",
     "thirdPartiesTitle": "Compartición y terceros",
     "thirdPartiesBody": "No vendemos, alquilamos ni compartimos tus datos. Sensorify no incluye SDK de analítica, seguimiento ni publicidad y no nos envía lecturas. {store} gestiona la instalación, las actualizaciones y las valoraciones según su propia política de privacidad; al abrir la ficha de la app accedes al servicio de ese proveedor. Cuando se muestra la vista previa del mapa, los mosaicos del mapa se solicitan a OpenFreeMap (openfreemap.org), que recibe metadatos de red y el área del mapa visualizada, lo que revela tu ubicación aproximada.",
+    "sharingTitle": "Cuando compartes una lectura",
+    "sharingBody": "Cuando tocas Compartir, Sensorify crea un texto y una imagen con los valores principales de esa página y los pasa a la app que elijas, que los trata según su propia política de privacidad. En la pantalla GPS incluyen tus coordenadas exactas. Los nombres de redes Wi-Fi, las direcciones de red, los detalles de las SIM y los identificadores del dispositivo nunca se incluyen. La imagen es la única lectura que se guarda en el almacenamiento: permanece en la caché de la app hasta que vuelvas a compartir o se vacíe la caché.",
     "storeAndroid": "Google Play",
     "storeIos": "La App Store",
     "storeWeb": "El distribuidor del que obtienes la app",

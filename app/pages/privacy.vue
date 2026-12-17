@@ -60,6 +60,10 @@ const sections = computed<PolicySection[]>(() => [
     }),
   },
   {
+    title: t('privacy.sharingTitle'),
+    body: t('privacy.sharingBody'),
+  },
+  {
     title: t('privacy.retentionTitle'),
     body: t('privacy.retentionBody'),
   },

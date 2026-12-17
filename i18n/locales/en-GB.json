@@ -23,7 +23,9 @@
     "permissionHint": "Allow access to sensor data, then try again.",
     "unavailable": "Unavailable",
     "pause": "Pause",
-    "resume": "Resume"
+    "resume": "Resume",
+    "share": "Share",
+    "shareFailed": "Couldn't share this reading. Try again."
   },
   "status": {
     "battery": "Battery",
@@ -80,6 +82,7 @@
   },
   "camera": {
     "title": "Camera",
+    "count": "{count} camera | {count} cameras",
     "name": "Camera {number}",
     "facingLabel": "Facing",
     "facing": {
@@ -490,6 +493,8 @@
     "legalBasesBody": "Where the EU General Data Protection Regulation applies to processing carried out on your device, we rely on your consent for permission-based processing (Article 6(1)(a)) and on the need to provide the app's features at your request (Article 6(1)(b)). We do not receive your readings and do not use your data for advertising, profiling, or automated decision-making.",
     "thirdPartiesTitle": "Sharing and third parties",
     "thirdPartiesBody": "We do not sell, rent, or share your data. Sensorify contains no analytics, tracking, or advertising SDKs and does not send readings to us. {store} handles installation, updates, and reviews under its own privacy policy; opening a listing takes you to that provider's service. When the map preview is shown, map tiles are requested from OpenFreeMap (openfreemap.org), which receives network metadata and the viewed map area, revealing your approximate location.",
+    "sharingTitle": "When you share a reading",
+    "sharingBody": "When you tap Share, Sensorify creates a text and an image with the main values of that page and passes them to the app you choose, which handles them under its own privacy policy. On the GPS screen they include your exact coordinates. Wi-Fi names, network addresses, SIM details and device identifiers are never included. The image is the only reading saved to storage: it stays in the app's cache until you share again or the cache is cleared.",
     "storeAndroid": "Google Play",
     "storeIos": "The App Store",
     "storeWeb": "The distributor you obtain the app from",

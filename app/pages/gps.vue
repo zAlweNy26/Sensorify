@@ -84,6 +84,28 @@ const live = computed(() => {
     label: issue.value?.title ?? t('gps.unavailable'),
   }
 })
+
+function shareReading(): ShareReading {
+  const current = coords.value
+  return {
+    value: formatCoordinates(current?.latitude, current?.longitude, locale.value),
+    rows: [
+      {
+        label: t('gps.accuracy'),
+        value: formatDistance(current?.accuracy, locale.value, unitSystem.value),
+      },
+      {
+        label: t('gps.altitude'),
+        value: formatDistance(current?.altitude, locale.value, unitSystem.value),
+      },
+      {
+        label: t('gps.speed'),
+        value: formatSpeed(current?.speed, locale.value, unitSystem.value),
+      },
+    ],
+    time: position.value?.timestamp,
+  }
+}
 </script>
 
 <template>
@@ -113,9 +135,12 @@ const live = computed(() => {
     <template v-else>
       <PageSection :title="t('gps.mapTitle')">
         <template #aside>
-          <UBadge :icon="live.icon" :class="live.class">
-            {{ live.label }}
-          </UBadge>
+          <div class="flex items-center gap-2">
+            <UBadge :icon="live.icon" :class="live.class">
+              {{ live.label }}
+            </UBadge>
+            <ShareButton :title="t('gps.title')" :reading="shareReading" />
+          </div>
         </template>
         <LocationMap :latitude="coords.latitude" :longitude="coords.longitude" />
       </PageSection>

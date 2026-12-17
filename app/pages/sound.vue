@@ -86,6 +86,21 @@ function pushDemoLevel() {
   pushLevel(demoSoundLevel(Date.now() / 1000))
 }
 
+function shareReading(): ShareReading {
+  return {
+    value: noiseValue.value,
+    unit: 'dB',
+    rows: [
+      {
+        label: t('sound.amplitude'),
+        value: `${amplitudeValue.value} Pa`,
+      },
+    ],
+    chart: { samples: samples.value, series: 1 },
+    time: latest.value?.timestamp,
+  }
+}
+
 async function requestMicrophone(): Promise<boolean> {
   const { microphone } = await Sound.checkPermissions()
   return microphone === 'granted'
@@ -130,6 +145,12 @@ async function requestMicrophone(): Promise<boolean> {
               {{ noiseValue }}
             </span>
             <span class="font-mono text-lg font-medium text-muted">dB</span>
+            <ShareButton
+              class="ml-auto self-start"
+              :title="t('sound.title')"
+              :reading="shareReading"
+              :disabled="!latest"
+            />
           </div>
           <div class="mt-2 text-sm text-muted">
             {{ noiseText }}

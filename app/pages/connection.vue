@@ -94,6 +94,39 @@ function quantity(value: number | undefined, unit: string): string {
     ? '—'
     : `${n(value, 'integer')} ${unit}`
 }
+
+/** Leaves out the network name, the addresses and the SIM details: they identify the user. */
+function shareReading(): ShareReading {
+  const wifiName = t('connection.wifi')
+  const cellularName = t('connection.cellular')
+  return {
+    value: headline.value,
+    rows: [
+      {
+        label: `${wifiName} · ${t('connection.signal')}`,
+        value: quantity(wifi.value?.rssi, 'dBm'),
+      },
+      {
+        label: `${wifiName} · ${t('connection.frequency')}`,
+        value: formatFrequency(wifi.value?.frequency
+          ? wifi.value.frequency * 1e6
+          : undefined, locale.value),
+      },
+      {
+        label: `${wifiName} · ${t('connection.linkSpeed')}`,
+        value: quantity(wifi.value?.linkSpeed, 'Mbps'),
+      },
+      {
+        label: `${cellularName} · ${t('connection.generation')}`,
+        value: cellular.value?.generation?.toUpperCase(),
+      },
+      {
+        label: `${cellularName} · ${t('connection.signal')}`,
+        value: quantity(cellular.value?.signalDbm, 'dBm'),
+      },
+    ],
+  }
+}
 </script>
 
 <template>
@@ -107,8 +140,11 @@ function quantity(value: number | undefined, unit: string): string {
     </template>
 
     <div>
-      <div class="font-mono text-4xl font-semibold leading-none tabular-nums tracking-tight text-primary">
-        {{ headline }}
+      <div class="flex items-center justify-between gap-3">
+        <div class="font-mono text-4xl font-semibold leading-none tabular-nums tracking-tight text-primary">
+          {{ headline }}
+        </div>
+        <ShareButton :title="t('connection.title')" :reading="shareReading" :disabled="!network" />
       </div>
       <div v-if="chips.length > 0" class="mt-2.5 flex flex-wrap gap-1.5">
         <UBadge
