@@ -9,6 +9,7 @@ export function useNavTabs() {
     '/battery',
     '/connection',
     '/sound',
+    '/gps',
   ]
 
   function isActive(to: string): boolean {

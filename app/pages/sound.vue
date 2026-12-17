@@ -30,6 +30,18 @@ const amplitudeValue = computed(() =>
 const noiseText = computed(() => `${t('sound.noise')} = ${noiseValue.value} dB`)
 const amplitudeText = computed(() => `${t('sound.amplitude')} = ${amplitudeValue.value} Pa`)
 
+const statusLiveText = computed(() => {
+  if (status.value === 'ready')
+    return t('sound.statusReady')
+  if (status.value === 'denied')
+    return t('sound.permissionDenied')
+  if (status.value === 'unsupported')
+    return t('sound.unsupported')
+  if (status.value === 'error')
+    return t('common.errorTitle')
+  return ''
+})
+
 function hasWebMicrophone(): boolean {
   return typeof navigator !== 'undefined' && typeof navigator.mediaDevices?.getUserMedia === 'function'
 }
@@ -131,6 +143,7 @@ onBeforeUnmount(() => {
 
 <template>
   <div>
+    <span class="sr-only" role="status" aria-live="polite">{{ statusLiveText }}</span>
     <div v-if="status === 'loading'" class="space-y-2">
       <USkeleton class="h-14 w-32" />
       <USkeleton class="h-6 w-full" />
@@ -145,7 +158,7 @@ onBeforeUnmount(() => {
       :description="t('sound.permissionHint')"
     >
       <template #action>
-        <UButton color="primary" size="sm" @click="load">
+        <UButton color="primary" size="sm" class="min-h-11" @click="load">
           {{ t('common.retry') }}
         </UButton>
       </template>
@@ -159,7 +172,7 @@ onBeforeUnmount(() => {
       :description="errorMessage || t('sound.unsupportedHint')"
     >
       <template #action>
-        <UButton color="primary" size="sm" @click="load">
+        <UButton color="primary" size="sm" class="min-h-11" @click="load">
           {{ t('common.retry') }}
         </UButton>
       </template>
@@ -173,7 +186,7 @@ onBeforeUnmount(() => {
       :description="errorMessage"
     >
       <template #action>
-        <UButton color="primary" size="sm" @click="load">
+        <UButton color="primary" size="sm" class="min-h-11" @click="load">
           {{ t('common.retry') }}
         </UButton>
       </template>
@@ -192,7 +205,7 @@ onBeforeUnmount(() => {
           {{ t('sensor.preview') }}
         </UBadge>
         <div class="flex items-baseline gap-2">
-          <span class="font-mono text-6xl font-semibold leading-none tabular-nums tracking-wider text-primary">
+          <span class="font-mono text-6xl font-semibold leading-none tabular-nums tracking-tighter text-primary">
             {{ noiseValue }}
           </span>
           <span class="font-mono text-lg font-medium text-muted">dB</span>
@@ -205,15 +218,13 @@ onBeforeUnmount(() => {
         </div>
       </div>
 
-      <div class="rounded-xl border border-muted bg-elevated p-3">
-        <SensorChart
-          :samples="samples"
-          :window-ms="10000"
-          :labels="[t('sound.noise')]"
-          unit="dB"
-          :decimals="1"
-        />
-      </div>
+      <SensorChart
+        :samples="samples"
+        :window-ms="10000"
+        :labels="[t('sound.noise')]"
+        unit="dB"
+        :decimals="1"
+      />
 
       <PageSection :title="t('sound.title')">
         <p class="mt-1 text-sm leading-relaxed text-muted">

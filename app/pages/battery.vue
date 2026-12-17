@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { PluginListenerHandle } from '@capacitor/core'
 import type { BatteryData, BatteryInfo } from '@danyalwe/capacitor-battery'
 import { Battery } from '@danyalwe/capacitor-battery'
 
@@ -117,9 +118,24 @@ function chargeModeLabel(value: string): string {
     : translated
 }
 
+let handle: PluginListenerHandle | null = null
+let started = false
+
+async function cleanup() {
+  const current = handle
+  handle = null
+  if (current)
+    await current.remove().catch(() => {})
+  if (started) {
+    started = false
+    await Battery.stop().catch(() => {})
+  }
+}
+
 async function load() {
   status.value = 'loading'
   errorMessage.value = ''
+  await cleanup()
 
   try {
     if (demo.value) {
@@ -130,10 +146,11 @@ async function load() {
     }
 
     infos.value = await Battery.getInfos()
-    await Battery.addListener('batteryChange', (next) => {
+    handle = await Battery.addListener('batteryChange', (next) => {
       data.value = next
     })
     await Battery.start()
+    started = true
     status.value = 'ready'
   }
   catch (cause) {
@@ -147,11 +164,7 @@ async function load() {
 onMounted(load)
 
 onBeforeUnmount(() => {
-  if (demo.value)
-    return
-
-  Battery.stop().catch(() => {})
-  Battery.removeAllListeners().catch(() => {})
+  void cleanup()
 })
 </script>
 
@@ -171,7 +184,7 @@ onBeforeUnmount(() => {
       :description="errorMessage"
     >
       <template #action>
-        <UButton color="primary" size="sm" @click="load">
+        <UButton color="primary" size="sm" class="min-h-11" @click="load">
           {{ t('common.retry') }}
         </UButton>
       </template>
@@ -188,7 +201,7 @@ onBeforeUnmount(() => {
       <div class="min-w-0">
         <div>
           <div class="flex items-end gap-3">
-            <div class="flex shrink-0 items-baseline gap-0.5 font-mono text-6xl font-semibold leading-none tabular-nums tracking-wider text-primary">
+            <div class="flex shrink-0 items-baseline gap-0.5 font-mono text-6xl font-semibold leading-none tabular-nums tracking-tighter text-primary">
               {{ $n(level ?? 0, { key: 'compact', maximumFractionDigits: 0 }) }}
               <span class="text-2xl font-medium text-muted">%</span>
             </div>

@@ -103,6 +103,9 @@ function retry() {
 
 <template>
   <div class="flex w-full flex-col gap-5">
+    <span class="sr-only" role="status" aria-live="polite">
+      {{ status === 'ready' || status === 'waiting' ? liveLabel : '' }}
+    </span>
     <div v-if="status === 'loading'" class="space-y-2">
       <USkeleton class="h-44 w-full rounded-lg" />
       <USkeleton class="h-5 w-2/3" />
@@ -117,7 +120,7 @@ function retry() {
       :description="issue?.description ?? waitingPanel.description"
     >
       <template v-if="issue" #action>
-        <UButton color="primary" size="sm" @click="retry">
+        <UButton color="primary" size="sm" class="min-h-11" @click="retry">
           {{ t('common.retry') }}
         </UButton>
       </template>
@@ -148,7 +151,7 @@ function retry() {
         :icon="issue.icon"
         :title="issue.title"
         :description="issue.description"
-        :actions="[{ label: t('common.retry'), color: 'neutral', variant: 'outline', size: 'xs', onClick: retry }]"
+        :actions="[{ label: t('common.retry'), color: 'neutral', variant: 'outline', size: 'sm', class: 'min-h-11', onClick: retry }]"
         :ui="{ title: 'text-sm font-medium', description: 'mt-0.5 text-sm' }"
       />
 
@@ -158,7 +161,10 @@ function retry() {
           <DefRow :label="t('gps.longitude')" :value="formatCoordinate(coords.longitude, locale, 6)" mono />
           <DefRow :label="t('gps.dms')">
             <template #value>
-              {{ formatDms(coords.latitude, locale, 'latitude') }} · {{ formatDms(coords.longitude, locale, 'longitude') }}
+              <span class="flex flex-wrap justify-end gap-x-2">
+                <span>{{ formatDms(coords.latitude, locale, 'latitude') }}</span>
+                <span>{{ formatDms(coords.longitude, locale, 'longitude') }}</span>
+              </span>
             </template>
           </DefRow>
           <DefRow :label="t('gps.lastUpdate')" :value="formatFixTime(position.timestamp, locale)" mono />

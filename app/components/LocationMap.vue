@@ -167,7 +167,7 @@ onBeforeUnmount(() => {
         rel="noopener noreferrer"
         class="underline decoration-dotted underline-offset-2 hover:text-primary"
       >OpenMapTiles</a>
-      <span> Data from </span>
+      <span> {{ t('gps.mapDataFrom') }} </span>
       <a
         href="https://www.openstreetmap.org/copyright"
         target="_blank"

@@ -202,6 +202,7 @@ export function useLocation(options: UseLocationOptions = {}) {
 
         if (error) {
           failed = true
+          stopTimers()
           applyError(error)
           void releaseWatch()
           return
@@ -231,6 +232,7 @@ export function useLocation(options: UseLocationOptions = {}) {
     catch (error) {
       if (!isCurrent())
         return
+      stopTimers()
       applyError(error)
     }
   }

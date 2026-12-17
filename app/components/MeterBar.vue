@@ -6,7 +6,11 @@ const props = withDefaults(defineProps<{
   value: null,
 })
 
-const percent = computed(() => clampPercent(props.value))
+const percent = computed(() => {
+  if (props.value === null || props.value === undefined || !Number.isFinite(props.value))
+    return null
+  return clampPercent(props.value)
+})
 </script>
 
 <template>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { PluginListenerHandle } from '@capacitor/core'
 import type { ConnectionData, SimData } from '@danyalwe/capacitor-connection'
 import { Connection } from '@danyalwe/capacitor-connection'
 
@@ -131,34 +132,19 @@ function connectionTypeLabel(type: string): string {
 }
 
 function wifiStandardLabel(value: string): string {
-  const labels: Record<string, string> = {
-    legacy: 'Legacy',
-    wifi4: 'Wi-Fi 4',
-    wifi5: 'Wi-Fi 5',
-    wifi6: 'Wi-Fi 6',
-    wifi60ghz: 'Wi-Fi 6E',
-    wifi7: 'Wi-Fi 7',
-    unknown: '—',
-  }
-  return labels[value] ?? value
+  const key = `connection.wifiStandard.${value}`
+  const translated = t(key)
+  return translated === key
+    ? value
+    : translated
 }
 
 function securityLabel(value: string): string {
-  const labels: Record<string, string> = {
-    open: 'Open',
-    wep: 'WEP',
-    psk: 'WPA-PSK',
-    eap: 'WPA-Enterprise',
-    sae: 'WPA3-SAE',
-    owe: 'OWE',
-    wapi_psk: 'WAPI-PSK',
-    wapi_cert: 'WAPI-Cert',
-    eap_wpa3_enterprise: 'WPA3-Enterprise',
-    eap_wpa3_enterprise_192: 'WPA3-Enterprise 192',
-    unknown: '—',
-    other: '—',
-  }
-  return labels[value] ?? value
+  const key = `connection.security.${value}`
+  const translated = t(key)
+  return translated === key
+    ? value
+    : translated
 }
 
 function simStateLabel(sim: SimData): string {
@@ -176,13 +162,31 @@ function signalBars(level?: number): number {
   return Math.max(0, Math.min(4, Math.round(level)))
 }
 
+let handle: PluginListenerHandle | null = null
+let started = false
+
+async function cleanup() {
+  const current = handle
+  handle = null
+  if (current)
+    await current.remove().catch(() => {})
+  if (started) {
+    started = false
+    await Connection.stop().catch(() => {})
+  }
+}
+
 async function load() {
   status.value = 'loading'
   errorMessage.value = ''
+  await cleanup()
 
   try {
     if (demo.value) {
-      data.value = demoConnectionData()
+      data.value = demoConnectionData({
+        carrier: t('demo.carrier'),
+        ssid: t('demo.ssid'),
+      })
       permissionDenied.value = false
       status.value = 'ready'
       return
@@ -192,10 +196,11 @@ async function load() {
     permissionDenied.value = permission?.connection === 'denied'
 
     data.value = await Connection.getInfos()
-    await Connection.addListener('connectionChange', (next) => {
+    handle = await Connection.addListener('connectionChange', (next) => {
       data.value = next
     })
     await Connection.start()
+    started = true
     status.value = 'ready'
   }
   catch (cause) {
@@ -208,17 +213,8 @@ async function load() {
 
 onMounted(load)
 
-onBeforeUnmount(async () => {
-  if (demo.value)
-    return
-
-  try {
-    await Connection.stop()
-    await Connection.removeAllListeners()
-  }
-  catch {
-    // Ignore teardown failures.
-  }
+onBeforeUnmount(() => {
+  void cleanup()
 })
 </script>
 
@@ -238,7 +234,7 @@ onBeforeUnmount(async () => {
       :description="errorMessage"
     >
       <template #action>
-        <UButton color="primary" size="sm" @click="load">
+        <UButton color="primary" size="sm" class="min-h-11" @click="load">
           {{ t('common.retry') }}
         </UButton>
       </template>
@@ -272,7 +268,7 @@ onBeforeUnmount(async () => {
           icon="i-ph-lock"
           :title="t('common.permissionDenied')"
           :description="t('connection.permissionHint')"
-          :actions="[{ label: t('common.retry'), color: 'neutral', variant: 'outline', size: 'xs', onClick: load }]"
+          :actions="[{ label: t('common.retry'), color: 'neutral', variant: 'outline', size: 'sm', class: 'min-h-11', onClick: load }]"
           class="mt-3"
           :ui="{ title: 'text-sm font-medium', description: 'mt-0.5 text-sm' }"
         />

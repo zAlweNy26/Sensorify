@@ -4,7 +4,6 @@ import { onNuxtReady } from '#app'
 interface TransitionOutlet extends HTMLElement {
   getController?: () => {
     configure: (config: {
-      detectPlatform?: () => 'ios'
       respectReducedMotion?: boolean
     }) => void
   }
@@ -13,14 +12,13 @@ interface TransitionOutlet extends HTMLElement {
 export default defineNuxtPlugin(() => {
   initTransitions({
     platform: 'auto',
-    respectReducedMotion: false,
+    respectReducedMotion: true,
   })
 
   onNuxtReady(() => {
     const outlet = document.querySelector<TransitionOutlet>('cap-router-outlet')
     outlet?.getController?.().configure({
-      detectPlatform: () => 'ios',
-      respectReducedMotion: false,
+      respectReducedMotion: true,
     })
   })
 })

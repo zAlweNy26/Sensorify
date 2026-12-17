@@ -332,7 +332,7 @@ onMounted(load)
         </div>
 
         <details v-if="hasDetails(camera)" class="mt-2">
-          <summary class="cursor-pointer select-none py-1.5 text-sm font-medium text-muted transition-colors hover:text-primary">
+          <summary class="flex min-h-11 cursor-pointer select-none items-center text-sm font-medium text-muted transition-colors hover:text-primary">
             {{ t('camera.moreDetails') }}
           </summary>
 

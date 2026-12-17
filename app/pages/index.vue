@@ -349,7 +349,7 @@ onMounted(() => {
           :description="errorMessage"
         >
           <template #action>
-            <UButton color="primary" size="sm" @click="loadAvailable">
+            <UButton color="primary" size="sm" class="min-h-11" @click="loadAvailable">
               {{ t('common.retry') }}
             </UButton>
           </template>
@@ -362,7 +362,7 @@ onMounted(() => {
           :description="t('home.noSensorsHint')"
         >
           <template #action>
-            <UButton color="primary" size="sm" @click="loadAvailable">
+            <UButton color="primary" size="sm" class="min-h-11" @click="loadAvailable">
               {{ t('common.retry') }}
             </UButton>
           </template>
@@ -380,7 +380,7 @@ onMounted(() => {
               size="sm"
               :color="activeFilter === option.value ? 'primary' : 'neutral'"
               :variant="activeFilter === option.value ? 'solid' : 'outline'"
-              :ui="{ base: 'rounded-full' }"
+              :ui="{ base: 'rounded-full min-h-11' }"
               @click="activeGroup = option.value"
             >
               {{ option.label }}

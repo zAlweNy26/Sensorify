@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { PluginListenerHandle } from '@capacitor/core'
 import type { RuntimeInfo, SystemInformation } from '@danyalwe/capacitor-systeminfo'
 import { SystemInfo } from '@danyalwe/capacitor-systeminfo'
 
@@ -11,23 +12,23 @@ const errorMessage = ref('')
 const infos = ref<SystemInformation>()
 const runtime = ref<RuntimeInfo>()
 
-const ramPercent = computed(() => {
+const ramPercent = computed<number | null>(() => {
   if (!infos.value?.totalRAM || !runtime.value)
-    return 0
+    return null
 
   return (runtime.value.usedRAM / infos.value.totalRAM) * 100
 })
 
-const storagePercent = computed(() => {
+const storagePercent = computed<number | null>(() => {
   if (!infos.value?.totalHDD || !runtime.value)
-    return 0
+    return null
 
   return (runtime.value.usedHDD / infos.value.totalHDD) * 100
 })
 
-const sdPercent = computed(() => {
+const sdPercent = computed<number | null>(() => {
   if (!infos.value?.totalSD || !runtime.value)
-    return 0
+    return null
 
   return (runtime.value.usedSD / infos.value.totalSD) * 100
 })
@@ -57,9 +58,24 @@ function featureLabel(feature: string): string {
     : translated
 }
 
+let handle: PluginListenerHandle | null = null
+let started = false
+
+async function cleanup() {
+  const current = handle
+  handle = null
+  if (current)
+    await current.remove().catch(() => {})
+  if (started) {
+    started = false
+    await SystemInfo.stop().catch(() => {})
+  }
+}
+
 async function load() {
   status.value = 'loading'
   errorMessage.value = ''
+  await cleanup()
 
   try {
     if (demo.value) {
@@ -70,10 +86,11 @@ async function load() {
     }
 
     infos.value = await SystemInfo.getInfos()
-    await SystemInfo.addListener('runtimeChange', (data) => {
+    handle = await SystemInfo.addListener('runtimeChange', (data) => {
       runtime.value = data
     })
     await SystemInfo.start()
+    started = true
     status.value = 'ready'
   }
   catch (cause) {
@@ -87,11 +104,7 @@ async function load() {
 onMounted(load)
 
 onBeforeUnmount(() => {
-  if (demo.value)
-    return
-
-  SystemInfo.stop().catch(() => {})
-  SystemInfo.removeAllListeners().catch(() => {})
+  void cleanup()
 })
 </script>
 
@@ -112,7 +125,7 @@ onBeforeUnmount(() => {
       :description="errorMessage"
     >
       <template #action>
-        <UButton color="primary" size="sm" @click="load">
+        <UButton color="primary" size="sm" class="min-h-11" @click="load">
           {{ t('common.retry') }}
         </UButton>
       </template>

@@ -7,6 +7,7 @@ export type SensorStreamStatus = 'idle' | 'waiting' | 'live' | 'paused' | 'unava
 const MAX_POINTS = 6000
 
 export function useSensorStream(type: SensorType, key: string) {
+  const { t } = useI18n()
   const { samplingRate, demoMode } = usePreferences()
   const status = ref<SensorStreamStatus>('idle')
   const error = ref<string | null>(null)
@@ -60,7 +61,7 @@ export function useSensorStream(type: SensorType, key: string) {
 
   function startDemo() {
     demo.value = true
-    infos.value = demoSensorInfos(key)
+    infos.value = demoSensorInfos(key, t('demo.vendor'))
     demoStart = Date.now()
     status.value = 'live'
     values.value = demoSensorValues(key, 0)

@@ -79,8 +79,8 @@ const samplingRateOptions = computed(() => [
 ])
 
 const activeUnits = computed(() => unitSystem.value === 'metric'
-  ? 'm/s² · °C · hPa · cm'
-  : 'ft/s² · °F · inHg · in')
+  ? ['m/s²', '°C', 'hPa', 'cm']
+  : ['ft/s²', '°F', 'inHg', 'in'])
 
 const samplingFrequency = computed(() => n(
   1000 / SAMPLING_RATE_INTERVALS[samplingRate.value],
@@ -188,8 +188,8 @@ async function selectLocale(code: string) {
               @update:model-value="setUnits"
             />
           </div>
-          <p class="mt-2 font-mono text-xs tabular-nums text-muted">
-            {{ activeUnits }}
+          <p class="mt-2 flex flex-wrap gap-x-2 font-mono text-xs tabular-nums text-muted">
+            <span v-for="unit in activeUnits" :key="unit">{{ unit }}</span>
           </p>
         </div>
 
@@ -266,9 +266,9 @@ async function selectLocale(code: string) {
               @update:model-value="setSampling"
             />
           </div>
-          <p class="mt-2 text-xs text-muted">
+          <p class="mt-2 flex flex-wrap gap-x-2 text-xs text-muted">
             <span class="font-mono tabular-nums">{{ samplingFrequency }} Hz</span>
-            <span> · {{ samplingHint }}</span>
+            <span>{{ samplingHint }}</span>
           </p>
         </div>
 

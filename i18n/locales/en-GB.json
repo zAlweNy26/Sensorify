@@ -85,7 +85,8 @@
     "unavailableHint": "This device or browser cannot provide your location right now.",
     "errorHint": "Could not read your location. Try again.",
     "mapTitle": "Map preview",
-    "mapUnavailable": "Map preview unavailable"
+    "mapUnavailable": "Map preview unavailable",
+    "mapDataFrom": "Data from"
   },
   "camera": {
     "title": "Camera",
@@ -274,7 +275,8 @@
     "unavailable": "Sensor not available",
     "unavailableHint": "This device doesn't report this sensor.",
     "preview": "Preview data",
-    "chartAria": "Line chart over time for {series}"
+    "chartAria": "Line chart over time for {series}",
+    "notFound": "Sensor not found"
   },
   "system": {
     "title": "System",
@@ -370,7 +372,20 @@
     "frequency": "Frequency",
     "linkSpeed": "Link speed",
     "standard": "Standard",
-    "security": "Security",
+    "security": {
+      "open": "Open",
+      "wep": "WEP",
+      "psk": "WPA-PSK",
+      "eap": "WPA-Enterprise",
+      "sae": "WPA3-SAE",
+      "owe": "OWE",
+      "wapi_psk": "WAPI-PSK",
+      "wapi_cert": "WAPI-Cert",
+      "eap_wpa3_enterprise": "WPA3-Enterprise",
+      "eap_wpa3_enterprise_192": "WPA3-Enterprise 192",
+      "unknown": "—",
+      "other": "—"
+    },
     "bssid": "BSSID",
     "hidden": "Hidden network",
     "operator": "Operator",
@@ -421,6 +436,15 @@
       "permanently_disabled": "Permanently disabled",
       "io_error": "I/O error",
       "restricted": "Restricted"
+    },
+    "wifiStandard": {
+      "legacy": "Legacy",
+      "wifi4": "Wi-Fi 4",
+      "wifi5": "Wi-Fi 5",
+      "wifi6": "Wi-Fi 6",
+      "wifi60ghz": "Wi-Fi 6E",
+      "wifi7": "Wi-Fi 7",
+      "unknown": "—"
     }
   },
   "missing": {
@@ -516,5 +540,10 @@
     "fingerprint": "Fingerprint",
     "face": "Face unlock",
     "ethernet": "Ethernet"
+  },
+  "demo": {
+    "vendor": "Sensorify preview",
+    "carrier": "Demo Mobile",
+    "ssid": "CasaDany"
   }
 }

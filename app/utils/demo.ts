@@ -123,7 +123,7 @@ export function demoSensorValues(key: string, t: number): number[] {
   }
 }
 
-export function demoSensorInfos(key: string): SensorInfos {
+export function demoSensorInfos(key: string, vendor: string): SensorInfos {
   const ranges: Record<string, { maxRange: number, resolution: number, power: number }> = {
     accelerometer: { maxRange: 39.2, resolution: 0.0024, power: 0.25 },
     gravity: { maxRange: 19.6, resolution: 0.0024, power: 0.2 },
@@ -142,7 +142,7 @@ export function demoSensorInfos(key: string): SensorInfos {
 
   return {
     name: key,
-    vendor: 'Sensorify preview',
+    vendor,
     version: 1,
     type: 0,
     maxRange: range.maxRange,
@@ -313,13 +313,13 @@ export function demoSystemInfo(): SystemInformation {
   }
 }
 
-export function demoConnectionData(): ConnectionData {
+export function demoConnectionData(labels: { carrier: string, ssid: string }): ConnectionData {
   return {
     sims: [
       {
         state: 'READY',
         slotIndex: 0,
-        carrierName: 'Demo Mobile',
+        carrierName: labels.carrier,
         operatorCode: '222-01',
         countryIso: 'IT',
         roaming: false,
@@ -338,7 +338,7 @@ export function demoConnectionData(): ConnectionData {
       airplaneMode: false,
       captivePortal: false,
       wifi: {
-        ssid: 'CasaDany',
+        ssid: labels.ssid,
         bssid: '8c:2d:71:3a:9b:12',
         rssi: -52,
         signalLevel: 3,
@@ -352,7 +352,7 @@ export function demoConnectionData(): ConnectionData {
         signalLevel: 2,
         signalDbm: -97,
         generation: '5g',
-        operatorName: 'Demo Mobile',
+        operatorName: labels.carrier,
         operatorCode: '222-01',
         countryIso: 'IT',
       },

@@ -1,17 +1,16 @@
 <script setup lang="ts">
 const route = useRoute()
+const { t, locale, n } = useI18n()
 const key = String(route.params.id || '')
 const meta = sensorByKey(key)
 
 if (!meta) {
   throw createError({
     statusCode: 404,
-    statusMessage: 'Sensor not found',
+    statusMessage: t('sensor.notFound'),
     fatal: true,
   })
 }
-
-const { t, locale, n } = useI18n()
 const { chartWindow, unitSystem } = usePreferences()
 const {
   status,
@@ -107,6 +106,12 @@ const windowSamples = computed(() => {
 
 const stats = computed(() => seriesLabels.value.map((_, index) => seriesStats(windowSamples.value, index)))
 
+function formatStat(value: number | undefined): string {
+  if (value === undefined || !Number.isFinite(value))
+    return '—'
+  return n(value, { key: 'number', minimumFractionDigits: meta.decimals, maximumFractionDigits: meta.decimals })
+}
+
 const specs = computed(() => {
   const data = infos.value
   if (!data)
@@ -170,8 +175,7 @@ const failed = computed(() => status.value === 'error')
         >
           {{ t('sensor.preview') }}
         </UBadge>
-        <span class="flex items-center gap-1.5 text-sm font-medium" :class="statusClass">
-          <span v-if="status === 'live'" class="size-1.5 rounded-full bg-current" />
+        <span class="flex items-center gap-1.5 text-sm font-medium" :class="statusClass" role="status" aria-live="polite">
           {{ statusLabel }}
         </span>
       </div>
@@ -184,7 +188,7 @@ const failed = computed(() => status.value === 'error')
       :description="t('sensor.unavailableHint')"
     >
       <template #action>
-        <UButton to="/missing" color="primary" size="sm">
+        <UButton to="/missing" color="primary" size="sm" class="min-h-11">
           {{ t('missing.title') }}
         </UButton>
       </template>
@@ -198,7 +202,7 @@ const failed = computed(() => status.value === 'error')
       :description="t('common.permissionHint')"
     >
       <template #action>
-        <UButton color="primary" size="sm" @click="retry">
+        <UButton color="primary" size="sm" class="min-h-11" @click="retry">
           {{ t('common.retry') }}
         </UButton>
       </template>
@@ -212,14 +216,14 @@ const failed = computed(() => status.value === 'error')
       :description="error ?? undefined"
     >
       <template #action>
-        <UButton color="primary" size="sm" @click="retry">
+        <UButton color="primary" size="sm" class="min-h-11" @click="retry">
           {{ t('common.retry') }}
         </UButton>
       </template>
     </StatePanel>
 
-    <div v-else class="flex flex-col gap-4">
-      <div class="min-w-0 lg:col-span-3">
+    <div v-else class="grid grid-cols-1 gap-x-5 gap-y-4 md:grid-cols-5">
+      <div class="min-w-0 md:col-span-3">
         <div class="pt-1">
           <template v-if="showResultantLayout">
             <div class="text-sm font-medium text-muted">
@@ -260,7 +264,7 @@ const failed = computed(() => status.value === 'error')
                 root: 'inline-flex',
                 list: 'w-auto rounded-xl border border-muted bg-elevated p-0.5',
                 indicator: 'inset-y-0.5 rounded-md',
-                trigger: 'font-mono rounded-md px-2.5 py-1.5 text-sm tabular-nums',
+                trigger: 'min-h-11 font-mono rounded-md px-3 py-2 text-sm tabular-nums',
               }"
               :aria-label="t('sensor.window')"
             />
@@ -270,7 +274,7 @@ const failed = computed(() => status.value === 'error')
               variant="outline"
               square
               size="md"
-              class="ml-auto size-9 justify-center rounded-lg p-0 text-muted hover:text-default"
+              class="ml-auto size-11 justify-center rounded-lg p-0 text-muted hover:text-default"
               :ui="{ leadingIcon: 'size-4' }"
               :icon="paused ? 'i-ph-play' : 'i-ph-pause'"
               :aria-label="paused ? t('common.resume') : t('common.pause')"
@@ -290,35 +294,43 @@ const failed = computed(() => status.value === 'error')
         </div>
       </div>
 
-      <div class="flex min-w-0 flex-col gap-5 md:pt-1 lg:col-span-2">
+      <div class="flex min-w-0 flex-col gap-5 md:col-span-2 md:pt-1">
         <PageSection :title="t('sensor.stats')">
           <div>
-            <div class="grid border-t border-muted pt-1" style="grid-template-columns: 30px 1fr 1fr 1fr">
-              <div />
-              <div class="text-right text-xs text-dimmed">
-                {{ t('sensor.min') }}
-              </div>
-              <div class="text-right text-xs text-dimmed">
-                {{ t('sensor.max') }}
-              </div>
-              <div class="text-right text-xs text-dimmed">
-                {{ t('sensor.avg') }}
-              </div>
-              <template v-for="(label, index) in seriesLabels" :key="label">
-                <div class="font-mono py-0.5 text-sm tabular-nums text-default">
-                  {{ label }}
-                </div>
-                <div class="font-mono py-0.5 text-right text-sm tabular-nums text-default">
-                  {{ stats[index]?.min !== undefined && Number.isFinite(stats[index]?.min) ? $n(stats[index]!.min, { key: 'number', minimumFractionDigits: meta.decimals, maximumFractionDigits: meta.decimals }) : '—' }}
-                </div>
-                <div class="font-mono py-0.5 text-right text-sm tabular-nums text-default">
-                  {{ stats[index]?.max !== undefined && Number.isFinite(stats[index]?.max) ? $n(stats[index]!.max, { key: 'number', minimumFractionDigits: meta.decimals, maximumFractionDigits: meta.decimals }) : '—' }}
-                </div>
-                <div class="font-mono py-0.5 text-right text-sm tabular-nums text-default">
-                  {{ stats[index]?.avg !== undefined && Number.isFinite(stats[index]?.avg) ? $n(stats[index]!.avg, { key: 'number', minimumFractionDigits: meta.decimals, maximumFractionDigits: meta.decimals }) : '—' }}
-                </div>
-              </template>
-            </div>
+            <table class="w-full border-collapse text-sm">
+              <thead>
+                <tr class="border-t border-muted">
+                  <th scope="col" class="py-1 text-left">
+                    <span class="sr-only">{{ t('sensor.value') }}</span>
+                  </th>
+                  <th scope="col" class="py-1 text-right text-xs font-normal text-dimmed">
+                    {{ t('sensor.min') }}
+                  </th>
+                  <th scope="col" class="py-1 text-right text-xs font-normal text-dimmed">
+                    {{ t('sensor.max') }}
+                  </th>
+                  <th scope="col" class="py-1 text-right text-xs font-normal text-dimmed">
+                    {{ t('sensor.avg') }}
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="(label, index) in seriesLabels" :key="label">
+                  <th scope="row" class="py-0.5 text-left font-mono font-normal tabular-nums text-default">
+                    {{ label }}
+                  </th>
+                  <td class="py-0.5 text-right font-mono tabular-nums text-default">
+                    {{ formatStat(stats[index]?.min) }}
+                  </td>
+                  <td class="py-0.5 text-right font-mono tabular-nums text-default">
+                    {{ formatStat(stats[index]?.max) }}
+                  </td>
+                  <td class="py-0.5 text-right font-mono tabular-nums text-default">
+                    {{ formatStat(stats[index]?.avg) }}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </PageSection>
 

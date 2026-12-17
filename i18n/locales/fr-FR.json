@@ -85,7 +85,8 @@
     "unavailableHint": "Cet appareil ou ce navigateur ne peut pas fournir votre position pour le moment.",
     "errorHint": "Impossible de lire votre position. Réessayez.",
     "mapTitle": "Aperçu de la carte",
-    "mapUnavailable": "Aperçu de la carte indisponible"
+    "mapUnavailable": "Aperçu de la carte indisponible",
+    "mapDataFrom": "Données de"
   },
   "camera": {
     "title": "Appareil photo",
@@ -274,7 +275,8 @@
     "unavailable": "Capteur indisponible",
     "unavailableHint": "Cet appareil ne signale pas ce capteur.",
     "preview": "Données de prévisualisation",
-    "chartAria": "Graphique temporel de {series}"
+    "chartAria": "Graphique temporel de {series}",
+    "notFound": "Capteur introuvable"
   },
   "system": {
     "title": "Système",
@@ -370,7 +372,20 @@
     "frequency": "Fréquence",
     "linkSpeed": "Débit de la liaison",
     "standard": "Norme",
-    "security": "Sécurité",
+    "security": {
+      "open": "Ouverte",
+      "wep": "WEP",
+      "psk": "WPA-PSK",
+      "eap": "WPA-Enterprise",
+      "sae": "WPA3-SAE",
+      "owe": "OWE",
+      "wapi_psk": "WAPI-PSK",
+      "wapi_cert": "WAPI-Cert",
+      "eap_wpa3_enterprise": "WPA3-Enterprise",
+      "eap_wpa3_enterprise_192": "WPA3-Enterprise 192",
+      "unknown": "—",
+      "other": "—"
+    },
     "bssid": "BSSID",
     "hidden": "Réseau masqué",
     "operator": "Opérateur",
@@ -421,6 +436,15 @@
       "permanently_disabled": "Désactivée définitivement",
       "io_error": "Erreur d'E/S",
       "restricted": "Restreinte"
+    },
+    "wifiStandard": {
+      "legacy": "Hérité",
+      "wifi4": "Wi-Fi 4",
+      "wifi5": "Wi-Fi 5",
+      "wifi6": "Wi-Fi 6",
+      "wifi60ghz": "Wi-Fi 6E",
+      "wifi7": "Wi-Fi 7",
+      "unknown": "—"
     }
   },
   "missing": {
@@ -516,5 +540,10 @@
     "fingerprint": "Empreinte digitale",
     "face": "Déverrouillage facial",
     "ethernet": "Ethernet"
+  },
+  "demo": {
+    "vendor": "Aperçu Sensorify",
+    "carrier": "Mobile démo",
+    "ssid": "CasaDany"
   }
 }

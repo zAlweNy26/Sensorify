@@ -241,29 +241,12 @@ export function sensorByKey(key: string): SensorMeta | undefined {
   return sensorCatalog.find(sensor => sensor.key === key)
 }
 
-export function sensorByType(type: SensorType): SensorMeta | undefined {
-  return sensorCatalog.find(sensor => sensor.type === type)
-}
-
 export function axisLabelsFor(count: number): string[] {
   const named = ['X', 'Y', 'Z', 'W']
   if (count >= 1 && count <= named.length)
     return named.slice(0, count)
 
   return Array.from({ length: count }, (_, index) => `V${index + 1}`)
-}
-
-export function isDiscreteSensor(key: string): boolean {
-  return key === 'stepCounter'
-    || key === 'stepDetector'
-    || key === 'significantMotion'
-    || key === 'motionDetector'
-    || key === 'stationaryDetector'
-    || key === 'heartBeat'
-}
-
-export function hasResultant(values: number[]): boolean {
-  return values.length === 1 || values.length === 3
 }
 
 export function resultant(values: number[]): number | null {

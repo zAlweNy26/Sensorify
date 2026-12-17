@@ -85,7 +85,8 @@
     "unavailableHint": "Questo dispositivo o browser non può fornire la posizione in questo momento.",
     "errorHint": "Impossibile leggere la posizione. Riprova.",
     "mapTitle": "Anteprima mappa",
-    "mapUnavailable": "Anteprima mappa non disponibile"
+    "mapUnavailable": "Anteprima mappa non disponibile",
+    "mapDataFrom": "Dati da"
   },
   "camera": {
     "title": "Fotocamera",
@@ -274,7 +275,8 @@
     "unavailable": "Sensore non disponibile",
     "unavailableHint": "Questo dispositivo non segnala questo sensore.",
     "preview": "Dati di anteprima",
-    "chartAria": "Grafico nel tempo per {series}"
+    "chartAria": "Grafico nel tempo per {series}",
+    "notFound": "Sensore non trovato"
   },
   "system": {
     "title": "Sistema",
@@ -370,7 +372,20 @@
     "frequency": "Frequenza",
     "linkSpeed": "Velocità di collegamento",
     "standard": "Standard",
-    "security": "Sicurezza",
+    "security": {
+      "open": "Aperta",
+      "wep": "WEP",
+      "psk": "WPA-PSK",
+      "eap": "WPA-Enterprise",
+      "sae": "WPA3-SAE",
+      "owe": "OWE",
+      "wapi_psk": "WAPI-PSK",
+      "wapi_cert": "WAPI-Cert",
+      "eap_wpa3_enterprise": "WPA3-Enterprise",
+      "eap_wpa3_enterprise_192": "WPA3-Enterprise 192",
+      "unknown": "—",
+      "other": "—"
+    },
     "bssid": "BSSID",
     "hidden": "Rete nascosta",
     "operator": "Operatore",
@@ -421,6 +436,15 @@
       "permanently_disabled": "Disattivata permanentemente",
       "io_error": "Errore I/O",
       "restricted": "Limitata"
+    },
+    "wifiStandard": {
+      "legacy": "Legacy",
+      "wifi4": "Wi-Fi 4",
+      "wifi5": "Wi-Fi 5",
+      "wifi6": "Wi-Fi 6",
+      "wifi60ghz": "Wi-Fi 6E",
+      "wifi7": "Wi-Fi 7",
+      "unknown": "—"
     }
   },
   "missing": {
@@ -516,5 +540,10 @@
     "fingerprint": "Impronta digitale",
     "face": "Sblocco volto",
     "ethernet": "Ethernet"
+  },
+  "demo": {
+    "vendor": "Anteprima Sensorify",
+    "carrier": "Mobile demo",
+    "ssid": "CasaDany"
   }
 }

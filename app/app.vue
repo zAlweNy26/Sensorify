@@ -2,6 +2,7 @@
 const { t, locale } = useI18n()
 const colorMode = useColorMode()
 const route = useRoute()
+const router = useRouter()
 
 const themeColor = computed(() => (colorMode.value === 'dark'
   ? '#0b0e0c'
@@ -24,6 +25,7 @@ const title = computed(() => {
     gps: 'gps.title',
     battery: 'battery.title',
     connection: 'connection.title',
+    sound: 'sound.title',
     missing: 'missing.title',
     settings: 'settings.title',
     privacy: 'privacy.title',
@@ -31,6 +33,28 @@ const title = computed(() => {
 
   return t(sections[String(route.name)] ?? 'app.name')
 })
+
+const showAppBar = computed(() => !['/', '/missing', '/settings'].includes(route.path))
+
+const parentRoute = computed(() => {
+  if (route.path.startsWith('/sensor/') || [
+    '/battery',
+    '/connection',
+    '/system',
+    '/camera',
+    '/gps',
+  ].includes(route.path))
+    return '/'
+  if (route.path === '/privacy')
+    return '/settings'
+  return null
+})
+
+function toggleTheme() {
+  colorMode.preference = colorMode.value === 'dark'
+    ? 'light'
+    : 'dark'
+}
 
 useHead(() => ({
   title: title.value === t('app.name')
@@ -58,26 +82,54 @@ useHead(() => ({
       {{ t('nav.skip') }}
     </a>
 
-    <div class="flex h-dvh w-full flex-col overflow-hidden bg-default pt-[env(safe-area-inset-top,0px)] pl-[env(safe-area-inset-left,0px)] pr-[env(safe-area-inset-right,0px)] landscape:flex-row md:flex-row">
+    <div class="flex h-dvh w-full flex-col overflow-hidden bg-default pt-[env(safe-area-inset-top,0px)] pl-[env(safe-area-inset-left,0px)] pr-[env(safe-area-inset-right,0px)]">
       <NuxtRouteAnnouncer />
-      <SideNav />
-      <main
-        id="main"
-        tabindex="0"
-        class="relative min-h-0 flex-1 overflow-hidden pb-0 landscape:pb-[env(safe-area-inset-bottom,0px)] md:pb-[env(safe-area-inset-bottom,0px)]"
-      >
-        <cap-router-outlet platform="auto" swipe-gesture="auto">
-          <NuxtPage v-slot="{ Component, route: pageRoute }">
-            <cap-page :key="pageRoute.fullPath">
-              <cap-content>
-                <NuxtLayout>
-                  <component :is="Component" />
-                </NuxtLayout>
-              </cap-content>
-            </cap-page>
-          </NuxtPage>
-        </cap-router-outlet>
-      </main>
+      <header v-if="showAppBar" class="flex h-14 shrink-0 items-center border-b border-muted bg-elevated">
+        <div class="mx-auto flex w-full max-w-5xl items-center gap-1 px-2">
+          <UButton
+            v-if="parentRoute"
+            icon="i-ph-caret-left"
+            color="neutral"
+            variant="ghost"
+            square
+            class="min-h-11 min-w-11 rounded-lg p-0 text-default"
+            :aria-label="t('nav.back')"
+            @click="router.push(parentRoute)"
+          />
+          <h1 class="min-w-0 flex-1 truncate text-lg font-semibold text-highlighted">
+            {{ title }}
+          </h1>
+          <UButton
+            :icon="colorMode.value === 'dark' ? 'i-ph-sun' : 'i-ph-moon'"
+            color="neutral"
+            variant="ghost"
+            square
+            class="min-h-11 min-w-11 rounded-lg p-0 text-default"
+            :aria-label="t('theme.toggle')"
+            @click="toggleTheme"
+          />
+        </div>
+      </header>
+      <div class="flex min-h-0 flex-1 overflow-hidden landscape:flex-row md:flex-row">
+        <SideNav />
+        <main
+          id="main"
+          tabindex="0"
+          class="relative min-h-0 flex-1 overflow-hidden pb-0 landscape:pb-[env(safe-area-inset-bottom,0px)] md:pb-[env(safe-area-inset-bottom,0px)]"
+        >
+          <cap-router-outlet platform="auto" swipe-gesture="auto">
+            <NuxtPage v-slot="{ Component, route: pageRoute }">
+              <cap-page :key="pageRoute.fullPath">
+                <cap-content>
+                  <NuxtLayout>
+                    <component :is="Component" />
+                  </NuxtLayout>
+                </cap-content>
+              </cap-page>
+            </NuxtPage>
+          </cap-router-outlet>
+        </main>
+      </div>
       <BottomTabs />
     </div>
   </UApp>

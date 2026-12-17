@@ -85,7 +85,8 @@
     "unavailableHint": "Este dispositivo o navegador no puede proporcionar tu ubicación ahora mismo.",
     "errorHint": "No se pudo leer la ubicación. Inténtalo de nuevo.",
     "mapTitle": "Vista previa del mapa",
-    "mapUnavailable": "Vista previa del mapa no disponible"
+    "mapUnavailable": "Vista previa del mapa no disponible",
+    "mapDataFrom": "Datos de"
   },
   "camera": {
     "title": "Cámara",
@@ -274,7 +275,8 @@
     "unavailable": "Sensor no disponible",
     "unavailableHint": "Este dispositivo no informa de este sensor.",
     "preview": "Datos de vista previa",
-    "chartAria": "Gráfico temporal de {series}"
+    "chartAria": "Gráfico temporal de {series}",
+    "notFound": "Sensor no encontrado"
   },
   "system": {
     "title": "Sistema",
@@ -370,7 +372,20 @@
     "frequency": "Frecuencia",
     "linkSpeed": "Velocidad de enlace",
     "standard": "Estándar",
-    "security": "Seguridad",
+    "security": {
+      "open": "Abierta",
+      "wep": "WEP",
+      "psk": "WPA-PSK",
+      "eap": "WPA-Enterprise",
+      "sae": "WPA3-SAE",
+      "owe": "OWE",
+      "wapi_psk": "WAPI-PSK",
+      "wapi_cert": "WAPI-Cert",
+      "eap_wpa3_enterprise": "WPA3-Enterprise",
+      "eap_wpa3_enterprise_192": "WPA3-Enterprise 192",
+      "unknown": "—",
+      "other": "—"
+    },
     "bssid": "BSSID",
     "hidden": "Red oculta",
     "operator": "Operador",
@@ -421,6 +436,15 @@
       "permanently_disabled": "Deshabilitada permanentemente",
       "io_error": "Error de E/S",
       "restricted": "Restringida"
+    },
+    "wifiStandard": {
+      "legacy": "Heredado",
+      "wifi4": "Wi-Fi 4",
+      "wifi5": "Wi-Fi 5",
+      "wifi6": "Wi-Fi 6",
+      "wifi60ghz": "Wi-Fi 6E",
+      "wifi7": "Wi-Fi 7",
+      "unknown": "—"
     }
   },
   "missing": {
@@ -516,5 +540,10 @@
     "fingerprint": "Huella digital",
     "face": "Desbloqueo facial",
     "ethernet": "Ethernet"
+  },
+  "demo": {
+    "vendor": "Vista previa de Sensorify",
+    "carrier": "Móvil de demostración",
+    "ssid": "CasaDany"
   }
 }

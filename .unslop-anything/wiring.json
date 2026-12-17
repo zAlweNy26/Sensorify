@@ -1,0 +1,511 @@
+{
+  "version": 1,
+  "targets": [
+    "app",
+    "i18n/locales",
+    "nuxt.config.ts",
+    "package.json",
+    ".impeccable/design.json",
+    "DESIGN.md"
+  ],
+  "items": [
+    {
+      "kind": "file",
+      "value": "app/app.config.ts",
+      "file": "app/app.config.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "app/app.vue",
+      "file": "app/app.vue",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "#main",
+      "line": 55,
+      "file": "app/app.vue"
+    },
+    {
+      "kind": "id",
+      "value": "main",
+      "line": 65,
+      "file": "app/app.vue"
+    },
+    {
+      "kind": "file",
+      "value": "app/assets/main.css",
+      "file": "app/assets/main.css",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "app/components/BottomTabs.vue",
+      "file": "app/components/BottomTabs.vue",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "app/components/DefRow.vue",
+      "file": "app/components/DefRow.vue",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "app/components/LocationMap.vue",
+      "file": "app/components/LocationMap.vue",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "https://openfreemap.org",
+      "line": 158,
+      "file": "app/components/LocationMap.vue"
+    },
+    {
+      "kind": "link",
+      "value": "https://openmaptiles.org",
+      "line": 165,
+      "file": "app/components/LocationMap.vue"
+    },
+    {
+      "kind": "link",
+      "value": "https://www.openstreetmap.org/copyright",
+      "line": 172,
+      "file": "app/components/LocationMap.vue"
+    },
+    {
+      "kind": "file",
+      "value": "app/components/MeterBar.vue",
+      "file": "app/components/MeterBar.vue",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "app/components/MeterTicks.vue",
+      "file": "app/components/MeterTicks.vue",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "app/components/PageSection.vue",
+      "file": "app/components/PageSection.vue",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "app/components/SensorChart.vue",
+      "file": "app/components/SensorChart.vue",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "app/components/SideNav.vue",
+      "file": "app/components/SideNav.vue",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "app/components/StatePanel.vue",
+      "file": "app/components/StatePanel.vue",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "app/composables/useDeviceSnapshot.ts",
+      "file": "app/composables/useDeviceSnapshot.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "app/composables/useLocation.ts",
+      "file": "app/composables/useLocation.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "app/composables/useNavTabs.ts",
+      "file": "app/composables/useNavTabs.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "app/composables/usePreferences.ts",
+      "file": "app/composables/usePreferences.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "app/composables/useSensorStream.ts",
+      "file": "app/composables/useSensorStream.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "app/error.vue",
+      "file": "app/error.vue",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "@click goHome",
+      "line": 45,
+      "file": "app/error.vue"
+    },
+    {
+      "kind": "file",
+      "value": "app/layouts/default.vue",
+      "file": "app/layouts/default.vue",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "app/pages/battery.vue",
+      "file": "app/pages/battery.vue",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "@click load",
+      "line": 174,
+      "file": "app/pages/battery.vue"
+    },
+    {
+      "kind": "file",
+      "value": "app/pages/camera.vue",
+      "file": "app/pages/camera.vue",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "@click load",
+      "line": 284,
+      "file": "app/pages/camera.vue"
+    },
+    {
+      "kind": "file",
+      "value": "app/pages/connection.vue",
+      "file": "app/pages/connection.vue",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "@click load",
+      "line": 241,
+      "file": "app/pages/connection.vue"
+    },
+    {
+      "kind": "file",
+      "value": "app/pages/gps.vue",
+      "file": "app/pages/gps.vue",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "@click retry",
+      "line": 120,
+      "file": "app/pages/gps.vue"
+    },
+    {
+      "kind": "file",
+      "value": "app/pages/index.vue",
+      "file": "app/pages/index.vue",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/battery",
+      "line": 259,
+      "file": "app/pages/index.vue"
+    },
+    {
+      "kind": "link",
+      "value": "/connection",
+      "line": 273,
+      "file": "app/pages/index.vue"
+    },
+    {
+      "kind": "link",
+      "value": "/system",
+      "line": 284,
+      "file": "app/pages/index.vue"
+    },
+    {
+      "kind": "link",
+      "value": "/camera",
+      "line": 295,
+      "file": "app/pages/index.vue"
+    },
+    {
+      "kind": "link",
+      "value": "/sound",
+      "line": 305,
+      "file": "app/pages/index.vue"
+    },
+    {
+      "kind": "link",
+      "value": "/gps",
+      "line": 310,
+      "file": "app/pages/index.vue"
+    },
+    {
+      "kind": "link",
+      "value": "/missing",
+      "line": 424,
+      "file": "app/pages/index.vue"
+    },
+    {
+      "kind": "handler",
+      "value": "@click loadAvailable",
+      "line": 352,
+      "file": "app/pages/index.vue"
+    },
+    {
+      "kind": "handler",
+      "value": "@click loadAvailable",
+      "line": 365,
+      "file": "app/pages/index.vue"
+    },
+    {
+      "kind": "handler",
+      "value": "@click activeGroup",
+      "line": 384,
+      "file": "app/pages/index.vue"
+    },
+    {
+      "kind": "file",
+      "value": "app/pages/missing.vue",
+      "file": "app/pages/missing.vue",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "@click load",
+      "line": 70,
+      "file": "app/pages/missing.vue"
+    },
+    {
+      "kind": "file",
+      "value": "app/pages/privacy.vue",
+      "file": "app/pages/privacy.vue",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "app/pages/sensor/[id].vue",
+      "file": "app/pages/sensor/[id].vue",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/missing",
+      "line": 187,
+      "file": "app/pages/sensor/[id].vue"
+    },
+    {
+      "kind": "field",
+      "value": "windowMs",
+      "line": 255,
+      "file": "app/pages/sensor/[id].vue"
+    },
+    {
+      "kind": "handler",
+      "value": "@click retry",
+      "line": 201,
+      "file": "app/pages/sensor/[id].vue"
+    },
+    {
+      "kind": "handler",
+      "value": "@click retry",
+      "line": 215,
+      "file": "app/pages/sensor/[id].vue"
+    },
+    {
+      "kind": "handler",
+      "value": "@click togglePause",
+      "line": 277,
+      "file": "app/pages/sensor/[id].vue"
+    },
+    {
+      "kind": "file",
+      "value": "app/pages/settings.vue",
+      "file": "app/pages/settings.vue",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "reviewUrl",
+      "line": 302,
+      "file": "app/pages/settings.vue"
+    },
+    {
+      "kind": "link",
+      "value": "/privacy",
+      "line": 311,
+      "file": "app/pages/settings.vue"
+    },
+    {
+      "kind": "handler",
+      "value": "@update:model-value setAppearance",
+      "line": 152,
+      "file": "app/pages/settings.vue"
+    },
+    {
+      "kind": "handler",
+      "value": "@update:model-value selectLocale",
+      "line": 173,
+      "file": "app/pages/settings.vue"
+    },
+    {
+      "kind": "handler",
+      "value": "@update:model-value setUnits",
+      "line": 188,
+      "file": "app/pages/settings.vue"
+    },
+    {
+      "kind": "handler",
+      "value": "@update:model-value setKeepAwake",
+      "line": 210,
+      "file": "app/pages/settings.vue"
+    },
+    {
+      "kind": "handler",
+      "value": "@update:model-value setLockOrientation",
+      "line": 228,
+      "file": "app/pages/settings.vue"
+    },
+    {
+      "kind": "handler",
+      "value": "@update:model-value setWindow",
+      "line": 247,
+      "file": "app/pages/settings.vue"
+    },
+    {
+      "kind": "handler",
+      "value": "@update:model-value setSampling",
+      "line": 266,
+      "file": "app/pages/settings.vue"
+    },
+    {
+      "kind": "handler",
+      "value": "@update:model-value setDemoMode",
+      "line": 289,
+      "file": "app/pages/settings.vue"
+    },
+    {
+      "kind": "file",
+      "value": "app/pages/sound.vue",
+      "file": "app/pages/sound.vue",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "@click load",
+      "line": 148,
+      "file": "app/pages/sound.vue"
+    },
+    {
+      "kind": "handler",
+      "value": "@click load",
+      "line": 162,
+      "file": "app/pages/sound.vue"
+    },
+    {
+      "kind": "handler",
+      "value": "@click load",
+      "line": 176,
+      "file": "app/pages/sound.vue"
+    },
+    {
+      "kind": "file",
+      "value": "app/pages/system.vue",
+      "file": "app/pages/system.vue",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "@click load",
+      "line": 115,
+      "file": "app/pages/system.vue"
+    },
+    {
+      "kind": "file",
+      "value": "app/plugins/display-settings.client.ts",
+      "file": "app/plugins/display-settings.client.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "app/plugins/settings.client.ts",
+      "file": "app/plugins/settings.client.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "app/plugins/splash-screen.client.ts",
+      "file": "app/plugins/splash-screen.client.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "app/plugins/status-bar.client.ts",
+      "file": "app/plugins/status-bar.client.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "app/plugins/transitions.client.ts",
+      "file": "app/plugins/transitions.client.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "app/utils/demo.ts",
+      "file": "app/utils/demo.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "app/utils/format.ts",
+      "file": "app/utils/format.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "app/utils/location.ts",
+      "file": "app/utils/location.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "app/utils/platform.ts",
+      "file": "app/utils/platform.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "app/utils/sensors.ts",
+      "file": "app/utils/sensors.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "app/utils/settings.ts",
+      "file": "app/utils/settings.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "app/utils/units.ts",
+      "file": "app/utils/units.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "nuxt.config.ts",
+      "file": "nuxt.config.ts",
+      "line": 1
+    }
+  ]
+}
