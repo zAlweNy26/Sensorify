@@ -21,8 +21,6 @@ const preferencesMock = vi.hoisted(() => ({
       return { value: 'true' }
     if (key === 'settings.lockOrientation')
       return { value: 'false' }
-    if (key === 'settings.demoMode')
-      return { value: 'true' }
     return { value: null }
   }),
   set: vi.fn(async () => {}),
@@ -59,10 +57,9 @@ const SettingsProbe = defineComponent({
       samplingRate,
       keepAwake,
       lockOrientation,
-      demoMode,
     } = usePreferences()
     return () => h('div', [
-      h('span', `${colorMode.preference}|${locale.value}|${unitSystem.value}|${chartWindow.value}|${samplingRate.value}|${keepAwake.value}|${lockOrientation.value}|${demoMode.value}`),
+      h('span', `${colorMode.preference}|${locale.value}|${unitSystem.value}|${chartWindow.value}|${samplingRate.value}|${keepAwake.value}|${lockOrientation.value}`),
       h('button', {
         id: 'theme',
         onClick: () => {
@@ -105,12 +102,6 @@ const SettingsProbe = defineComponent({
           lockOrientation.value = true
         },
       }, 'orientation'),
-      h('button', {
-        id: 'demo',
-        onClick: () => {
-          demoMode.value = false
-        },
-      }, 'demo'),
     ])
   },
 })
@@ -119,7 +110,7 @@ describe('settings plugin', () => {
   it('hydrates settings from capacitor preferences', async () => {
     const probe = await mountSuspended(SettingsProbe)
 
-    expect(probe.text()).toContain('dark|it|imperial|30000|fast|true|false|true')
+    expect(probe.text()).toContain('dark|it|imperial|30000|fast|true|false')
 
     const settings = await mountSuspended(Settings, { route: '/settings' })
     expect(settings.text()).toContain('Aspetto')
@@ -151,7 +142,6 @@ describe('settings plugin', () => {
     await probe.find('#sampling').trigger('click')
     await probe.find('#keep-awake').trigger('click')
     await probe.find('#orientation').trigger('click')
-    await probe.find('#demo').trigger('click')
     await flushPromises()
     await nextTick()
     expect(preferencesMock.set).toHaveBeenCalledWith({
@@ -173,10 +163,6 @@ describe('settings plugin', () => {
     expect(preferencesMock.set).toHaveBeenCalledWith({
       key: 'settings.lockOrientation',
       value: 'true',
-    })
-    expect(preferencesMock.set).toHaveBeenCalledWith({
-      key: 'settings.demoMode',
-      value: 'false',
     })
     expect(keepAwakeMock.allowSleep).toHaveBeenCalled()
     expect(screenOrientationMock.orientation).toHaveBeenCalled()

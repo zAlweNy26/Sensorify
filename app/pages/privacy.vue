@@ -8,7 +8,7 @@ interface PolicySection {
 definePageMeta({ titleKey: 'privacy.title', parent: '/settings' })
 
 const contactEmail = 'alwe.dev@gmail.com'
-const lastUpdated = '2026-12-16'
+const lastUpdated = '2026-12-17'
 
 const { t, locale } = useI18n()
 

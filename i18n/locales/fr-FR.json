@@ -441,7 +441,6 @@
     "platformAndroid": "d'Android",
     "platformIos": "d'iOS",
     "platformWeb": "actuelle",
-    "unavailable": "Indisponible",
     "allAvailable": "Tous les capteurs disponibles",
     "allAvailableHint": "Tous les capteurs du catalogue sont disponibles sur cet appareil."
   },
@@ -473,8 +472,6 @@
     "about": "À propos",
     "version": "Version",
     "review": "Noter Sensorify",
-    "demoMode": "Mode démo",
-    "demoModeHint": "Utiliser des données simulées pour les capteurs et l’appareil.",
     "privacy": "Politique de confidentialité"
   },
   "privacy": {
@@ -484,9 +481,9 @@
     "controllerTitle": "Responsable et contact",
     "controllerBody": "Le responsable du traitement pour Sensorify est Danyalwe. Pour toute question ou demande concernant la confidentialité, vous pouvez nous contacter par e-mail :",
     "dataTitle": "Les données restent sur votre appareil",
-    "dataBody": "Les relevés des capteurs, les données de batterie, les informations réseau (comme les détails de connexion Wi-Fi et mobile) et les caractéristiques de l'appareil sont traités localement et conservés uniquement en mémoire tant que l'application est ouverte. Sensorify ne les collecte, ne les stocke et ne les transmet ni à nous ni à des tiers. Le mode démo utilise des valeurs simulées et ne lit pas les capteurs réels. Lorsque vous ouvrez l'écran GPS, les coordonnées de position, l'altitude et la vitesse sont également traitées localement et conservées uniquement en mémoire ; elles ne nous sont pas envoyées.",
+    "dataBody": "Les relevés des capteurs, les données de batterie, les informations réseau (comme les détails de connexion Wi-Fi et mobile) et les caractéristiques de l'appareil sont traités localement et conservés uniquement en mémoire tant que l'application est ouverte. Sensorify ne les collecte, ne les stocke et ne les transmet ni à nous ni à des tiers. Les aperçus des capteurs manquants utilisent des valeurs simulées et ne lisent pas les capteurs réels. Lorsque vous ouvrez l'écran GPS, les coordonnées de position, l'altitude et la vitesse sont également traitées localement et conservées uniquement en mémoire ; elles ne nous sont pas envoyées.",
     "localStorageTitle": "Paramètres et stockage locaux",
-    "localStorageBody": "Les préférences de l'application, telles que les unités, la fenêtre du graphique, la fréquence d'échantillonnage, les options d'affichage, le mode démo, la langue et l'apparence, sont enregistrées localement sur votre appareil et ne nous sont pas transmises. Elles restent jusqu'à ce que vous effaciez les données locales de l'application. Si vous activez les sauvegardes de l'appareil, le service de sauvegarde de votre appareil peut copier ces préférences selon ses propres conditions.",
+    "localStorageBody": "Les préférences de l'application, telles que les unités, la fenêtre du graphique, la fréquence d'échantillonnage, les options d'affichage, la langue et l'apparence, sont enregistrées localement sur votre appareil et ne nous sont pas transmises. Elles restent jusqu'à ce que vous effaciez les données locales de l'application. Si vous activez les sauvegardes de l'appareil, le service de sauvegarde de votre appareil peut copier ces préférences selon ses propres conditions.",
     "permissionsTitle": "Autorisations",
     "permissionsBody": "Sensorify utilise les autorisations de l'appareil uniquement pour fournir ses fonctionnalités. L'application demande les autorisations d'accès aux capteurs, à l'activité, au réseau et à Internet lorsque cela est nécessaire. Certains détails réseau, comme le nom d'un réseau Wi-Fi, peuvent nécessiter une autorisation supplémentaire de localisation ou d'appareils à proximité. Vous pouvez refuser ou révoquer les autorisations dans les réglages de l'appareil à tout moment ; certains relevés deviendront alors indisponibles. L'autorisation de localisation n'est demandée que lorsque vous ouvrez l'écran GPS ou activez la localisation depuis sa carte.",
     "legalBasesTitle": "Bases juridiques (RGPD)",

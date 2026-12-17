@@ -24,10 +24,6 @@ export const PREFERENCES = {
     values: [true, false],
     default: false,
   },
-  demoMode: {
-    values: [true, false],
-    default: false,
-  },
 } as const
 
 export type PreferenceName = keyof typeof PREFERENCES

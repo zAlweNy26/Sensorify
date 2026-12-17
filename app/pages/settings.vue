@@ -6,7 +6,7 @@ definePageMeta({ titleKey: 'settings.title' })
 const { t, locales, locale, setLocale, n } = useI18n()
 const colorMode = useColorMode()
 const runtimeConfig = useRuntimeConfig()
-const { unitSystem, chartWindow, samplingRate, keepAwake, lockOrientation, demoMode } = usePreferences()
+const { unitSystem, chartWindow, samplingRate, keepAwake, lockOrientation } = usePreferences()
 const chartWindows = useChartWindows()
 
 const reviewUrl = 'https://play.google.com/store/apps/details?id=it.alwe.sensorify'
@@ -146,8 +146,6 @@ function setTheme(preference: string) {
             <span>{{ samplingHint }}</span>
           </p>
         </SettingTabs>
-
-        <USwitch v-model="demoMode" :label="t('settings.demoMode')" :description="t('settings.demoModeHint')" />
       </div>
     </PageSection>
 

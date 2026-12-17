@@ -1,31 +1,24 @@
 import type { Component } from 'vue'
-import { mountSuspended } from '@nuxt/test-utils/runtime'
+import { mockNuxtImport, mountSuspended } from '@nuxt/test-utils/runtime'
 import { flushPromises } from '@vue/test-utils'
-import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
-import { usePreferences } from '#imports'
+import { describe, expect, it, vi } from 'vitest'
 import App from '~/app.vue'
 import BatteryPage from '~/pages/battery.vue'
 import CameraPage from '~/pages/camera.vue'
 import ConnectionPage from '~/pages/connection.vue'
 import GpsPage from '~/pages/gps.vue'
 import HomePage from '~/pages/index.vue'
-import MissingPage from '~/pages/missing.vue'
+import MissingPage from '~/pages/missing/index.vue'
 import PrivacyPage from '~/pages/privacy.vue'
 import SensorPage from '~/pages/sensor/[id].vue'
 import SoundPage from '~/pages/sound.vue'
 import SystemPage from '~/pages/system.vue'
 
 vi.mock('maplibre-gl', () => ({}))
+// The `?demo` flag only works in development builds.
+mockNuxtImport('isDemoMode', () => () => true)
 
 describe('demo mode', () => {
-  beforeAll(() => {
-    usePreferences().demoMode.value = true
-  })
-
-  afterAll(() => {
-    usePreferences().demoMode.value = false
-  })
-
   it.each<[string, Component, string[]]>([
     [
       '/',
@@ -101,7 +94,6 @@ describe('demo mode', () => {
 
 describe('home group filter', () => {
   it('filters sensors and returns to all when pressed again', async () => {
-    usePreferences().demoMode.value = true
     const wrapper = await mountSuspended(HomePage, { route: '/' })
     await flushPromises()
     const sensorLinks = () => wrapper.findAll('a[href^="/sensor/"]').length
@@ -114,6 +106,5 @@ describe('home group filter', () => {
 
     await option().trigger('click')
     expect(sensorLinks()).toBe(total)
-    usePreferences().demoMode.value = false
   })
 })

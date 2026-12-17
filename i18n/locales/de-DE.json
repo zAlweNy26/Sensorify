@@ -441,7 +441,6 @@
     "platformAndroid": "Android",
     "platformIos": "iOS",
     "platformWeb": "dieses Gerät",
-    "unavailable": "Nicht verfügbar",
     "allAvailable": "Alle Sensoren verfügbar",
     "allAvailableHint": "Alle Sensoren des Katalogs sind auf diesem Gerät verfügbar."
   },
@@ -473,8 +472,6 @@
     "about": "Info",
     "version": "Version",
     "review": "Sensorify bewerten",
-    "demoMode": "Demo-Modus",
-    "demoModeHint": "Simulierte Sensor- und Gerätedaten verwenden.",
     "privacy": "Datenschutz"
   },
   "privacy": {
@@ -484,9 +481,9 @@
     "controllerTitle": "Verantwortlicher und Kontakt",
     "controllerBody": "Verantwortlicher für Sensorify ist Danyalwe. Bei Fragen oder Anliegen zum Datenschutz kannst du uns per E-Mail kontaktieren:",
     "dataTitle": "Daten bleiben auf deinem Gerät",
-    "dataBody": "Sensorwerte, Akkudaten, Netzwerkinformationen (wie Details zur Wi-Fi- und Mobilfunkverbindung) und Gerätespezifikationen werden lokal verarbeitet und nur im Speicher gehalten, solange die App geöffnet ist. Sensorify erfasst, speichert oder überträgt sie nicht an uns oder an Dritte. Der Demo-Modus verwendet simulierte Werte und liest keine echten Sensoren. Wenn du den GPS-Bildschirm öffnest, werden auch Standortkoordinaten, Höhe und Geschwindigkeit lokal verarbeitet und nur im Speicher gehalten; sie werden nicht an uns gesendet.",
+    "dataBody": "Sensorwerte, Akkudaten, Netzwerkinformationen (wie Details zur Wi-Fi- und Mobilfunkverbindung) und Gerätespezifikationen werden lokal verarbeitet und nur im Speicher gehalten, solange die App geöffnet ist. Sensorify erfasst, speichert oder überträgt sie nicht an uns oder an Dritte. Vorschauen fehlender Sensoren verwenden simulierte Werte und lesen keine echten Sensoren. Wenn du den GPS-Bildschirm öffnest, werden auch Standortkoordinaten, Höhe und Geschwindigkeit lokal verarbeitet und nur im Speicher gehalten; sie werden nicht an uns gesendet.",
     "localStorageTitle": "Lokale Einstellungen und Speicherung",
-    "localStorageBody": "App-Einstellungen wie Einheiten, Diagrammfenster, Abtastrate, Anzeigeoptionen, Demo-Modus, Sprache und Darstellung werden lokal auf deinem Gerät gespeichert und nicht an uns übertragen. Sie bleiben erhalten, bis du die lokalen App-Daten löschst. Wenn du Gerätesicherungen aktivierst, kann der Sicherungsdienst deines Geräts diese Einstellungen nach seinen eigenen Bedingungen sichern.",
+    "localStorageBody": "App-Einstellungen wie Einheiten, Diagrammfenster, Abtastrate, Anzeigeoptionen, Sprache und Darstellung werden lokal auf deinem Gerät gespeichert und nicht an uns übertragen. Sie bleiben erhalten, bis du die lokalen App-Daten löschst. Wenn du Gerätesicherungen aktivierst, kann der Sicherungsdienst deines Geräts diese Einstellungen nach seinen eigenen Bedingungen sichern.",
     "permissionsTitle": "Berechtigungen",
     "permissionsBody": "Sensorify verwendet Geräteberechtigungen nur, um seine Funktionen bereitzustellen. Die App fordert bei Bedarf Berechtigungen für Sensoren, Aktivität, Netzwerk- und Internetzugriff an. Einige Netzwerkdetails wie ein Wi-Fi-Name können eine zusätzliche Standort- oder Berechtigung für Geräte in der Nähe erfordern. Du kannst Berechtigungen jederzeit in den Geräteeinstellungen ablehnen oder entziehen; einige Werte sind dann nicht mehr verfügbar. Die Standortberechtigung wird nur abgefragt, wenn du den GPS-Bildschirm öffnest oder den Standort über seine Karte aktivierst.",
     "legalBasesTitle": "Rechtsgrundlagen (DSGVO)",

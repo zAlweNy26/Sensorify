@@ -441,7 +441,6 @@
     "platformAndroid": "Android",
     "platformIos": "iOS",
     "platformWeb": "current",
-    "unavailable": "Unavailable",
     "allAvailable": "All sensors available",
     "allAvailableHint": "Every sensor in the catalog is available on this device."
   },
@@ -473,8 +472,6 @@
     "about": "About",
     "version": "Version",
     "review": "Rate Sensorify",
-    "demoMode": "Demo mode",
-    "demoModeHint": "Use simulated sensor and device data.",
     "privacy": "Privacy policy"
   },
   "privacy": {
@@ -484,9 +481,9 @@
     "controllerTitle": "Controller and contact",
     "controllerBody": "The data controller for Sensorify is Danyalwe. For privacy questions or requests, you can contact us by email:",
     "dataTitle": "Data stays on your device",
-    "dataBody": "Sensor readings, battery details, network information (such as Wi-Fi and mobile connection details), and device specifications are processed locally and held only in memory while the app is open. Sensorify does not collect, store, or transmit them to us or to third parties. Demo mode uses simulated values and does not read real sensors. When you open the GPS screen, location coordinates, altitude and speed are also processed locally and kept only in memory; they are not sent to us.",
+    "dataBody": "Sensor readings, battery details, network information (such as Wi-Fi and mobile connection details), and device specifications are processed locally and held only in memory while the app is open. Sensorify does not collect, store, or transmit them to us or to third parties. Previews of missing sensors use simulated values and do not read real sensors. When you open the GPS screen, location coordinates, altitude and speed are also processed locally and kept only in memory; they are not sent to us.",
     "localStorageTitle": "Local settings and storage",
-    "localStorageBody": "App preferences, such as units, chart window, sampling rate, display options, demo mode, language, and appearance, are stored locally on your device and are not transmitted to us. They remain until you clear the app's local data. If you enable device backups, your device's backup service may copy these preferences under its own terms.",
+    "localStorageBody": "App preferences, such as units, chart window, sampling rate, display options, language, and appearance, are stored locally on your device and are not transmitted to us. They remain until you clear the app's local data. If you enable device backups, your device's backup service may copy these preferences under its own terms.",
     "permissionsTitle": "Permissions",
     "permissionsBody": "Sensorify uses device permissions only to provide its features. The app requests sensor, activity, network, and internet access permissions where needed. Some network details, such as a Wi-Fi name, may require an additional location or nearby-device permission. You can deny or revoke permissions in your device settings at any time; some readings will then be unavailable. Location permission is requested only when you open the GPS screen or enable location from its card.",
     "legalBasesTitle": "Legal bases (GDPR)",

@@ -16,6 +16,7 @@ describe('page navigation', () => {
     ['/gps', '/', '/'],
     ['/sound', '/', '/'],
     ['/sensor/accelerometer', '/', '/'],
+    ['/missing/gyroscope', '/missing', '/missing'],
     ['/privacy', '/settings', '/settings'],
   ])('opens %s with the right back target and tab', async (path, parent, activeTab) => {
     const { meta } = useRouter().resolve(path)

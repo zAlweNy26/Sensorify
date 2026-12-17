@@ -8,7 +8,7 @@ export type SensorStreamStatus = 'idle' | 'waiting' | 'live' | 'paused' | 'unava
 const MAX_POINTS = 6000
 const WATCHDOG_MS = 5000
 
-export function useSensorStream(type: SensorType, key: string) {
+export function useSensorStream(type: SensorType, key: string, preview = false) {
   const { t } = useI18n()
   const { samplingRate, demo: demoEnabled } = usePreferences()
   const status = ref<SensorStreamStatus>('idle')
@@ -76,7 +76,7 @@ export function useSensorStream(type: SensorType, key: string) {
     status.value = 'waiting'
     error.value = null
 
-    if (demoEnabled.value) {
+    if (preview || demoEnabled.value) {
       startDemo()
       return
     }

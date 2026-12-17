@@ -6,6 +6,9 @@ import { useSensorStream } from '~/composables/useSensorStream'
 import BatteryPage from '~/pages/battery.vue'
 import ConnectionPage from '~/pages/connection.vue'
 import HomePage from '~/pages/index.vue'
+import MissingSensorPage from '~/pages/missing/[id].vue'
+import MissingPage from '~/pages/missing/index.vue'
+import SensorPage from '~/pages/sensor/[id].vue'
 import SoundPage from '~/pages/sound.vue'
 
 const mocks = vi.hoisted(() => {
@@ -246,5 +249,45 @@ describe('home and a detail page sharing a plugin', () => {
     expect(mocks.connection.start).toHaveBeenCalled()
     expect(mocks.system.start).toHaveBeenCalled()
     home.unmount()
+  })
+})
+
+describe('sensors the device lacks', () => {
+  it('are listed as previews', async () => {
+    const wrapper = await mountSuspended(MissingPage, { route: '/missing' })
+    await flushPromises()
+
+    expect(wrapper.text()).toContain('Preview')
+    expect(wrapper.find('a[href="/missing/gyroscope"]').exists()).toBe(true)
+    expect(wrapper.find('a[href="/missing/accelerometer"]').exists()).toBe(false)
+    wrapper.unmount()
+  })
+
+  it('open with sample data', async () => {
+    const wrapper = await mountSuspended(MissingSensorPage, { route: '/missing/gyroscope' })
+    await flushPromises()
+
+    expect(wrapper.text()).toContain('Preview')
+    expect(wrapper.text()).toContain('Live')
+    expect(mocks.sensors.init).not.toHaveBeenCalled()
+    wrapper.unmount()
+  })
+
+  it('are unavailable, not sample data, at the real sensor address', async () => {
+    const wrapper = await mountSuspended(SensorPage, { route: '/sensor/gyroscope' })
+    await flushPromises()
+
+    expect(wrapper.text()).toContain('Unavailable')
+    expect(wrapper.text()).not.toContain('Preview')
+    wrapper.unmount()
+  })
+
+  it('do not turn a reported sensor into a preview', async () => {
+    const wrapper = await mountSuspended(SensorPage, { route: '/sensor/accelerometer' })
+    await flushPromises()
+
+    expect(wrapper.text()).not.toContain('Preview')
+    expect(mocks.sensors.start).toHaveBeenCalledWith({ type: 'ACCELEROMETER' })
+    wrapper.unmount()
   })
 })

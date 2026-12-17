@@ -18,7 +18,7 @@ on
 - Read a live sensor value, chart, stats, and specs.
 - Inspect battery, network, system, camera, GPS, and sound hardware.
 - Understand why a sensor or permission is unavailable.
-- Adjust units, chart window, sampling rate, language, theme, and demo mode.
+- Adjust units, chart window, sampling rate, language, and theme.
 
 ## Users and context
 
