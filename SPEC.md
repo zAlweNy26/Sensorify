@@ -120,13 +120,13 @@ None right now.
 
 ## CI and deploy
 
-**Current workflow:** `.github/workflows/android.yml`, named "Android CI".
+**Current workflow:** `.github/workflows/ci.yml`, named "CI".
 
 - **Triggers:** `push` and `pull_request`, **only on `master`**. The `capacitor` branch is not covered.
-- **Android job (`build`):** check out `Sensorify` without keeping credentials, set up Bun, Node 24 and Java 21 (with Gradle cache). Run `bun install --frozen-lockfile --ignore-scripts` and `bunx nuxt prepare`, then lint, typecheck, `bun run test --run`, `bun run generate` and `bunx cap sync android`.
+- **Android job (`android`):** check out `Sensorify` without keeping credentials, set up Bun, Node 24 and Java 21 (with Gradle cache). Run `bun install --frozen-lockfile --ignore-scripts` and `bunx nuxt prepare`, then lint, typecheck, `bun run test --run`, `bun run generate` and `bunx cap sync android`.
   - **Pull request:** stops after the checks. No release build, and no signing secrets.
   - **Push:** signed `assembleRelease` and `bundleRelease`, using the `KEY_BASE64`, `KEY_ALIAS`, `KEY_PASSWORD` and `STORE_PASSWORD` secrets. The keystore is written to `$RUNNER_TEMP` and deleted on exit. Uploads the APK and AAB as an artifact.
-- **iOS job (`ios`):** push to `master` only, after `build` passes. Runs on `macos-latest`: generate, `cap sync ios`, then a Release `xcodebuild build` with `CODE_SIGNING_ALLOWED=NO`. Unsigned, so it uses no iOS signing secrets.
+- **iOS job (`ios`):** push to `master` only, in parallel with the Android job. Runs on `macos-latest`: generate, `cap sync ios`, then a Release `xcodebuild build` with `CODE_SIGNING_ALLOWED=NO`. Unsigned, so it uses no iOS signing secrets. It keeps an unsigned `Sensorify-unsigned.ipa` as the `sensorify-ios-unsigned` artifact, for sideloading until iOS signing is set up.
 - **Plugins:** the workflow no longer checks out `zAlweNy26/capacitor-plugins`. The plugins come from npm.
 - **Timeout:** 30 minutes per job. Concurrency: cancel in progress.
 - **Action versions (checked 2026-12-18 on GitHub releases):** `actions/checkout` latest v7.0.1 (pinned `@v7`), `oven-sh/setup-bun` latest v2.2.0 (pinned `@v2`), `actions/setup-node` latest v7.2.0 (pinned `@v7`), `actions/setup-java` latest v6.3.0 (pinned `@v6`), `actions/upload-artifact` latest v7.0.2 (pinned `@v7`). All major tags match the latest release. Owner has not approved these yet.

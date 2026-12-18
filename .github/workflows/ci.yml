@@ -1,4 +1,4 @@
-name: Android CI
+name: Build CI
 
 on:
   push:
@@ -14,7 +14,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
+  android:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -86,7 +86,6 @@ jobs:
 
   # Checks that the iOS app builds. Unsigned: there are no iOS signing secrets.
   ios:
-    needs: build
     if: github.event_name == 'push'
     runs-on: macos-latest
     timeout-minutes: 30
@@ -120,4 +119,18 @@ jobs:
             -scheme App \
             -configuration Release \
             -destination 'generic/platform=iOS' \
+            -derivedDataPath "$RUNNER_TEMP/ios-build" \
             CODE_SIGNING_ALLOWED=NO
+
+      - name: Package the unsigned IPA
+        run: |
+          mkdir -p "$RUNNER_TEMP/ipa/Payload"
+          cp -R "$RUNNER_TEMP/ios-build/Build/Products/Release-iphoneos/App.app" "$RUNNER_TEMP/ipa/Payload/"
+          cd "$RUNNER_TEMP/ipa" && zip -qry Sensorify-unsigned.ipa Payload
+
+      - name: Upload the unsigned iOS app
+        uses: actions/upload-artifact@v7
+        with:
+          name: sensorify-ios-unsigned
+          path: ${{ runner.temp }}/ipa/Sensorify-unsigned.ipa
+          if-no-files-found: error
