@@ -30,6 +30,17 @@ export default defineNuxtConfig({
 
   css: ['~/assets/main.css'],
 
+  typescript: {
+    // Types `.vue` imports for type-aware ESLint. vue-tsc still reads the real components.
+    shim: true,
+    // Set here, not in tsconfig.json, so the app, server, node and shared tsconfigs all get it.
+    tsConfig: {
+      compilerOptions: {
+        noUncheckedIndexedAccess: true,
+      },
+    },
+  },
+
   runtimeConfig: {
     public: {
       appVersion: pkg.version,

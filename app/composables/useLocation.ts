@@ -52,7 +52,7 @@ export function useLocation(options: UseLocationOptions = {}) {
   async function releaseWatch() {
     const id = watchId
     watchId = null
-    if (!id)
+    if (id === null || id === '')
       return
 
     try {
@@ -184,7 +184,7 @@ export function useLocation(options: UseLocationOptions = {}) {
         if (!isCurrent())
           return
 
-        if (error) {
+        if (error != null) {
           failed = true
           stopTicking()
           applyError(error)

@@ -22,8 +22,12 @@ export type DeviceDataStatus = 'loading' | 'ready' | 'error'
 // during transitions: only the last user may stop a plugin.
 const streamUsers = new Map<StreamPlugin, number>()
 
+function usersOf(plugin: StreamPlugin) {
+  return streamUsers.get(plugin) ?? 0
+}
+
 function addUser(plugin: StreamPlugin, change: 1 | -1) {
-  streamUsers.set(plugin, (streamUsers.get(plugin) ?? 0) + change)
+  streamUsers.set(plugin, usersOf(plugin) + change)
 }
 
 /** Loads data from a device plugin and keeps it live until the component unmounts. */
@@ -47,13 +51,13 @@ export function useDeviceData({ loadDemo, load, stream }: DeviceDataOptions) {
       disconnect = undefined
       addUser(plugin, -1)
       await handle.remove().catch(() => {})
-      if (!streamUsers.get(plugin))
+      if (usersOf(plugin) === 0)
         await plugin.stop().catch(() => {})
     }
     await plugin.start()
 
     // On the web `start()` can finish after the `stop()` of a page that already left.
-    if (!isCurrent() && !streamUsers.get(plugin))
+    if (!isCurrent() && usersOf(plugin) === 0)
       await plugin.stop().catch(() => {})
   }
 

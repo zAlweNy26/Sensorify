@@ -15,7 +15,7 @@ export function useBattery() {
     },
     stream: {
       plugin: Battery,
-      listen: () => Battery.addListener('batteryChange', (next) => {
+      listen: async () => Battery.addListener('batteryChange', (next) => {
         data.value = next
       }),
     },

@@ -1,3 +1,4 @@
+import type { ShareOptions } from '@capacitor/share'
 import type { VueWrapper } from '@vue/test-utils'
 import type { Component } from 'vue'
 import { mockNuxtImport, mountSuspended } from '@nuxt/test-utils/runtime'
@@ -12,7 +13,7 @@ import SoundPage from '~/pages/sound.vue'
 import SystemPage from '~/pages/system.vue'
 
 const { share, writeFile, rmdir, renderShareCard, addToast, platform } = vi.hoisted(() => ({
-  share: vi.fn(),
+  share: vi.fn<(options: ShareOptions) => Promise<unknown>>(),
   writeFile: vi.fn(),
   rmdir: vi.fn(),
   renderShareCard: vi.fn(),
@@ -45,7 +46,7 @@ async function sharedText(page: Component, route: string): Promise<string> {
   await shareButton(wrapper).trigger('click')
   await flushPromises()
   wrapper.unmount()
-  return share.mock.calls[0]![0].text
+  return share.mock.calls[0]![0].text ?? ''
 }
 
 describe('sharing a reading', () => {

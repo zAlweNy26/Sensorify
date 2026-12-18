@@ -29,6 +29,10 @@ export default defineConfig({
     coverage: {
       enabled: true,
       provider: 'v8',
+      thresholds: {
+        lines: 80,
+        branches: 80,
+      },
     },
   },
 })

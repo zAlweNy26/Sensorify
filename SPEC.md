@@ -1,0 +1,223 @@
+# SPEC.md: Sensorify (branch `capacitor`)
+
+> Agents: read this file before you change the project. Follow decided items. Do not change an open item without asking the owner.
+
+Status key: **decided** = owner approved. **open** = not approved yet; the pick shown is a default only.
+
+Built topic by topic with the owner on 2026-12-18. Each row shows its own status. Items without an owner answer stay **open**.
+
+---
+
+## Summary
+
+- **Project:** Sensorify, a Nuxt 4 single-page app (`ssr: false`) wrapped in Capacitor 9 for Android and iOS.
+- **Repo:** `origin` is `https://github.com/zAlweNy26/Sensorify.git`. Local clone: `/home/dany/Documenti/GitHub/Sensorify`, checked out on branch `capacitor`. `master` is the main branch.
+- **Features in code:** device sensors, geolocation, battery, camera, sound, connection, system info, maps (MapLibre), charts, i18n in 5 languages (en, it, es, fr, de).
+- **Package manager:** Bun (`bun.lock`). Node 24 is used in CI for the Capacitor CLI.
+- **Main risk:** CI runs only on `master`. Work on `capacitor` gets no automatic lint, type, test or build check.
+
+---
+
+## Stack
+
+| Area | Current value | Status |
+|---|---|---|
+| Framework | Nuxt 4, `ssr: false` (single-page app) | decided (owner, 2026-12-18): keep SPA, no SSR or prerender |
+| Target platforms | Android and iOS (both folders committed) | decided (owner, 2026-12-18) |
+| UI | `@nuxt/ui`, Tailwind CSS, `tailwindcss-safe-area` | decided (owner, 2026-12-18): `^` ranges. package.json already matches |
+| Mobile shell | Capacitor, iOS and Android folders committed | decided (owner, 2026-12-18): keep `^` ranges |
+| Language | TypeScript 6. npm has a newer major (7), which the `^6` range does not pick up | decided (owner, 2026-12-18): stay on 6 |
+| Runtime | Vue 3 | decided (owner, 2026-12-18): keep `^` range |
+| Build for mobile | `nuxt generate` to `.output/public`, then `cap sync` | open |
+
+---
+
+## Libraries
+
+**Source of truth:** `package.json` lists every installed package and its version range. This spec does not copy them. Check `package.json` before you add, remove or change a package.
+
+**Rule (owner, 2026-12-18): always use `^` ranges, never exact pins.**
+
+**Decided library choices (owner, 2026-12-18):**
+- Keep `^` ranges for all packages, including Nuxt, Vue, Capacitor, the UI packages and the test tools.
+- Stay on TypeScript 6. Moving to 7 is a later, separate change.
+- Use the owner's Capacitor plugins from npm. Local `file:` links are gone.
+- `@prettier/plugin-xml` is removed (no Prettier).
+
+---
+
+## Suggested libraries
+
+Not in `package.json` yet. Each one is **open** until the owner approves it. Do not install them before then. Versions were checked on the npm registry on 2026-12-18, and none is deprecated.
+
+| Name | Reason | Latest stable (checked 2026-12-18) | Status |
+|---|---|---|---|
+| `eslint-plugin-tailwindcss` | Sorts Tailwind classes through a lint rule (owner's Tailwind rule) | 4.4.0 | open |
+
+---
+
+## Lint and format
+
+**Current state** (`eslint.config.mjs`, checked 2026-12-18): `@antfu/eslint-config` with `stylistic` (2-space indent, single quotes), type-aware TypeScript (`typescript.tsconfigPath`), Vue, Markdown and YAML. JSON with comments is off. The config has no `formatters` option, so nothing runs through Prettier. Ignores: `android/`, `ios/`, `.github/modernize/`. `eslint-plugin-format` is in `devDependencies`, but the config does not turn its formatters on. `@nuxt/eslint` is in the dependencies and `nuxt.config.ts` sets `eslint.config.standalone: false`.
+
+**Owner rule:** ESLint only, with ESLint's own formatting (stylistic) rules. No Prettier. The original default was balanced strictness (no type-aware checks, no ban on `any`). **Types were raised to stricter on 2026-12-18**; see Types.
+
+**Overrides in the current config** (these are project choices, not defaults):
+- `curly: ['warn', 'multi-or-nest']`
+- `unused-imports/*`: warn
+- `no-console`: off
+- `style/no-tabs`: warn
+- `ts/no-explicit-any`: error
+- Also off: `array-bracket-spacing`, `one-var`, `brace-style`, `jsdoc/check-param-names`, `antfu/if-newline`, `antfu/curly`, `antfu/consistent-list-newline`, `vue/html-closing-bracket-newline`, `node/prefer-global/process`
+- `vue/attribute-hyphenation`, `vue/v-on-event-hyphenation`, `vue/first-attribute-linebreak`: off
+
+| Decision | Options (tradeoff) | Default pick | Status |
+|---|---|---|---|
+| Base lint config | A. Keep `@antfu/eslint-config` (least churn, already bundles stylistic + Vue + TS). B. Switch to `@nuxt/eslint` `defineConfig` with `typescript-eslint` recommended and `eslint-plugin-vue` (most literal match to the "official Nuxt and Vue rules" rule, bigger change). C. Plain `eslint` recommended plus `@nuxt/eslint` (lightest, least stylistic help). | A (keep `@antfu/eslint-config`) | decided (owner, 2026-12-18) |
+| Formatting | A. ESLint stylistic only (matches the owner rule). B. ESLint plus `eslint-plugin-format` for Markdown, XML and other files. C. Prettier (ruled out by the owner). | A (ESLint stylistic only; no Prettier) | decided (owner, 2026-12-18), as part of the Prettier removal |
+| Remove `@prettier/plugin-xml` | A. Remove it. B. Keep it for XML files. | A (remove it) | decided (owner, 2026-12-18). Remove the package in a later change. No XML formatting |
+| Warnings vs errors | A. Keep current warn levels. B. Promote the `unused-imports` and `curly` rules to error. | A (keep warnings) | decided (owner, 2026-12-18) |
+| Lint run in CI | A. `bun run lint` (current). B. `bun run lint` with `--max-warnings 0`. | A (warnings do not fail CI) | decided (owner, 2026-12-18) |
+
+---
+
+## Types
+
+- **Config:** `tsconfig.json` only references the files Nuxt generates in `.nuxt/`. The generated `.nuxt/tsconfig.app.json` has `"strict": true`, so strict mode is already on.
+- **Applied in the repo (checked 2026-12-18):** `noUncheckedIndexedAccess: true` is set in `nuxt.config.ts` under `typescript.tsConfig`, so all four generated tsconfigs get it. Type-aware lint is on through `typescript.tsconfigPath` in `eslint.config.mjs`. It skips `**/*.md/**`, `capacitor.config.ts`, `scripts/**` and `test/unit/**`. `ts/no-explicit-any` is `error`.
+- **Type check:** `nuxt typecheck` (uses `vue-tsc`), run in CI as `bun run typecheck`.
+- **Level:** stricter, chosen by the owner on 2026-12-18. This replaces the balanced default for types. Lint base and formatting stay as decided in Lint and format.
+
+| Decision | Options (tradeoff) | Default pick | Status |
+|---|---|---|---|
+| Strict mode | A. Keep Nuxt's `strict: true` (balanced). B. Add `noUncheckedIndexedAccess` (stricter, more fixes). | B (stricter) | decided (owner, 2026-12-18): add `noUncheckedIndexedAccess` on top of Nuxt's `strict: true`. Done in `nuxt.config.ts` |
+| Type-aware lint rules | A. None (balanced). B. Enable type-aware `typescript-eslint` rules (strict). | B (stricter) | decided (owner, 2026-12-18): turn on type-aware `typescript-eslint` rules. Done in `eslint.config.mjs` |
+| Ban `any` | A. Warn only, through the default config. B. Error. C. Off. | B (error) | decided (owner, 2026-12-18): `any` becomes an error. Done in `eslint.config.mjs` |
+| TypeScript version | A. Stay on TypeScript 6. B. Move to 7.x after checking Nuxt, vue-tsc and @antfu support. C. Pin 6 exactly. | A (stay on 6) | decided (owner, 2026-12-18). Move to 7 in a separate change later |
+
+---
+
+## Tests
+
+- **Runner:** Vitest, two projects defined in `vitest.config.ts`:
+  - `unit`: `test/unit/*.{test,spec}.ts`, node environment. Files: `format`, `i18n`, `location`, `settings`, `units`.
+  - `nuxt`: `test/nuxt/*.{test,spec}.ts`, Nuxt environment with happy-dom. 14 files, covering navigation, sensor permissions, plugins, device streams, accessibility, and others.
+- **Coverage:** v8 provider, on for every test run. Thresholds in `vitest.config.ts` (checked 2026-12-18): **80% lines and 80% branches**.
+- **Scripts:** `test` (watch by default), `test:unit`, `test:nuxt`, `test:coverage`. CI runs `bun run test --run`.
+
+| Decision | Options (tradeoff) | Default pick | Status |
+|---|---|---|---|
+| Coverage gate | A. 80% lines and branches, enforced in `vitest.config.ts` (matches the 80% rule in the user's global ECC instructions). B. 60%, a softer start. C. Report only, no gate. | A (80%) | decided (owner, 2026-12-18). Set in `vitest.config.ts`. Not yet run against current code, so it may fail today |
+| Test-first for new work | A. Required for bug fixes and new features. B. Recommended only. | A (required) | decided (owner, 2026-12-18) |
+| Test types required | A. Unit and Nuxt component tests (current). B. Add end-to-end tests with Playwright for the critical flows (sensor start, permissions). | A (unit and Nuxt tests now; end-to-end later) | decided (owner, 2026-12-18) |
+
+---
+
+## CI and deploy
+
+**Current workflow:** `.github/workflows/android.yml`, named "Android CI".
+
+- **Triggers:** `push` and `pull_request`, **only on `master`**. The `capacitor` branch is not covered.
+- **Android job (`build`):** check out `Sensorify` without keeping credentials, set up Bun, Node 24 and Java 21 (with Gradle cache). Run `bun install --frozen-lockfile --ignore-scripts` and `bunx nuxt prepare`, then lint, typecheck, `bun run test --run`, `bun run generate` and `bunx cap sync android`.
+  - **Pull request:** stops after the checks. No release build, and no signing secrets.
+  - **Push:** signed `assembleRelease` and `bundleRelease`, using the `KEY_BASE64`, `KEY_ALIAS`, `KEY_PASSWORD` and `STORE_PASSWORD` secrets. The keystore is written to `$RUNNER_TEMP` and deleted on exit. Uploads the APK and AAB as an artifact.
+- **iOS job (`ios`):** push to `master` only, after `build` passes. Runs on `macos-latest`: generate, `cap sync ios`, then a Release `xcodebuild build` with `CODE_SIGNING_ALLOWED=NO`. Unsigned, so it uses no iOS signing secrets.
+- **Plugins:** the workflow no longer checks out `zAlweNy26/capacitor-plugins`. The plugins come from npm.
+- **Timeout:** 30 minutes per job. Concurrency: cancel in progress.
+- **Action versions (checked 2026-12-18 on GitHub releases):** `actions/checkout` latest v7.0.1 (pinned `@v7`), `oven-sh/setup-bun` latest v2.2.0 (pinned `@v2`), `actions/setup-node` latest v7.2.0 (pinned `@v7`), `actions/setup-java` latest v6.3.0 (pinned `@v6`), `actions/upload-artifact` latest v7.0.2 (pinned `@v7`). All major tags match the latest release. Owner has not approved these yet.
+
+| Decision | Options (tradeoff) | Default pick | Status |
+|---|---|---|---|
+| Branch coverage | A. Add `capacitor` to the `push` and `pull_request` triggers. B. Keep `master` only and open PRs into `master`. C. Pull requests only, into `master` and `capacitor`. | B (`master` only) | decided (owner, 2026-12-18). Work on `capacitor` gets no CI until it is merged into `master` or a PR opens into `master` |
+| Unsigned build on PR | A. Keep (current). B. Remove for speed. | B (remove the unsigned PR build) | decided (owner, 2026-12-18). Done: the step is gone from the workflow (checked 2026-12-18). Release problems now show up only on master pushes |
+| Deploy target | A. Artifact only (current). B. Upload to Play Console or TestFlight from CI. | A (artifact only) | decided (owner, 2026-12-18) |
+| iOS build in CI | A. None; build by hand on a Mac. B. macOS job on every pull request. C. macOS job on pushes to `master` only, after the Android checks pass. | C (iOS build on `master` pushes only) | decided (owner, 2026-12-18). Done: `ios` job added, runs on `master` pushes only (checked 2026-12-18) |
+| Local plugin folder | A. Keep the `file:../capacitor-plugins` dependency and the CI checkout (the state before 2026-12-18). B. Publish the plugins to npm and use versioned ranges (removes the sibling folder). | B (npm) | decided (owner, 2026-12-18). Done in `package.json`, and the CI checkout is removed (checked 2026-12-18) |
+
+---
+
+## Conventions
+
+From the project's `AGENTS.md` and the existing code:
+
+- **Refactoring:** use the `code-simplification` skill. Keep behavior the same, keep changes in scope, and verify with lint and tests.
+- **UI objects:** if a `:ui` prop object is used only once, inline it in the template instead of making a variable or computed.
+- **Folders:** `app/` for components and pages, `assets/` for CSS and SVG (`@/assets/`), `i18n/` for translation files (`en-GB.json`, `it-IT.json`, `es-ES.json`, `fr-FR.json`, `de-DE.json`), `test/unit` and `test/nuxt` for tests, `scripts/` for Bun scripts, `docs/` for notes.
+- **Icons:** ship with the app. `provider: 'none'` in `nuxt.config.ts`. The app must work offline and never call the Iconify API.
+- **i18n:** `en` is the catch-all locale and the default. No locale prefix in URLs (`strategy: 'no_prefix'`).
+- **Commits:** conventional commits (`feat`, `fix`, `refactor`, `docs`, `test`, `chore`, `perf`, `ci`). This comes from the user's global ECC rules and is also written in the project's `AGENTS.md`.
+
+| Decision | Options (tradeoff) | Default pick | Status |
+|---|---|---|---|
+| File size | A. 200 to 400 lines typical, 800 max (ECC rule). B. No limit. | A (review guide) | decided (owner, 2026-12-18). Checked in review, not by a lint rule |
+| Function size | A. Under 50 lines (ECC rule). B. No limit. | A (review guide) | decided (owner, 2026-12-18). Checked in review, not by a lint rule |
+| Commit format | A. Conventional commits. B. Free text. | A (conventional commits) | decided (owner, 2026-12-18) |
+| Write these rules into `AGENTS.md` or a new contributing doc | A. Add to `AGENTS.md`. B. Keep in this spec only. | A (add to `AGENTS.md`) | decided (owner, 2026-12-18). Done 2026-12-18 at the owner's request (Spec Scout edited `AGENTS.md` for this one change) |
+
+### Owner answers (2026-12-18), recorded as written
+
+| Topic | Answer (as written) | Status |
+|---|---|---|
+| Naming | components PascalCase, composables useX, other files kebab-case (Nuxt default) | decided (owner, 2026-12-18) |
+| Vue syntax | `<script setup lang="ts">` only, no Options API | decided (owner, 2026-12-18) |
+| Folders | by type (components/, composables/, types/ at the top) | decided (owner, 2026-12-18). Differs from the repo, see open differences |
+| Comments | only the why, no comments that repeat the code | decided (owner, 2026-12-18) |
+| Tests | separate tests/ folder mirroring src/ | decided (owner, 2026-12-18). Differs from the repo, see open differences |
+| Imports | aliases (~/ or @/), no ../../ chains | decided (owner, 2026-12-18) |
+| Errors | typed and explicit, no silent catch, log with context on the server, friendly message in the UI | decided (owner, 2026-12-18) |
+| File size | split past 400 lines | decided (owner, 2026-12-18). Matches AGENTS.md (aligned 2026-12-18) |
+| Commits | conventional commits (type: description) | decided (owner, 2026-12-18) |
+| Tailwind | class order enforced by a lint rule, not Prettier. The sort rule comes from eslint-plugin-tailwindcss (community plugin) | decided (owner, 2026-12-18). Plugin not installed yet; see Suggested libraries |
+| i18n | from the start, all UI text in translation files; the library is not chosen yet, so add it as an open item | decided (owner, 2026-12-18) for the approach. Library: open, see differences |
+| State | Small `useState`-based composable for the 5 preferences. No global store | decided (owner, 2026-12-18): no Pinia. Page data lives in `useX` composables tied to the page's life (load on mount, stop on unmount). App-wide values use `useState` in one composable per feature (today: `usePreferences`). Written in `AGENTS.md` |
+| Functions | extract on the rule of three | decided (owner, 2026-12-18) |
+| Composables | only for reactive state or Vue lifecycle hooks | decided (owner, 2026-12-18) |
+| Arguments | more than 2 arguments: one options object | decided (owner, 2026-12-18) |
+| Failures | throw inside the logic, convert to a friendly message only at the edge (API route or UI) | decided (owner, 2026-12-18) |
+
+### Open differences (for the owner to decide)
+
+Compared with the project's `AGENTS.md` Conventions section and the current repo layout. `AGENTS.md` was aligned with the decided items on 2026-12-18. Open items are not written there.
+
+| # | Item | Owner's answer | Current state | Default pick (open) |
+|---|---|---|---|---|
+| 1 | File size | split past 400 lines | `AGENTS.md` now says: split past 400 lines (800 max dropped on 2026-12-18) | Done. Owner to confirm the 800 max is gone |
+| 2 | Function size | rule of three, no line limit | `AGENTS.md`: under 50 lines | Keep the 50-line review guide |
+| 3 | Folder root | components/, composables/, types/ at the top | Repo uses `app/components`, `app/composables`, `app/types` (Nuxt 4 default `app/` source folder) | Keep `app/` and treat the owner's list as the sub-folders inside it |
+| 4 | Test folder | separate `tests/` mirroring `src/` | Repo uses `test/unit` and `test/nuxt` | Keep `test/`; rename only if the owner wants the exact name |
+| 5 | i18n library | not chosen yet | `@nuxtjs/i18n` is already in `package.json` and configured with 5 locales | Use `@nuxtjs/i18n` (already in use) |
+| 6 | State library | No Pinia (owner, 2026-12-18) | Not installed; state in composables and `useState` | Decided (owner, 2026-12-18). Nothing to install |
+| 7 | Tailwind lint plugin | `eslint-plugin-tailwindcss` | Not installed | Add `eslint-plugin-tailwindcss` (see Suggested libraries) in a later change |
+
+---
+
+## Security basics
+
+- **No secrets in the repo.** `.npmrc` holds only `shamefully-hoist` and `strict-peer-dependencies`. Signing keys and passwords live only in GitHub Actions secrets.
+- **Keystore:** the CI job writes the keystore to `$RUNNER_TEMP` and deletes it on exit. Keep it that way.
+- **Runtime config:** only `appVersion` is public. Do not add secrets to `runtimeConfig.public`.
+- **Input validation:** validate all data from sensors, the device, and any user input at the boundary, using a schema. Do not trust external data.
+- **Dependencies:** install with the frozen lockfile in CI (`--frozen-lockfile`). Do not use `--ignore-scripts` for local installs unless you know why.
+- **Error messages:** show user-friendly text in the UI. Log the detail on the side that owns the log, and do not show stack traces or paths to users.
+- **Permissions:** request sensor and location permissions at the point of use, and handle a denial without crashing (there is a test for this: `sensor-permissions.test.ts`).
+
+| Decision | Options (tradeoff) | Default pick | Status |
+|---|---|---|---|
+| Dependency audit in CI | A. Add `bun audit` or GitHub Dependabot (low effort, may flag noise). B. None. | B (none for now) | decided (owner, 2026-12-18). Revisit later |
+| Secret scanning | A. GitHub secret scanning on (free for public repos, check plan). B. None. | B (none for now) | decided (owner, 2026-12-18). Revisit later |
+
+---
+
+## Open questions
+
+Decided topics so far (2026-12-18): rendering (SPA), target platforms (Android and iOS), local plugins (publish to npm), lint base (keep `@antfu/eslint-config`), formatting (ESLint only, remove `@prettier/plugin-xml`), warnings (non-blocking), types (stricter), TypeScript version (stay on 6), coverage (80%), test-first (required), e2e tests (later), CI branches (`master` only), deploy (artifact only), iOS CI (on `master` pushes), unsigned PR build (remove), file and function size (review guide), commits (conventional, in AGENTS.md), security tools (none for now).
+
+Confirmed by the owner on 2026-12-18: all decided items above.
+
+Still open:
+
+1. **Done since the last review (checked against `package.json`, the config files and the CI workflow on 2026-12-18):** exact pins switched to `^` ranges; `@prettier/plugin-xml` removed; battery, camera and sound from npm ranges; `AGENTS.md` Conventions aligned with the decided items; `noUncheckedIndexedAccess` set; type-aware lint on; `any` is an error; 80% coverage thresholds set; CI: unsigned PR build removed, iOS job added on `master` pushes, `capacitor-plugins` checkout removed.
+2. **Still pending:** add `eslint-plugin-tailwindcss` (open difference 7).
+3. **Coverage on current code:** the 80% gate may fail today. Not run yet; check with `bun run test:coverage` before relying on it.
+4. **Stricter types on current code:** `noUncheckedIndexedAccess` and the error on `any` may flag existing code. Not run yet; check with `bun run typecheck` and `bun run lint`.
+5. **Conventions differences:** six items differ from `AGENTS.md` or the repo layout (file size, function size, folder root, test folder, i18n library, Tailwind lint plugin). See Conventions, Open differences.

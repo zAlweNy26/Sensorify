@@ -1,3 +1,4 @@
+import type { ComponentPublicInstance } from 'vue'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { flushPromises } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vitest'
@@ -7,10 +8,10 @@ import Settings from '~/pages/settings.vue'
 
 async function pickTheme(value: string) {
   const wrapper = await mountSuspended(Settings, { route: '/settings' })
-  const tabs = wrapper.findAllComponents(SettingTabs)[0]!
+  const tabs = wrapper.findAllComponents(SettingTabs)[0]!.vm as ComponentPublicInstance
   // The real tabs emit on focus and again on press.
-  tabs.vm.$emit('update:modelValue', value)
-  tabs.vm.$emit('update:modelValue', value)
+  tabs.$emit('update:modelValue', value)
+  tabs.$emit('update:modelValue', value)
 }
 
 describe('theme change', () => {

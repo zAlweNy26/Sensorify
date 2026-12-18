@@ -1,6 +1,6 @@
 import type { ShareCard, ShareChart } from './share'
 import logo from '~/assets/logo.svg?raw'
-import { isFiniteNumber } from './format'
+import { hasText, isFiniteNumber } from './format'
 import { SERIES_DASHES } from './sensors'
 
 interface Block {
@@ -137,7 +137,7 @@ function drawRow(context: CanvasRenderingContext2D, row: ShareCard['rows'][numbe
 
 function drawValue(context: CanvasRenderingContext2D, { value = '', unit }: ShareCard, top: number) {
   const baseline = top + 128
-  const unitWidth = unit
+  const unitWidth = hasText(unit)
     ? 260
     : 0
   const width = drawText(context, value, PADDING, baseline, {
@@ -147,7 +147,7 @@ function drawValue(context: CanvasRenderingContext2D, { value = '', unit }: Shar
     color: COLORS.brand,
     maxWidth: CONTENT_WIDTH - unitWidth,
   })
-  if (unit) {
+  if (hasText(unit)) {
     drawText(context, unit, PADDING + width + 24, baseline, {
       size: 56,
       mono: true,
@@ -163,7 +163,7 @@ function blocksOf(context: CanvasRenderingContext2D, card: ShareCard, logoImage:
     {
       height: 92,
       draw(top) {
-        const badgeWidth = badge
+        const badgeWidth = hasText(badge)
           ? drawText(context, badge, RIGHT, top + 44, {
             size: 34,
             weight: 500,
@@ -182,7 +182,7 @@ function blocksOf(context: CanvasRenderingContext2D, card: ShareCard, logoImage:
     },
   ]
 
-  if (label) {
+  if (hasText(label)) {
     blocks.push({
       height: 44,
       draw: top => drawText(context, label, PADDING, top + 32, {
@@ -193,7 +193,7 @@ function blocksOf(context: CanvasRenderingContext2D, card: ShareCard, logoImage:
       }),
     })
   }
-  if (value) {
+  if (hasText(value)) {
     blocks.push({
       height: 188,
       draw: top => drawValue(context, card, top),
@@ -250,7 +250,7 @@ async function loadFonts(card: ShareCard) {
     fontOf(40, 500, true),
     fontOf(40, 600, true),
   ]
-  await Promise.allSettled(fonts.map(font => document.fonts.load(font, text)))
+  await Promise.allSettled(fonts.map(async font => document.fonts.load(font, text)))
 }
 
 async function loadLogo(): Promise<HTMLImageElement> {

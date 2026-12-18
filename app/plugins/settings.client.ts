@@ -36,9 +36,9 @@ export default defineNuxtPlugin({
         values: locales,
         default: browserLocale ?? i18n.defaultLocale,
         source: i18n.locale,
-        apply: value => i18n.setLocale(value),
+        apply: async value => i18n.setLocale(value),
       }),
-      ...(Object.keys(PREFERENCES) as PreferenceName[]).map((name) => {
+      ...(Object.keys(PREFERENCES) as PreferenceName[]).map(async (name) => {
         const preference = preferences[name] as Ref<string | number | boolean>
         return bindSetting<string | number | boolean>(storage, {
           ...PREFERENCES[name],

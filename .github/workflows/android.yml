@@ -13,10 +13,6 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
-defaults:
-  run:
-    working-directory: Sensorify
-
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -24,15 +20,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          path: Sensorify
-          persist-credentials: false
-
-      # package.json points to some plugins as ../capacitor-plugins/packages/*
-      - name: Check out the Capacitor plugins
-        uses: actions/checkout@v7
-        with:
-          repository: zAlweNy26/capacitor-plugins
-          path: capacitor-plugins
           persist-credentials: false
 
       - uses: oven-sh/setup-bun@v2
@@ -47,12 +34,6 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: gradle
-
-      - name: Build the Capacitor plugins
-        working-directory: capacitor-plugins
-        run: |
-          bun install --frozen-lockfile
-          bun run build
 
       # The postinstall script runs `cap sync`, which fails until the web app is built.
       - name: Install dependencies
@@ -74,15 +55,10 @@ jobs:
           bun run generate
           bunx cap sync android
 
-      # Pull requests only check that the release builds: they never see the signing key.
-      - name: Build the unsigned release
-        if: github.event_name == 'pull_request'
-        working-directory: Sensorify/android
-        run: ./gradlew assembleRelease
-
+      # Pull requests stop here: no release build, and they never see the signing key.
       - name: Build the signed release
         if: github.event_name == 'push'
-        working-directory: Sensorify/android
+        working-directory: android
         env:
           KEY_BASE64: ${{ secrets.KEY_BASE64 }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
@@ -104,6 +80,44 @@ jobs:
         with:
           name: sensorify-release
           path: |
-            Sensorify/android/app/build/outputs/apk/release/*.apk
-            Sensorify/android/app/build/outputs/bundle/release/*.aab
+            android/app/build/outputs/apk/release/*.apk
+            android/app/build/outputs/bundle/release/*.aab
           if-no-files-found: error
+
+  # Checks that the iOS app builds. Unsigned: there are no iOS signing secrets.
+  ios:
+    needs: build
+    if: github.event_name == 'push'
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: oven-sh/setup-bun@v2
+
+      # The Capacitor CLI runs on Node.
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Install dependencies
+        run: |
+          bun install --frozen-lockfile --ignore-scripts
+          bunx nuxt prepare
+
+      - name: Build the web app and sync it to iOS
+        run: |
+          bun run generate
+          bunx cap sync ios
+
+      - name: Build the iOS app
+        working-directory: ios/App
+        run: |
+          xcodebuild build \
+            -workspace App.xcworkspace \
+            -scheme App \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            CODE_SIGNING_ALLOWED=NO

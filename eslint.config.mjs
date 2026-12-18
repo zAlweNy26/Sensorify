@@ -5,15 +5,18 @@ export default eslintConfig({
     indent: 2,
     quotes: 'single',
   },
-  typescript: true,
-  vue: true,
-  formatters: {
-    html: true,
-    svg: true,
-    xml: false,
-    css: true,
-    markdown: true,
+  typescript: {
+    tsconfigPath: 'tsconfig.json',
+    // No Nuxt tsconfig covers these files, so they get the plain TypeScript rules only.
+    ignoresTypeAware: [
+      '**/*.md/**',
+      'capacitor.config.ts',
+      'scripts/**',
+      'test/unit/**',
+    ],
   },
+  vue: true,
+  // No `formatters`: they run Prettier. Formatting is ESLint stylistic only.
   jsonc: false,
   yaml: true,
   markdown: true,
@@ -36,5 +39,6 @@ export default eslintConfig({
     'brace-style': 'off',
     'vue/html-closing-bracket-newline': 'off',
     'style/no-tabs': 'warn',
+    'ts/no-explicit-any': 'error',
   },
 })

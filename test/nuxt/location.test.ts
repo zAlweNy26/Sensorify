@@ -239,9 +239,9 @@ describe('home GPS card', () => {
 describe('gps page', () => {
   it('requests permission, watches live position and clears the watch on unmount', async () => {
     let watchCallback: ((position: ReturnType<typeof makePosition> | null, error?: unknown) => void) | undefined
-    geolocationMock.watchPosition.mockImplementation((_options, callback) => {
+    geolocationMock.watchPosition.mockImplementation(async (_options: unknown, callback: NonNullable<typeof watchCallback>) => {
       watchCallback = callback
-      return Promise.resolve('watch-1')
+      return 'watch-1'
     })
 
     const wrapper = await mountSuspended(GpsPage, { route: '/gps' })
@@ -276,9 +276,9 @@ describe('gps page', () => {
   it('skips requestPermissions on web and handles browser permission denial', async () => {
     platformSpy.mockReturnValue('web')
     let watchCallback: ((position: ReturnType<typeof makePosition> | null, error?: unknown) => void) | undefined
-    geolocationMock.watchPosition.mockImplementation((_options, callback) => {
+    geolocationMock.watchPosition.mockImplementation(async (_options: unknown, callback: NonNullable<typeof watchCallback>) => {
       watchCallback = callback
-      return Promise.resolve('watch-web')
+      return 'watch-web'
     })
 
     const wrapper = await mountSuspended(GpsPage, { route: '/gps' })

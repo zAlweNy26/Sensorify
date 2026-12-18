@@ -161,7 +161,7 @@ interface LocationErrorCode {
 }
 
 function readLocationErrorCode(error: unknown): LocationErrorCode | null {
-  if (!error || typeof error !== 'object')
+  if (typeof error !== 'object' || error === null)
     return null
 
   const record = error as { code?: unknown, message?: unknown }
@@ -227,7 +227,7 @@ export function classifyLocationError(error: unknown): LocationErrorKind {
       return kind
   }
 
-  const message = error && typeof error === 'object'
+  const message = typeof error === 'object' && error !== null
     ? (error as { message?: unknown }).message
     : undefined
 

@@ -1,6 +1,7 @@
 import type { SensorSample } from './format'
 import { Directory, Filesystem } from '@capacitor/filesystem'
 import { Share } from '@capacitor/share'
+import { hasText } from './format'
 import { getAppPlatform } from './platform'
 import { renderShareCard } from './shareCard'
 
@@ -42,12 +43,14 @@ export function canShare(): boolean {
 }
 
 export function shareText({ title, value, unit, label, rows, time, badge }: ShareCard): string {
-  const reading = value && [value, unit].filter(Boolean).join(' ')
+  const reading = hasText(value)
+    ? [value, unit].filter(Boolean).join(' ')
+    : undefined
   return [
-    `${title} · Sensorify${badge
+    `${title} · Sensorify${hasText(badge)
       ? ` (${badge})`
       : ''}`,
-    reading && [label, reading].filter(Boolean).join(': '),
+    reading !== undefined && [label, reading].filter(Boolean).join(': '),
     ...rows.map(row => `${row.label}: ${row.value}`),
     time,
   ].filter(Boolean).join('\n')

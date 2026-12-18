@@ -26,6 +26,10 @@ export function isFiniteNumber(value: number | null | undefined): value is numbe
   return typeof value === 'number' && Number.isFinite(value)
 }
 
+export function hasText(value: string | null | undefined): value is string {
+  return value !== undefined && value !== null && value !== ''
+}
+
 export function toErrorMessage(cause: unknown): string {
   return cause instanceof Error
     ? cause.message

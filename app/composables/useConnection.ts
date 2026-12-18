@@ -28,7 +28,7 @@ export function useConnection({ askPermission = false }: UseConnectionOptions = 
     },
     stream: {
       plugin: Connection,
-      listen: () => Connection.addListener('connectionChange', (next) => {
+      listen: async () => Connection.addListener('connectionChange', (next) => {
         data.value = next
       }),
     },

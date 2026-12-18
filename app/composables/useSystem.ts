@@ -5,7 +5,7 @@ function usageOf(used?: number, total?: number) {
   return {
     used,
     total,
-    percent: used !== undefined && total
+    percent: used !== undefined && total !== undefined && total > 0
       ? (used / total) * 100
       : null,
   }
@@ -25,7 +25,7 @@ export function useSystem() {
     },
     stream: {
       plugin: SystemInfo,
-      listen: () => SystemInfo.addListener('runtimeChange', (next) => {
+      listen: async () => SystemInfo.addListener('runtimeChange', (next) => {
         runtime.value = next
       }),
     },
