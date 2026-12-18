@@ -13,13 +13,13 @@ defineProps<{
     </dt>
     <dd
       v-if="$slots.value"
-      class="m-0 ml-auto flex min-w-0 flex-wrap items-center justify-end gap-2 break-words font-mono text-right tabular-nums text-default"
+      class="m-0 ml-auto flex min-w-0 flex-wrap items-center justify-end gap-2 text-right font-mono break-words text-default tabular-nums"
     >
       <slot name="value" />
     </dd>
     <dd
       v-else
-      class="m-0 ml-auto min-w-0 break-words text-right text-default"
+      class="m-0 ml-auto min-w-0 text-right break-words text-default"
       :class="mono ? 'font-mono text-sm tabular-nums' : ''"
     >
       {{ cleanValue(value) }}

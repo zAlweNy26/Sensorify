@@ -48,17 +48,15 @@ Built topic by topic with the owner on 2026-12-18. Each row shows its own status
 
 ## Suggested libraries
 
-Not in `package.json` yet. Each one is **open** until the owner approves it. Do not install them before then. Versions were checked on the npm registry on 2026-12-18, and none is deprecated.
+No suggested libraries are pending. Any new one stays **open** until the owner approves it, and is not installed before then.
 
-| Name | Reason | Latest stable (checked 2026-12-18) | Status |
-|---|---|---|---|
-| `eslint-plugin-tailwindcss` | Sorts Tailwind classes through a lint rule (owner's Tailwind rule) | 4.4.0 | open |
+None right now.
 
 ---
 
 ## Lint and format
 
-**Current state** (`eslint.config.mjs`, checked 2026-12-18): `@antfu/eslint-config` with `stylistic` (2-space indent, single quotes), type-aware TypeScript (`typescript.tsconfigPath`), Vue, Markdown and YAML. JSON with comments is off. The config has no `formatters` option, so nothing runs through Prettier. Ignores: `android/`, `ios/`, `.github/modernize/`. `eslint-plugin-format` is in `devDependencies`, but the config does not turn its formatters on. `@nuxt/eslint` is in the dependencies and `nuxt.config.ts` sets `eslint.config.standalone: false`.
+**Current state** (`eslint.config.mjs`, checked 2026-12-18): `@antfu/eslint-config` with `stylistic` (2-space indent, single quotes), type-aware TypeScript (`typescript.tsconfigPath`), Vue, Markdown and YAML. JSON with comments is off. The config has no `formatters` option, so nothing runs through Prettier. Ignores: `android/`, `ios/`, `.github/modernize/`. `eslint-plugin-format` was unused and is removed from `devDependencies` (checked 2026-12-18). `eslint-plugin-better-tailwindcss` ^4.12.0 is installed and configured for Tailwind class order (see the settings below). `@nuxt/eslint` is in the dependencies and `nuxt.config.ts` sets `eslint.config.standalone: false`.
 
 **Owner rule:** ESLint only, with ESLint's own formatting (stylistic) rules. No Prettier. The original default was balanced strictness (no type-aware checks, no ban on `any`). **Types were raised to stricter on 2026-12-18**; see Types.
 
@@ -78,6 +76,13 @@ Not in `package.json` yet. Each one is **open** until the owner approves it. Do 
 | Remove `@prettier/plugin-xml` | A. Remove it. B. Keep it for XML files. | A (remove it) | decided (owner, 2026-12-18). Remove the package in a later change. No XML formatting |
 | Warnings vs errors | A. Keep current warn levels. B. Promote the `unused-imports` and `curly` rules to error. | A (keep warnings) | decided (owner, 2026-12-18) |
 | Lint run in CI | A. `bun run lint` (current). B. `bun run lint` with `--max-warnings 0`. | A (warnings do not fail CI) | decided (owner, 2026-12-18) |
+
+
+**Tailwind plugin settings (open defaults from the planner; the owner has not approved these yet):**
+- Plugin: `eslint-plugin-better-tailwindcss` (decided), with `entryPoint` set to `app/assets/main.css`.
+- Class-order rule: on, as a **warning** (open).
+- Line-wrapping rule: **off** (open).
+- `no-unknown-classes` and `no-conflicting-classes`: **deferred**, not turned on now (open).
 
 ---
 
@@ -167,7 +172,7 @@ From the project's `AGENTS.md` and the existing code:
 | Errors | typed and explicit, no silent catch, log with context on the server, friendly message in the UI | decided (owner, 2026-12-18) |
 | File size | split past 400 lines | decided (owner, 2026-12-18). Matches AGENTS.md (aligned 2026-12-18) |
 | Commits | conventional commits (type: description) | decided (owner, 2026-12-18) |
-| Tailwind | class order enforced by a lint rule, not Prettier. The sort rule comes from eslint-plugin-tailwindcss (community plugin) | decided (owner, 2026-12-18). Plugin not installed yet; see Suggested libraries |
+| Tailwind | class order enforced by a lint rule, not Prettier. The sort rule comes from `eslint-plugin-better-tailwindcss` (community plugin; it also checks `:ui` object values) | decided (owner, 2026-12-18). Installed and configured (checked 2026-12-18); see Lint and format |
 | i18n | from the start, all UI text in translation files; the library is not chosen yet, so add it as an open item | decided (owner, 2026-12-18) for the approach. Library: open, see differences |
 | State | Small `useState`-based composable for the 5 preferences. No global store | decided (owner, 2026-12-18): no Pinia. Page data lives in `useX` composables tied to the page's life (load on mount, stop on unmount). App-wide values use `useState` in one composable per feature (today: `usePreferences`). Written in `AGENTS.md` |
 | Functions | extract on the rule of three | decided (owner, 2026-12-18) |
@@ -187,7 +192,7 @@ Compared with the project's `AGENTS.md` Conventions section and the current repo
 | 4 | Test folder | separate `tests/` mirroring `src/` | Repo uses `test/unit` and `test/nuxt` | Keep `test/`; rename only if the owner wants the exact name |
 | 5 | i18n library | not chosen yet | `@nuxtjs/i18n` is already in `package.json` and configured with 5 locales | Use `@nuxtjs/i18n` (already in use) |
 | 6 | State library | No Pinia (owner, 2026-12-18) | Not installed; state in composables and `useState` | Decided (owner, 2026-12-18). Nothing to install |
-| 7 | Tailwind lint plugin | `eslint-plugin-tailwindcss` | Not installed | Add `eslint-plugin-tailwindcss` (see Suggested libraries) in a later change |
+| 7 | Tailwind lint plugin | `eslint-plugin-better-tailwindcss` (chosen 2026-12-18, replaces `eslint-plugin-tailwindcss`) | Installed in `package.json` (^4.12.0) and configured in `eslint.config.mjs` (checked 2026-12-18) | Done: decided (owner, 2026-12-18) |
 
 ---
 
@@ -217,7 +222,7 @@ Confirmed by the owner on 2026-12-18: all decided items above.
 Still open:
 
 1. **Done since the last review (checked against `package.json`, the config files and the CI workflow on 2026-12-18):** exact pins switched to `^` ranges; `@prettier/plugin-xml` removed; battery, camera and sound from npm ranges; `AGENTS.md` Conventions aligned with the decided items; `noUncheckedIndexedAccess` set; type-aware lint on; `any` is an error; 80% coverage thresholds set; CI: unsigned PR build removed, iOS job added on `master` pushes, `capacitor-plugins` checkout removed.
-2. **Still pending:** add `eslint-plugin-tailwindcss` (open difference 7).
+2. **Done since the last review:** `eslint-plugin-better-tailwindcss` ^4.12.0 installed and configured; `eslint-plugin-format` removed from `package.json` (checked 2026-12-18). Its rules stay open defaults, see the Lint and format section.
 3. **Coverage on current code:** the 80% gate may fail today. Not run yet; check with `bun run test:coverage` before relying on it.
 4. **Stricter types on current code:** `noUncheckedIndexedAccess` and the error on `any` may flag existing code. Not run yet; check with `bun run typecheck` and `bun run lint`.
-5. **Conventions differences:** six items differ from `AGENTS.md` or the repo layout (file size, function size, folder root, test folder, i18n library, Tailwind lint plugin). See Conventions, Open differences.
+5. **Conventions differences:** six items differ from `AGENTS.md` or the repo layout (file size, function size, folder root, test folder, i18n library). See Conventions, Open differences.

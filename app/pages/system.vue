@@ -77,7 +77,7 @@ function shareReading(): ShareReading {
           <div v-for="meter in meters" :key="meter.label">
             <div class="flex items-baseline justify-between gap-3 text-sm">
               <span class="text-muted">{{ meter.label }}</span>
-              <span class="font-mono tabular-nums text-default">
+              <span class="font-mono text-default tabular-nums">
                 {{ formatBytes(meter.used, locale) }} / {{ formatBytes(meter.total, locale) }}
               </span>
             </div>

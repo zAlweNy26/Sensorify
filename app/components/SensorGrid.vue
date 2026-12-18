@@ -69,13 +69,13 @@ function sensorUnit(sensor: SensorMeta): string {
           </span>
           <span
             v-if="sensorUnit(sensor)"
-            class="truncate text-right font-mono text-xs leading-tight tabular-nums text-muted"
+            class="truncate text-right font-mono text-xs leading-tight text-muted tabular-nums"
           >
             {{ sensorUnit(sensor) }}
           </span>
         </span>
         <span class="min-h-0 min-w-0">
-          <span class="line-clamp-2 text-sm font-medium leading-tight text-highlighted">
+          <span class="line-clamp-2 text-sm leading-tight font-medium text-highlighted">
             {{ t(`sensors.${sensor.key}.title`) }}
           </span>
           <span class="mt-1 line-clamp-2 text-xs leading-snug text-muted">

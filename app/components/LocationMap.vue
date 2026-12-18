@@ -155,7 +155,7 @@ onBeforeUnmount(() => {
 
     <div
       v-if="!mapError && mapReady"
-      class="absolute bottom-1 right-1 z-10 rounded bg-elevated/90 px-1.5 py-0.5 text-xs text-muted"
+      class="absolute right-1 bottom-1 z-10 rounded bg-elevated/90 px-1.5 py-0.5 text-xs text-muted"
     >
       <a
         href="https://openfreemap.org"

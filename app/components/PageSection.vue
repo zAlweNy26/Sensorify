@@ -10,7 +10,7 @@ const hasHeader = computed(() => Boolean(title || aside))
 <template>
   <UPageSection
     :ui="{
-      container: 'flex flex-col gap-0 max-w-none px-0 py-0 sm:gap-0 sm:px-0 sm:py-0 lg:flex lg:flex-col lg:gap-0 lg:px-0 lg:py-0',
+      container: 'flex max-w-none flex-col gap-0 px-0 py-0 sm:gap-0 sm:px-0 sm:py-0 lg:flex lg:flex-col lg:gap-0 lg:px-0 lg:py-0',
       wrapper: 'gap-0',
       header: hasHeader ? 'mb-1 flex items-baseline justify-between gap-3' : 'hidden',
     }"

@@ -114,14 +114,14 @@ function setTheme(preference: string) {
             :ui="{
               base: 'min-h-12 w-full rounded-xl border border-muted bg-elevated px-3 text-base text-default shadow-none',
               group: 'p-1.5',
-              item: 'min-h-12 px-3 py-2.5 text-base gap-2',
+              item: 'min-h-12 gap-2 px-3 py-2.5 text-base',
             }"
             @update:model-value="setLocale"
           />
         </div>
 
         <SettingTabs v-model="unitSystem" :label="t('settings.units')" :options="unitOptions">
-          <p class="mt-2 flex flex-wrap gap-x-2 font-mono text-xs tabular-nums text-muted">
+          <p class="mt-2 flex flex-wrap gap-x-2 font-mono text-xs text-muted tabular-nums">
             <span v-for="unit in activeUnits" :key="unit">{{ unit }}</span>
           </p>
         </SettingTabs>
@@ -153,7 +153,7 @@ function setTheme(preference: string) {
       <div>
         <div class="flex min-h-12 items-center justify-between border-b border-muted text-base">
           <span class="text-default">{{ t('settings.version') }}</span>
-          <span class="font-mono text-sm tabular-nums text-muted">{{ version }}</span>
+          <span class="font-mono text-sm text-muted tabular-nums">{{ version }}</span>
         </div>
         <a
           :href="reviewUrl"

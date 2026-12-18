@@ -1,4 +1,5 @@
 import eslintConfig from '@antfu/eslint-config'
+import tailwind from 'eslint-plugin-better-tailwindcss'
 
 export default eslintConfig({
   stylistic: {
@@ -40,5 +41,31 @@ export default eslintConfig({
     'vue/html-closing-bracket-newline': 'off',
     'style/no-tabs': 'warn',
     'ts/no-explicit-any': 'error',
+  },
+}, {
+  // Tailwind class order is a lint rule, not Prettier (owner rule in SPEC.md).
+  files: ['**/*.vue', '**/*.ts'],
+  plugins: { 'better-tailwindcss': tailwind },
+  settings: {
+    'better-tailwindcss': {
+      entryPoint: 'app/assets/main.css',
+      // Also lint the class strings in Nuxt UI `:ui="{ slot: '...' }"` objects.
+      selectors: {
+        extends: [
+          {
+            kind: 'attribute',
+            name: ':ui',
+            match: [
+              { type: 'objectValues' },
+            ],
+          },
+        ],
+      },
+    },
+  },
+  rules: {
+    'better-tailwindcss/enforce-consistent-class-order': 'warn',
+    'better-tailwindcss/no-duplicate-classes': 'warn',
+    'better-tailwindcss/no-unnecessary-whitespace': 'warn',
   },
 })

@@ -33,7 +33,7 @@ function goHome() {
   <UApp>
     <div class="flex min-h-dvh flex-col items-center justify-center gap-3 bg-default px-6 text-center">
       <SvgoLogo filled class="h-10 w-auto" />
-      <p class="mt-1 font-mono text-sm tabular-nums text-muted">
+      <p class="mt-1 font-mono text-sm text-muted tabular-nums">
         {{ error.status }}
       </p>
       <h1 class="text-2xl font-semibold text-highlighted">

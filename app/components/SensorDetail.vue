@@ -234,11 +234,11 @@ const specs = computed(() => {
             <div class="flex items-end gap-2">
               <span
                 v-if="readout !== null"
-                class="font-mono text-6xl font-semibold leading-none tabular-nums tracking-tighter"
+                class="font-mono text-6xl leading-none font-semibold tracking-tighter tabular-nums"
                 :class="status === 'live' ? 'text-primary' : 'text-highlighted'"
               >{{ format(readout) }}</span>
               <USkeleton v-else class="h-15 w-36 rounded-md" />
-              <span v-if="unit" class="pb-2 font-mono text-base tabular-nums text-muted">{{ unit }}</span>
+              <span v-if="unit" class="pb-2 font-mono text-base text-muted tabular-nums">{{ unit }}</span>
             </div>
           </template>
 
@@ -266,7 +266,7 @@ const specs = computed(() => {
                 root: 'inline-flex',
                 list: 'w-auto rounded-xl border border-muted bg-elevated p-0.5',
                 indicator: 'inset-y-0.5 rounded-md',
-                trigger: 'min-h-10 font-mono rounded-md px-3 py-2 text-sm tabular-nums',
+                trigger: 'min-h-10 rounded-md px-3 py-2 font-mono text-sm tabular-nums',
               }"
               :aria-label="t('sensor.window')"
             />
@@ -317,16 +317,16 @@ const specs = computed(() => {
               </thead>
               <tbody>
                 <tr v-for="(label, index) in seriesLabels" :key="label">
-                  <th scope="row" class="py-0.5 text-left font-mono font-normal tabular-nums text-default">
+                  <th scope="row" class="py-0.5 text-left font-mono font-normal text-default tabular-nums">
                     {{ label }}
                   </th>
-                  <td class="py-0.5 text-right font-mono tabular-nums text-default">
+                  <td class="py-0.5 text-right font-mono text-default tabular-nums">
                     {{ format(stats[index]?.min) }}
                   </td>
-                  <td class="py-0.5 text-right font-mono tabular-nums text-default">
+                  <td class="py-0.5 text-right font-mono text-default tabular-nums">
                     {{ format(stats[index]?.max) }}
                   </td>
-                  <td class="py-0.5 text-right font-mono tabular-nums text-default">
+                  <td class="py-0.5 text-right font-mono text-default tabular-nums">
                     {{ format(stats[index]?.avg) }}
                   </td>
                 </tr>

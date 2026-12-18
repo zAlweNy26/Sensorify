@@ -290,7 +290,7 @@ function hasDetails(camera: CameraDevice): boolean {
             :ui="{
               trigger: 'min-h-12 rounded-lg border border-muted bg-elevated px-3 py-2 text-base text-default transition-colors hover:border-primary/50 active:bg-accented',
               trailingIcon: 'size-4 text-muted',
-              body: 'space-y-3 pb-0 pt-3',
+              body: 'space-y-3 pt-3 pb-0',
             }"
           >
             <template #body>

@@ -11,7 +11,7 @@ const items = computed(() => tabs.value.map(tab => ({
 </script>
 
 <template>
-  <div class="hidden w-28 shrink-0 flex-col justify-center border-r border-muted bg-elevated landscape:flex md:flex">
+  <div class="hidden w-28 shrink-0 flex-col justify-center border-r border-muted bg-elevated md:flex landscape:flex">
     <UNavigationMenu
       :items="items"
       variant="link"

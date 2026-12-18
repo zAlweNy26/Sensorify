@@ -141,7 +141,7 @@ function shareReading(): ShareReading {
 
     <div>
       <div class="flex items-center justify-between gap-3">
-        <div class="font-mono text-4xl font-semibold leading-none tabular-nums tracking-tight text-primary">
+        <div class="font-mono text-4xl leading-none font-semibold tracking-tight text-primary tabular-nums">
           {{ headline }}
         </div>
         <ShareButton :title="t('connection.title')" :reading="shareReading" :disabled="!network" />

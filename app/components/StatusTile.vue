@@ -19,8 +19,8 @@ defineProps<{
     <span class="block truncate text-xs font-medium text-muted sm:text-sm">{{ label }}</span>
     <span v-if="text" class="mt-0.5 block truncate text-base font-medium text-primary">{{ value }}</span>
     <span v-else class="mt-0.5 flex items-baseline gap-px">
-      <span class="font-mono text-lg font-medium tabular-nums text-primary">{{ value }}</span>
-      <span v-if="unit" class="font-mono text-xs tabular-nums text-muted sm:text-sm">{{ unit }}</span>
+      <span class="font-mono text-lg font-medium text-primary tabular-nums">{{ value }}</span>
+      <span v-if="unit" class="font-mono text-xs text-muted tabular-nums sm:text-sm">{{ unit }}</span>
     </span>
     <span class="mt-0.5 flex items-center gap-1 text-xs text-muted">
       <UIcon v-if="icon" :name="icon" class="size-3 shrink-0 text-app-warn" />

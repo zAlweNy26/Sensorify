@@ -171,7 +171,7 @@ const definition = computed(() => {
 </script>
 
 <template>
-  <div class="rounded-xl border border-muted bg-elevated px-2.5 pb-2.5 pt-2">
+  <div class="rounded-xl border border-muted bg-elevated px-2.5 pt-2 pb-2.5">
     <div
       class="grid gap-x-4 gap-y-1 px-1 pb-1.5"
       :style="{ gridTemplateColumns: `repeat(${legendColumns}, minmax(0, 1fr))` }"

@@ -32,5 +32,5 @@
 - **Failures:** throw inside the logic. Convert to a friendly message only at the edge (API route or UI).
 - **i18n:** all UI text goes in translation files from the start.
 - **State:** no Pinia. Page data lives in `useX` composables tied to the page's life (load on mount, stop on unmount). App-wide values use `useState` in one composable per feature (today: `usePreferences`). Pinia only if the owner approves it.
-- **Tailwind:** class order is enforced by a lint rule (`eslint-plugin-tailwindcss`, once added), not by Prettier.
+- **Tailwind:** class order is enforced by the `eslint-plugin-better-tailwindcss` lint rule, which also checks `:ui` object values, not by Prettier.
 - **Lint and format:** ESLint only, with its own formatting rules. No Prettier.

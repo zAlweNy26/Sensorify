@@ -136,7 +136,7 @@ function shareReading(): ShareReading {
       <div class="min-w-0">
         <div>
           <div class="flex items-end gap-3">
-            <div class="flex shrink-0 items-baseline gap-0.5 font-mono text-6xl font-semibold leading-none tabular-nums tracking-tighter text-primary">
+            <div class="flex shrink-0 items-baseline gap-0.5 font-mono text-6xl leading-none font-semibold tracking-tighter text-primary tabular-nums">
               {{ $n(level ?? 0, 'integer') }}
               <span class="text-2xl font-medium text-muted">%</span>
             </div>
@@ -144,7 +144,7 @@ function shareReading(): ShareReading {
               <span class="text-muted">{{ t('battery.realLevel') }}</span>
               <span v-if="realLevel === null" class="font-mono font-medium text-highlighted">—</span>
               <span v-else class="flex items-baseline gap-0.5">
-                <span class="font-mono font-medium tabular-nums text-highlighted">
+                <span class="font-mono font-medium text-highlighted tabular-nums">
                   {{ $n(realLevel, 'integer') }}
                 </span>
                 <span class="text-xs text-muted">%</span>
@@ -158,7 +158,7 @@ function shareReading(): ShareReading {
             />
           </div>
 
-          <div class="flex items-center gap-1.5 my-2 text-muted">
+          <div class="my-2 flex items-center gap-1.5 text-muted">
             <UIcon v-if="data?.isCharging" name="i-ph-lightning-fill" class="size-4 shrink-0 text-app-warn" />
             <span>{{ stateLine || '—' }}</span>
           </div>
@@ -168,8 +168,8 @@ function shareReading(): ShareReading {
             :label="t('battery.level')"
           />
           <div class="mt-1.5 flex justify-between">
-            <span class="font-mono text-xs tabular-nums text-dimmed">{{ $n(0, 'compact') }}%</span>
-            <span class="font-mono text-xs tabular-nums text-dimmed">{{ $n(100, 'compact') }}%</span>
+            <span class="font-mono text-xs text-dimmed tabular-nums">{{ $n(0, 'compact') }}%</span>
+            <span class="font-mono text-xs text-dimmed tabular-nums">{{ $n(100, 'compact') }}%</span>
           </div>
         </div>
 
@@ -187,7 +187,7 @@ function shareReading(): ShareReading {
               {{ item.label }}
             </div>
             <div class="mt-0.5 flex items-baseline gap-1">
-              <span class="font-mono text-xl font-medium tabular-nums text-highlighted">{{ item.text }}</span>
+              <span class="font-mono text-xl font-medium text-highlighted tabular-nums">{{ item.text }}</span>
               <span v-if="item.unit" class="text-xs text-muted">{{ item.unit }}</span>
             </div>
           </div>

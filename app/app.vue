@@ -35,7 +35,7 @@ useHead(() => ({
   <UApp :toaster="{ position: 'top-center', ui: { viewport: 'top-safe-offset-4' } }">
     <a
       href="#main"
-      class="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:rounded-md focus:bg-elevated focus:px-3 focus:py-2 focus:text-sm focus:text-highlighted"
+      class="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-elevated focus:px-3 focus:py-2 focus:text-sm focus:text-highlighted"
     >
       {{ t('nav.skip') }}
     </a>
@@ -45,12 +45,12 @@ useHead(() => ({
       <h1 class="sr-only">
         {{ title }}
       </h1>
-      <div class="flex min-h-0 flex-1 overflow-hidden landscape:flex-row md:flex-row">
+      <div class="flex min-h-0 flex-1 overflow-hidden md:flex-row landscape:flex-row">
         <SideNav />
         <main
           id="main"
           tabindex="0"
-          class="relative min-h-0 flex-1 overflow-hidden pb-0 landscape:pb-safe md:pb-safe"
+          class="relative min-h-0 flex-1 overflow-hidden pb-0 md:pb-safe landscape:pb-safe"
         >
           <cap-router-outlet platform="auto" swipe-gesture="auto">
             <NuxtPage v-slot="{ Component, route: pageRoute }">
