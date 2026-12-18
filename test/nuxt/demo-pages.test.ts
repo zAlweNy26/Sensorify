@@ -53,7 +53,7 @@ describe('demo mode', () => {
     [
       '/sound',
       SoundPage,
-      ['Preview', 'dB', 'Pa'],
+      ['Preview', 'dB', 'dBFS'],
     ],
     [
       '/missing',

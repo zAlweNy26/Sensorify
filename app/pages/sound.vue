@@ -9,7 +9,7 @@ definePageMeta({ titleKey: 'sound.title', parent: '/' })
 const WINDOW_MS = 10_000
 const DEMO_INTERVAL_MS = 250
 
-const { t, n, locale } = useI18n()
+const { t, locale } = useI18n()
 const { demo } = usePreferences()
 
 const latest = ref<SoundLevel | null>(null)
@@ -49,14 +49,15 @@ const microphoneIssue = computed(() => {
 
 const noiseValue = computed(() => formatFixed(latest.value?.decibels, locale.value, 1))
 
-const amplitudeValue = computed(() =>
-  latest.value
-    ? n(Math.round(latest.value.amplitude), { key: 'number' })
-    : '—',
-)
+const amplitudeValue = computed(() => {
+  const amplitude = latest.value?.amplitude
+  if (!amplitude || amplitude <= 0)
+    return '—'
+  return formatFixed(20 * Math.log10(amplitude / 32767), locale.value, 1)
+})
 
 const noiseText = computed(() => `${t('sound.noise')} = ${noiseValue.value} dB`)
-const amplitudeText = computed(() => `${t('sound.amplitude')} = ${amplitudeValue.value} Pa`)
+const amplitudeText = computed(() => `${t('sound.amplitude')} = ${amplitudeValue.value} dBFS`)
 
 const statusLiveText = computed(() => {
   if (status.value === 'ready')
@@ -93,7 +94,7 @@ function shareReading(): ShareReading {
     rows: [
       {
         label: t('sound.amplitude'),
-        value: `${amplitudeValue.value} Pa`,
+        value: `${amplitudeValue.value} dBFS`,
       },
     ],
     chart: { samples: samples.value, series: 1 },

@@ -4,7 +4,7 @@
   },
   "nav": {
     "home": "Home",
-    "missing": "Missing",
+    "missing": "Unavailable",
     "settings": "Settings",
     "primary": "Primary navigation",
     "skip": "Skip to content"
@@ -41,7 +41,7 @@
     "tapToMeasure": "Tap to measure",
     "amplitude": "Amplitude",
     "noise": "Noise",
-    "info": "What is it ? The sound level meter is a sound pressure level meter, that is the amplitude of the pressure wave, or sound wave. Unlike what one might think, the sound level meter shows negative values for that acoustic pressure that the human ear is unable to hear.",
+    "info": "The sound meter shows a relative level in decibels (dB), not a calibrated measurement. It compares the loudest microphone sample with a fixed reference, so 0 dB is a reference point, not silence, and negative values are normal for quiet sounds.",
     "permissionDenied": "Permission denied",
     "permissionHint": "Allow microphone access, then try again.",
     "unsupported": "Microphone unavailable",
@@ -73,7 +73,7 @@
     "timeoutHint": "A position could not be determined in time. Try again.",
     "unavailable": "Location unavailable",
     "unavailableHint": "This device or browser cannot provide your location right now.",
-    "errorHint": "Could not read your location. Try again.",
+    "errorHint": "Couldn't read your location. Try again.",
     "mapTitle": "Map preview",
     "mapUnavailable": "Map preview unavailable",
     "mapDataFrom": "Data from"
@@ -138,7 +138,7 @@
     "availableCount": "{available} of {total} available",
     "unavailableCount": "Unavailable on this device: {count}",
     "noSensors": "No sensors reported",
-    "noSensorsHint": "This device or browser doesn't expose sensor data. Try the app on a phone.",
+    "noSensorsHint": "This device or browser doesn't report sensor data. Try Sensorify on a phone.",
     "allGroups": "All",
     "groupFilter": "Filter by group"
   },
@@ -263,7 +263,7 @@
     "waiting": "Waiting for data",
     "live": "Live",
     "paused": "Paused",
-    "unavailable": "Sensor not available",
+    "unavailable": "Unavailable",
     "unavailableHint": "This device doesn't report this sensor.",
     "preview": "Preview data",
     "chartAria": "Line chart over time for {series}",
@@ -441,7 +441,7 @@
     "description": "These sensors are part of the catalog but this device doesn't report them. Availability depends on the hardware and the {platform} build.",
     "platformAndroid": "Android",
     "platformIos": "iOS",
-    "platformWeb": "current",
+    "platformWeb": "Web",
     "allAvailable": "All sensors available",
     "allAvailableHint": "Every sensor in the catalog is available on this device."
   },

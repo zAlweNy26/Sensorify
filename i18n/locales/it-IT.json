@@ -4,7 +4,7 @@
   },
   "nav": {
     "home": "Home",
-    "missing": "Mancanti",
+    "missing": "Non disponibili",
     "settings": "Impostazioni",
     "primary": "Navigazione principale",
     "skip": "Vai al contenuto"
@@ -41,7 +41,7 @@
     "tapToMeasure": "Tocca per misurare",
     "amplitude": "Ampiezza",
     "noise": "Rumore",
-    "info": "Di cosa si tratta? Il fonometro è un misuratore del livello di pressione sonora, ovvero l'ampiezza dell'onda di pressione, o onda sonora. Contrariamente a quanto si potrebbe pensare, il fonometro mostra valori negativi per quella pressione acustica che l'orecchio umano non è in grado di udire.",
+    "info": "Il fonometro mostra un livello relativo in decibel (dB), non una misura calibrata. Confronta il campione più forte del microfono con un riferimento fisso, quindi 0 dB è un punto di riferimento e non silenzio, e i valori negativi sono normali per i suoni deboli.",
     "permissionDenied": "Permesso negato",
     "permissionHint": "Consenti l'accesso al microfono e riprova.",
     "unsupported": "Microfono non disponibile",
@@ -138,7 +138,7 @@
     "availableCount": "{available} di {total} disponibili",
     "unavailableCount": "Non disponibili su questo dispositivo: {count}",
     "noSensors": "Nessun sensore rilevato",
-    "noSensorsHint": "Questo dispositivo o browser non espone i dati dei sensori. Prova l'app su uno smartphone.",
+    "noSensorsHint": "Questo dispositivo o browser non segnala dati dei sensori. Prova Sensorify su uno smartphone.",
     "allGroups": "Tutti",
     "groupFilter": "Filtra per gruppo"
   },
@@ -263,7 +263,7 @@
     "waiting": "In attesa di dati",
     "live": "Attivo",
     "paused": "In pausa",
-    "unavailable": "Sensore non disponibile",
+    "unavailable": "Non disponibile",
     "unavailableHint": "Questo dispositivo non segnala questo sensore.",
     "preview": "Dati di anteprima",
     "chartAria": "Grafico nel tempo per {series}",
@@ -441,7 +441,7 @@
     "description": "Questi sensori fanno parte del catalogo ma il dispositivo non li segnala. La disponibilità dipende dall'hardware e dalla build {platform}.",
     "platformAndroid": "Android",
     "platformIos": "iOS",
-    "platformWeb": "corrente",
+    "platformWeb": "Web",
     "allAvailable": "Tutti i sensori disponibili",
     "allAvailableHint": "Ogni sensore del catalogo è disponibile su questo dispositivo."
   },

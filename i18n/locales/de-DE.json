@@ -4,7 +4,7 @@
   },
   "nav": {
     "home": "Start",
-    "missing": "Fehlend",
+    "missing": "Nicht verfügbar",
     "settings": "Einstellungen",
     "primary": "Hauptnavigation",
     "skip": "Zum Inhalt springen"
@@ -41,7 +41,7 @@
     "tapToMeasure": "Zum Messen tippen",
     "amplitude": "Amplitude",
     "noise": "Geräusch",
-    "info": "Was ist das? Der Schallpegelmesser ist ein Messgerät für den Schalldruckpegel, also die Amplitude der Druckwelle bzw. Schallwelle. Anders als man vielleicht denkt, zeigt der Schallpegelmesser negative Werte für den Schalldruck an, den das menschliche Ohr nicht hören kann.",
+    "info": "Der Schallpegelmesser zeigt einen relativen Pegel in Dezibel (dB), keine kalibrierte Messung. Er vergleicht die lauteste Mikrofonprobe mit einem festen Bezugswert, daher ist 0 dB ein Bezugspunkt und keine Stille, und negative Werte sind bei leisen Geräuschen normal.",
     "permissionDenied": "Berechtigung verweigert",
     "permissionHint": "Erlaube den Zugriff auf das Mikrofon und versuche es erneut.",
     "unsupported": "Mikrofon nicht verfügbar",
@@ -138,7 +138,7 @@
     "availableCount": "{available} von {total} verfügbar",
     "unavailableCount": "Auf diesem Gerät nicht verfügbar: {count}",
     "noSensors": "Keine Sensoren gemeldet",
-    "noSensorsHint": "Dieses Gerät oder dieser Browser stellt keine Sensordaten bereit. Probiere die App auf einem Smartphone aus.",
+    "noSensorsHint": "Dieses Gerät oder dieser Browser meldet keine Sensordaten. Probiere Sensorify auf einem Smartphone aus.",
     "allGroups": "Alle",
     "groupFilter": "Nach Gruppe filtern"
   },
@@ -263,7 +263,7 @@
     "waiting": "Warten auf Daten",
     "live": "Live",
     "paused": "Pausiert",
-    "unavailable": "Sensor nicht verfügbar",
+    "unavailable": "Nicht verfügbar",
     "unavailableHint": "Dieses Gerät meldet diesen Sensor nicht.",
     "preview": "Vorschaudaten",
     "chartAria": "Zeitdiagramm für {series}",
@@ -441,7 +441,7 @@
     "description": "Diese Sensoren sind Teil des Katalogs, werden von diesem Gerät aber nicht gemeldet. Die Verfügbarkeit hängt von der Hardware und der Version für {platform} ab.",
     "platformAndroid": "Android",
     "platformIos": "iOS",
-    "platformWeb": "dieses Gerät",
+    "platformWeb": "Web",
     "allAvailable": "Alle Sensoren verfügbar",
     "allAvailableHint": "Alle Sensoren des Katalogs sind auf diesem Gerät verfügbar."
   },

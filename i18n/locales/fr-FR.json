@@ -4,7 +4,7 @@
   },
   "nav": {
     "home": "Accueil",
-    "missing": "Manquants",
+    "missing": "Indisponibles",
     "settings": "Réglages",
     "primary": "Navigation principale",
     "skip": "Aller au contenu"
@@ -41,7 +41,7 @@
     "tapToMeasure": "Touchez pour mesurer",
     "amplitude": "Amplitude",
     "noise": "Bruit",
-    "info": "Qu'est-ce que c'est ? Le sonomètre est un mesureur de niveau de pression acoustique, c'est-à-dire l'amplitude de l'onde de pression, ou onde sonore. Contrairement à ce que l'on pourrait penser, le sonomètre affiche des valeurs négatives pour cette pression acoustique que l'oreille humaine est incapable d'entendre.",
+    "info": "Le sonomètre affiche un niveau relatif en décibels (dB), et non une mesure étalonnée. Il compare l’échantillon le plus fort du microphone à une référence fixe : 0 dB est donc un point de référence et non le silence, et les valeurs négatives sont normales pour les sons faibles.",
     "permissionDenied": "Autorisation refusée",
     "permissionHint": "Autorisez l'accès au microphone, puis réessayez.",
     "unsupported": "Microphone indisponible",
@@ -138,7 +138,7 @@
     "availableCount": "{available} sur {total} disponibles",
     "unavailableCount": "Indisponibles sur cet appareil : {count}",
     "noSensors": "Aucun capteur détecté",
-    "noSensorsHint": "Cet appareil ou navigateur n'expose pas les données des capteurs. Essayez l'application sur un téléphone.",
+    "noSensorsHint": "Cet appareil ou navigateur ne signale pas de données de capteurs. Essayez Sensorify sur un téléphone.",
     "allGroups": "Tous",
     "groupFilter": "Filtrer par groupe"
   },
@@ -263,7 +263,7 @@
     "waiting": "En attente de données",
     "live": "En direct",
     "paused": "En pause",
-    "unavailable": "Capteur indisponible",
+    "unavailable": "Indisponible",
     "unavailableHint": "Cet appareil ne signale pas ce capteur.",
     "preview": "Données de prévisualisation",
     "chartAria": "Graphique temporel de {series}",
@@ -441,7 +441,7 @@
     "description": "Ces capteurs font partie du catalogue mais l'appareil ne les signale pas. La disponibilité dépend du matériel et de la version {platform}.",
     "platformAndroid": "d'Android",
     "platformIos": "d'iOS",
-    "platformWeb": "actuelle",
+    "platformWeb": "Web",
     "allAvailable": "Tous les capteurs disponibles",
     "allAvailableHint": "Tous les capteurs du catalogue sont disponibles sur cet appareil."
   },

@@ -4,7 +4,7 @@
   },
   "nav": {
     "home": "Inicio",
-    "missing": "Faltantes",
+    "missing": "No disponibles",
     "settings": "Ajustes",
     "primary": "Navegación principal",
     "skip": "Saltar al contenido"
@@ -41,7 +41,7 @@
     "tapToMeasure": "Toca para medir",
     "amplitude": "Amplitud",
     "noise": "Ruido",
-    "info": "¿Qué es? El sonómetro es un medidor del nivel de presión sonora, es decir, la amplitud de la onda de presión o onda sonora. A diferencia de lo que se podría pensar, el sonómetro muestra valores negativos para aquella presión acústica que el oído humano no es capaz de oír.",
+    "info": "El sonómetro muestra un nivel relativo en decibelios (dB), no una medición calibrada. Compara la muestra más fuerte del micrófono con una referencia fija, así que 0 dB es un punto de referencia y no silencio, y los valores negativos son normales en sonidos suaves.",
     "permissionDenied": "Permiso denegado",
     "permissionHint": "Permite el acceso al micrófono y vuelve a intentarlo.",
     "unsupported": "Micrófono no disponible",
@@ -138,7 +138,7 @@
     "availableCount": "{available} de {total} disponibles",
     "unavailableCount": "No disponibles en este dispositivo: {count}",
     "noSensors": "No se detectaron sensores",
-    "noSensorsHint": "Este dispositivo o navegador no expone datos de sensores. Prueba la app en un teléfono.",
+    "noSensorsHint": "Este dispositivo o navegador no informa de datos de sensores. Prueba Sensorify en un teléfono.",
     "allGroups": "Todos",
     "groupFilter": "Filtrar por grupo"
   },
@@ -263,7 +263,7 @@
     "waiting": "Esperando datos",
     "live": "En vivo",
     "paused": "En pausa",
-    "unavailable": "Sensor no disponible",
+    "unavailable": "No disponible",
     "unavailableHint": "Este dispositivo no informa de este sensor.",
     "preview": "Datos de vista previa",
     "chartAria": "Gráfico temporal de {series}",
@@ -441,7 +441,7 @@
     "description": "Estos sensores forman parte del catálogo, pero el dispositivo no los informa. La disponibilidad depende del hardware y de la compilación de {platform}.",
     "platformAndroid": "Android",
     "platformIos": "iOS",
-    "platformWeb": "este dispositivo",
+    "platformWeb": "Web",
     "allAvailable": "Todos los sensores disponibles",
     "allAvailableHint": "Todos los sensores del catálogo están disponibles en este dispositivo."
   },
