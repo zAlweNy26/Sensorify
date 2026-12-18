@@ -15,7 +15,8 @@ const items = computed(() => tabs.value.map(tab => ({
     :items="items"
     variant="link"
     :ui="{
-      root: 'w-full [&>div]:w-full',
+      // reka-ui wraps the list in an unstyled div with no `ui` slot; `*:` sizes it.
+      root: 'w-full *:w-full',
       list: 'grid h-16 w-full grid-cols-3',
       item: 'h-full py-0',
       link: 'h-full w-full flex-col justify-center gap-0.5 px-0 py-0 text-sm font-medium',

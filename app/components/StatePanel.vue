@@ -27,7 +27,7 @@ const toneClass = {
     :title="title"
     :description="description"
     :ui="{
-      root: 'gap-2 px-6 py-10 sm:px-6 sm:py-10 lg:px-6 lg:py-10',
+      root: 'gap-2 px-6 py-10',
       header: 'max-w-none gap-2',
       title: 'text-base font-medium text-highlighted',
       description: 'max-w-sm text-base leading-relaxed text-muted',

@@ -67,7 +67,7 @@ components:
     backgroundColor: "{colors.paper-bg}"
     textColor: "{colors.ink-dark-muted}"
     rounded: "{rounded.md}"
-    size: "36px"
+    size: "44px"
   icon-button-hover:
     backgroundColor: "{colors.paper-surface}"
   segment-active:
@@ -132,8 +132,8 @@ back for charging and warnings.
 
 ### Secondary
 
-- **Ember Amber** (oklch(0.84 0.16 85)): charging, warnings, and the demo badge
-  only. Never a general accent or chartline default.
+- **Ember Amber** (oklch(0.84 0.16 85)): charging, warnings, and the demo badge.
+  Never a general accent. Amber may also mark a chart series (see Instrument chart).
 
 ### Neutral
 
@@ -223,8 +223,8 @@ tonal step. Never a shadow, never a thick colored stripe.
 ## 5. Components
 
 Every interactive element has default, hover, focus-visible, active, and
-disabled/loading states where meaningful. Touch targets are 36px minimum for
-icon controls and 46–64px for rows and tabs.
+disabled/loading states where meaningful. Icon buttons have a 44px touch target on
+mobile; rows and tabs are 46–64px.
 
 ### Nuxt UI First
 
@@ -241,7 +241,7 @@ legend/readout content.
 ### Buttons
 
 - **Shape:** 8px radius (`rounded-lg`).
-- **Icon button:** 36×36px, hairline border, muted icon; hover fills
+- **Icon button:** 44×44px (the mobile touch target), hairline border, muted icon; hover fills
   `bg-elevated` and lifts text to default.
 - **Primary action:** solid green (`bg-primary`) with inverted text; 36–40px
   height, 12px horizontal padding.
@@ -286,7 +286,8 @@ legend/readout content.
 - **Shape:** 12px radius panel on `bg-elevated`, hairline border.
 - **Plot:** SVG via `UChart` (TanStack Charts), 168px tall; 4 horizontal value
   ticks, 3 time ticks.
-- **Series:** colors `--app-chart-1..4` with distinct dash patterns (solid,
+- **Series:** colors `--app-chart-1..4` (green, amber, purple, blue; the only
+  place purple and blue appear) with distinct dash patterns (solid,
   dashed, dotted, dash-dot); legend shows a line sample, axis label, and the
   latest value.
 - **Window:** 30s / 2min / 5min segmented control; chart stretches available

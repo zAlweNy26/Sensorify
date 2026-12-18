@@ -2,6 +2,12 @@
 @import 'tailwindcss-safe-area';
 @import '@nuxt/ui';
 
+@custom-variant landscape {
+  @media (orientation: landscape) {
+    @slot;
+  }
+}
+
 @theme static {
   --breakpoint-xs: 30rem;
 
@@ -46,7 +52,7 @@
   --ui-border-accented: oklch(0.84 0.008 155);
   --ui-border-inverted: oklch(0.2 0.014 157);
 
-  --ui-radius: 0.625rem;
+  --ui-radius: 0.375rem;
   --ui-container: 42rem;
 
   --app-chart-1: oklch(0.505 0.14 151);

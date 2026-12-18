@@ -103,7 +103,7 @@ const sections = computed<PolicySection[]>(() => [
         {{ section.body }}
       </p>
       <p v-if="section.email" class="mt-1.5 text-base leading-relaxed text-muted">
-        <a :href="`mailto:${section.email}`" class="break-all text-primary underline">{{ section.email }}</a>
+        <ULink :href="`mailto:${section.email}`" class="break-all text-primary underline">{{ section.email }}</ULink>
       </p>
     </section>
   </div>

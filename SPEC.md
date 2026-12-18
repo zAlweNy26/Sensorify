@@ -186,13 +186,13 @@ Compared with the project's `AGENTS.md` Conventions section and the current repo
 
 | # | Item | Owner's answer | Current state | Default pick (open) |
 |---|---|---|---|---|
-| 1 | File size | split past 400 lines | `AGENTS.md` now says: split past 400 lines (800 max dropped on 2026-12-18) | Done. Owner to confirm the 800 max is gone |
+| 1 | File size | split past 400 lines | `AGENTS.md` now says: split past 400 lines (800 max dropped on 2026-12-18) | decided (owner, 2026-12-18): option b, `--ui-radius: 0.375rem`. md is 9px, 1px off DESIGN.md, accepted by the owner |
 | 2 | Function size | rule of three, no line limit | `AGENTS.md`: under 50 lines | Keep the 50-line review guide |
-| 3 | Folder root | components/, composables/, types/ at the top | Repo uses `app/components`, `app/composables`, `app/types` (Nuxt 4 default `app/` source folder) | Keep `app/` and treat the owner's list as the sub-folders inside it |
+| 3 | Folder root | components/, composables/, types/ at the top | Repo uses `app/components`, `app/composables`, `app/types` (Nuxt 4 default `app/` source folder) | decided (owner, 2026-12-18): keep the palette and amend `DESIGN.md` to allow amber, purple and blue for chart series. File to amend: `DESIGN.md` |
 | 4 | Test folder | separate `tests/` mirroring `src/` | Repo uses `test/unit` and `test/nuxt` | Keep `test/`; rename only if the owner wants the exact name |
 | 5 | i18n library | not chosen yet | `@nuxtjs/i18n` is already in `package.json` and configured with 5 locales | Use `@nuxtjs/i18n` (already in use) |
 | 6 | State library | No Pinia (owner, 2026-12-18) | Not installed; state in composables and `useState` | Decided (owner, 2026-12-18). Nothing to install |
-| 7 | Tailwind lint plugin | `eslint-plugin-better-tailwindcss` (chosen 2026-12-18, replaces `eslint-plugin-tailwindcss`) | Installed in `package.json` (^4.12.0) and configured in `eslint.config.mjs` (checked 2026-12-18) | Done: decided (owner, 2026-12-18) |
+| 7 | Tailwind lint plugin | `eslint-plugin-better-tailwindcss` (chosen 2026-12-18, replaces `eslint-plugin-tailwindcss`) | Installed in `package.json` (^4.12.0) and configured in `eslint.config.mjs` (checked 2026-12-18) | decided (owner, 2026-12-18): keep 44px and amend `DESIGN.md` to say the icon-button touch target is 44px on mobile. File to amend: `DESIGN.md` |
 
 ---
 
@@ -210,6 +210,35 @@ Compared with the project's `AGENTS.md` Conventions section and the current repo
 |---|---|---|---|
 | Dependency audit in CI | A. Add `bun audit` or GitHub Dependabot (low effort, may flag noise). B. None. | B (none for now) | decided (owner, 2026-12-18). Revisit later |
 | Secret scanning | A. GitHub secret scanning on (free for public repos, check plan). B. None. | B (none for now) | decided (owner, 2026-12-18). Revisit later |
+
+---
+
+## Design fixes (owner approved, 2026-12-18)
+
+Source: the Nuxt UI drift audit, `/home/dany/OpenBot/Shared/sensorify-nuxt-ui-audit.md` (read only, 2026-12-18). The owner approved all 11 findings and their fixes as written in the audit. Approval does not mean applied: no fix is in the repo yet. Each item is done only when the repo shows the change.
+
+**Figma:** items 1, 4, 5 and 11 are confirmed in the official Nuxt UI v4 kit (Nuxt defaults, not Sensorify's own tokens). Items 2, 3, 6, 7, 9 and 10 cannot be checked in Figma (code-only or not in the kit).
+
+**Decided by the owner (2026-12-18):** items 1 (option b), 3, 7, 9 and 10 as set out in the table. **Still open:** item 8's per-role radii (owner to decide). Spec Builder applies items 1, 3, 7, 8 and 9 next; none is applied in the repo yet.
+
+| # | Finding | Where (repo, checked 2026-12-18) | Smallest fix (audit text) | Figma | Status |
+|---|---|---|---|---|---|
+| 1 | High: corner radius about 1.7x DESIGN.md | `app/assets/main.css:49` (`--ui-radius: 0.625rem`) | (a) Exact match: in `@theme static` add `--radius-sm: 6px; --radius-md: 8px; --radius-lg: 12px;`. (b) Shorter: `--ui-radius: 0.375rem` (md is then 9px, 1px off the spec) | Confirmed | decided (owner, 2026-12-18): option b, `--ui-radius: 0.375rem`. md is 9px, 1px off DESIGN.md, accepted by the owner |
+| 2 | High: `landscape:` variant does nothing | `app/components/SideNav.vue:14`, `app/components/BottomTabs.vue:24`, `app/app.vue:48`, `app/app.vue:53` | Add to `app/assets/main.css`: `@custom-variant landscape { @media (orientation: landscape) { @slot; } }`. Not verified by a build; confirm on a landscape device or emulator | Not checkable | decided (owner, 2026-12-18) |
+| 3 | Medium: chart palette conflicts with DESIGN.md | `app/components/SensorChart.vue:18`, `app/assets/main.css:52-55` | Map series to neutral or green tones, or keep the palette and amend DESIGN.md | Not in kit | decided (owner, 2026-12-18): keep the palette and amend `DESIGN.md` to allow amber, purple and blue for chart series. File to amend: `DESIGN.md` |
+| 4 | Medium: `PageSection` used outside its purpose | `app/components/PageSection.vue:11-27` | Replace with a plain `<section>` and `<h2>` carrying the same classes. The rendered output stays the same | Confirmed | decided (owner, 2026-12-18) |
+| 5 | Low: raw anchors where `ULink` exists | `app/components/LocationMap.vue:162, 169, 176`; `app/pages/privacy.vue:106`; `app/pages/settings.vue:160`. Keep raw: `app/app.vue:36` (skip link) | Swap to `<ULink>`, keeping `href`, `target`, and `rel` | Confirmed | decided (owner, 2026-12-18) |
+| 6 | Low: arbitrary variant not in the allowed list | `app/components/BottomTabs.vue:18` (`[&>div]:w-full`) | Test removing `[&>div]:w-full`, or move the rule to a named slot class if the child width is needed | Not in kit | decided (owner, 2026-12-18) |
+| 7 | Low: icon-button 44px, DESIGN.md says 36px | `app/components/ShareButton.vue:64`, `app/components/SensorDetail.vue:279` (`size-11`) | Keep 44px and amend DESIGN.md to say so, or change the code to 36px | Not measured | decided (owner, 2026-12-18): keep 44px and amend `DESIGN.md` to say the icon-button touch target is 44px on mobile. File to amend: `DESIGN.md` |
+| 8 | Low: radius mixing for the same role | `rounded-lg`: `app/pages/index.vue:188`, `app/components/LocationMap.vue:130`, `app/components/SensorGrid.vue:64`. `rounded-xl`: `app/pages/battery.vue:176`, `app/components/SensorChart.vue:174`, `app/components/SettingTabs.vue:29`, `app/components/SideNav.vue:23` | Pick one radius per role in DESIGN.md, then align. Depends on item 1 | Depends on 1 | radius choice decided (item 1). Per-role radii: open, owner to decide |
+| 9 | Low: no-op border class | `app/components/StatusTile.vue:17` (`border-muted`, no width) | Add `border` or remove `border-muted` | Not in kit | decided (owner, 2026-12-18): remove `border-muted` (no visible change) |
+| 10 | Nit: redundant responsive classes | `app/components/StatePanel.vue:30` | Keep `px-6 py-10` only. Visible change: the owner accepted an 8px panel padding change on the GPS and Sound state panels | Not in kit | decided (owner, 2026-12-18): accepted 8px panel padding change (owner, 2026-12-18) |
+| 11 | Informational: raw `<table>` | `app/components/SensorDetail.vue:301` (stats table) | Keep the raw table. Not a drift | Confirmed | decided (owner, 2026-12-18) |
+
+**Notes:**
+- Item 1: the kit's default base is 4px. DESIGN.md's 6/8/12 is not a kit value, so option (a) is the only exact match to DESIGN.md. The owner chose option (b) and accepts the 1px difference on md.
+- Item 2 is not verified by a build. The owner should confirm on a landscape device or emulator.
+- The audit's line numbers for item 5 were off by two in three places. The repo numbers above were checked, not copied.
 
 ---
 

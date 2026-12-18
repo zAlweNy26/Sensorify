@@ -155,7 +155,7 @@ function setTheme(preference: string) {
           <span class="text-default">{{ t('settings.version') }}</span>
           <span class="font-mono text-sm text-muted tabular-nums">{{ version }}</span>
         </div>
-        <a
+        <ULink
           :href="reviewUrl"
           target="_blank"
           rel="noopener noreferrer"
@@ -163,7 +163,7 @@ function setTheme(preference: string) {
         >
           <span>{{ t('settings.review') }}</span>
           <UIcon name="i-ph-arrow-square-out" class="size-4 text-dimmed" />
-        </a>
+        </ULink>
         <NuxtLink
           to="/privacy"
           class="flex min-h-12 items-center justify-between border-b border-muted text-base text-default transition-colors last:border-b-0 hover:bg-elevated"

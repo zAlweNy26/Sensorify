@@ -157,26 +157,14 @@ onBeforeUnmount(() => {
       v-if="!mapError && mapReady"
       class="absolute right-1 bottom-1 z-10 rounded bg-elevated/90 px-1.5 py-0.5 text-xs text-muted"
     >
-      <a
-        href="https://openfreemap.org"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="underline decoration-dotted underline-offset-2 hover:text-primary"
-      >OpenFreeMap</a>
-      <span> © </span>
-      <a
-        href="https://openmaptiles.org"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="underline decoration-dotted underline-offset-2 hover:text-primary"
-      >OpenMapTiles</a>
-      <span> {{ t('gps.mapDataFrom') }} </span>
-      <a
+      <ULink
         href="https://www.openstreetmap.org/copyright"
         target="_blank"
         rel="noopener noreferrer"
         class="underline decoration-dotted underline-offset-2 hover:text-primary"
-      >OpenStreetMap</a>
+      >
+        © OpenStreetMap
+      </ULink>
     </div>
   </div>
 </template>

@@ -155,7 +155,7 @@ describe('nuxt ui migration smoke', () => {
     expect(wrapper.find('a[href="/credits"]').exists()).toBe(false)
   })
 
-  it('renders sections through UPageSection', async () => {
+  it('renders sections as a plain section with an h2 header', async () => {
     const wrapper = await mountSuspended(PageSection, {
       props: { title: 'Sensors', aside: '23 available' },
       slots: { default: '<p>Body content</p>' },
@@ -165,6 +165,23 @@ describe('nuxt ui migration smoke', () => {
     expect(wrapper.find('h2').text()).toBe('Sensors')
     expect(wrapper.text()).toContain('23 available')
     expect(wrapper.text()).toContain('Body content')
+  })
+
+  it('renders only the body when a section has no title or aside', async () => {
+    const wrapper = await mountSuspended(PageSection, {
+      slots: { default: '<p>Body content</p>' },
+    })
+
+    expect(wrapper.find('section').element.children).toHaveLength(1)
+    expect(wrapper.find('section > p').text()).toBe('Body content')
+  })
+
+  it('opens the store review link in a new tab', async () => {
+    const wrapper = await mountSuspended(Settings, { route: '/settings' })
+    const review = wrapper.find('a[href^="https://play.google.com/"]')
+
+    expect(review.attributes('target')).toBe('_blank')
+    expect(review.attributes('rel')).toBe('noopener noreferrer')
   })
 
   it('renders sensor series through UChart', async () => {
