@@ -1,4 +1,4 @@
-package it.alwe.apps.sensorify;
+package it.alwe.sensorify;
 
 import android.os.Bundle;
 import androidx.activity.EdgeToEdge;

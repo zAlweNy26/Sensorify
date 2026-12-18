@@ -71,13 +71,9 @@ const live = computed(() => {
       label: t('gps.live'),
     }
   }
-  if (status.value === 'waiting') {
-    return {
-      icon: 'i-ph-spinner-gap',
-      class: 'text-app-warn',
-      label: t('gps.waiting'),
-    }
-  }
+  // An approximate position (status waiting) shows no badge until the precise fix.
+  if (status.value === 'waiting')
+    return null
   return {
     icon: 'i-ph-warning-circle',
     class: 'text-app-danger',
@@ -111,9 +107,9 @@ function shareReading(): ShareReading {
 <template>
   <div class="flex w-full flex-col gap-5">
     <span class="sr-only" role="status" aria-live="polite">
-      {{ status === 'ready' || status === 'waiting' ? live.label : '' }}
+      {{ status === 'ready' ? t('gps.live') : '' }}
     </span>
-    <div v-if="status === 'loading'" class="space-y-2">
+    <div v-if="status === 'loading' || (!coords && !issue)" class="space-y-2">
       <USkeleton class="h-44 w-full rounded-lg" />
       <USkeleton class="h-5 w-2/3" />
       <USkeleton class="h-24 w-full" />
@@ -125,18 +121,11 @@ function shareReading(): ShareReading {
       @retry="start"
     />
 
-    <StatePanel
-      v-else-if="!coords"
-      icon="i-ph-crosshair"
-      :title="t('gps.waiting')"
-      :description="t('gps.waitingHint')"
-    />
-
-    <template v-else>
+    <template v-else-if="coords">
       <PageSection :title="t('gps.mapTitle')">
         <template #aside>
           <div class="flex items-center gap-2">
-            <UBadge :icon="live.icon" :class="live.class">
+            <UBadge v-if="live" :icon="live.icon" :class="live.class">
               {{ live.label }}
             </UBadge>
             <ShareButton :title="t('gps.title')" :reading="shareReading" />

@@ -92,6 +92,7 @@ export default defineNuxtConfig({
   icon: {
     // Icons ship with the app: it has to work offline and never call the Iconify API.
     provider: 'none',
+    fallbackToApi: false,
     clientBundle: {
       scan: {
         globInclude: ['app/**/*.{vue,ts}'],

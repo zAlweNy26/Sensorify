@@ -131,6 +131,31 @@ function mockDeviceLifecycle() {
   sensorsMock.getAvailableSensors.mockResolvedValue({ sensors: [] })
 }
 
+type WatchCallback = (position: ReturnType<typeof makePosition> | null, error?: unknown) => void
+
+const QUICK_POSITION_OPTIONS = { enableHighAccuracy: false, maximumAge: 300000, timeout: 3000 }
+
+function captureWatch() {
+  const watch: { callback?: WatchCallback } = {}
+  geolocationMock.watchPosition.mockImplementation(async (_options: unknown, callback: WatchCallback) => {
+    watch.callback = callback
+    return 'watch-1'
+  })
+  return watch
+}
+
+function deferred<T>() {
+  let resolve!: (value: T) => void
+  const promise = new Promise<T>((res) => {
+    resolve = res
+  })
+  return { promise, resolve }
+}
+
+function hasSkeleton(wrapper: { find: (selector: string) => { exists: () => boolean } }) {
+  return wrapper.find('[aria-busy="true"]').exists()
+}
+
 function geolocationGranted() {
   return {
     coarseLocation: 'granted',
@@ -238,11 +263,8 @@ describe('home GPS card', () => {
 
 describe('gps page', () => {
   it('requests permission, watches live position and clears the watch on unmount', async () => {
-    let watchCallback: ((position: ReturnType<typeof makePosition> | null, error?: unknown) => void) | undefined
-    geolocationMock.watchPosition.mockImplementation(async (_options: unknown, callback: NonNullable<typeof watchCallback>) => {
-      watchCallback = callback
-      return 'watch-1'
-    })
+    geolocationMock.getCurrentPosition.mockReturnValue(new Promise(() => {}))
+    const watch = captureWatch()
 
     const wrapper = await mountSuspended(GpsPage, { route: '/gps' })
     await flushPromises()
@@ -254,9 +276,11 @@ describe('gps page', () => {
       { enableHighAccuracy: true, maximumAge: 0, timeout: 10000 },
       expect.any(Function),
     )
-    expect(wrapper.text()).toContain('Waiting for a fix')
+    expect(geolocationMock.getCurrentPosition).toHaveBeenCalledWith(QUICK_POSITION_OPTIONS)
+    expect(hasSkeleton(wrapper)).toBe(true)
+    expect(wrapper.text()).not.toContain('Waiting for a fix')
 
-    watchCallback?.(makePosition())
+    watch.callback?.(makePosition())
     await flushPromises()
 
     expect(wrapper.text()).toContain('41.902800')
@@ -271,6 +295,70 @@ describe('gps page', () => {
     await flushPromises()
 
     expect(geolocationMock.clearWatch).toHaveBeenCalledWith({ id: 'watch-1' })
+  })
+
+  it('shows the quick position without a badge until the live fix arrives', async () => {
+    const watch = captureWatch()
+
+    const wrapper = await mountSuspended(GpsPage, { route: '/gps' })
+    await flushPromises()
+
+    expect(geolocationMock.getCurrentPosition).toHaveBeenCalledWith(QUICK_POSITION_OPTIONS)
+    expect(wrapper.text()).toContain('41.902800')
+    expect(wrapper.text()).not.toContain('Waiting for a fix')
+    expect(wrapper.text()).not.toContain('Live')
+    expect(wrapper.text()).not.toContain('Unavailable')
+
+    watch.callback?.(makePosition({ latitude: 45.4642, longitude: 9.19 }))
+    await flushPromises()
+
+    expect(wrapper.text()).toContain('45.464200')
+    expect(wrapper.text()).toContain('Live')
+
+    wrapper.unmount()
+  })
+
+  it('keeps the live fix when the quick position arrives later', async () => {
+    const quick = deferred<ReturnType<typeof makePosition>>()
+    geolocationMock.getCurrentPosition.mockReturnValue(quick.promise)
+    const watch = captureWatch()
+
+    const wrapper = await mountSuspended(GpsPage, { route: '/gps' })
+    await flushPromises()
+
+    watch.callback?.(makePosition({ latitude: 45.4642, longitude: 9.19 }))
+    await flushPromises()
+    quick.resolve(makePosition())
+    await flushPromises()
+
+    expect(geolocationMock.getCurrentPosition).toHaveBeenCalledWith(QUICK_POSITION_OPTIONS)
+    expect(wrapper.text()).toContain('45.464200')
+    expect(wrapper.text()).not.toContain('41.902800')
+    expect(wrapper.text()).toContain('Live')
+
+    wrapper.unmount()
+  })
+
+  it('keeps the skeleton when the quick position fails and shows the later live fix', async () => {
+    geolocationMock.getCurrentPosition.mockRejectedValue({ code: 'OS-PLUG-GLOC-0010' })
+    const watch = captureWatch()
+
+    const wrapper = await mountSuspended(GpsPage, { route: '/gps' })
+    await flushPromises()
+
+    expect(geolocationMock.getCurrentPosition).toHaveBeenCalledWith(QUICK_POSITION_OPTIONS)
+    expect(hasSkeleton(wrapper)).toBe(true)
+    expect(wrapper.text()).not.toContain('Location request timed out')
+    expect(wrapper.text()).not.toContain('Waiting for a fix')
+    expect(wrapper.findAll('button').some(button => button.text().includes('Retry'))).toBe(false)
+
+    watch.callback?.(makePosition())
+    await flushPromises()
+
+    expect(wrapper.text()).toContain('41.902800')
+    expect(wrapper.text()).toContain('Live')
+
+    wrapper.unmount()
   })
 
   it('skips requestPermissions on web and handles browser permission denial', async () => {

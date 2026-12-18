@@ -8,7 +8,7 @@ def androidxJunitVersion = rootProject.ext.androidxJunitVersion
 def androidxEspressoCoreVersion = rootProject.ext.androidxEspressoCoreVersion
 
 android {
-    namespace "it.alwe.apps.sensorify"
+    namespace "it.alwe.sensorify"
     compileSdk rootProject.ext.compileSdkVersion
     defaultConfig {
         applicationId "it.alwe.sensorify"

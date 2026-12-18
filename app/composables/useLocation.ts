@@ -22,6 +22,13 @@ const POSITION_OPTIONS: PositionOptions = {
   maximumAge: 0,
 }
 
+// A cached or Wi-Fi/cell position, shown until the precise watch delivers.
+const QUICK_POSITION_OPTIONS: PositionOptions = {
+  enableHighAccuracy: false,
+  timeout: 3000,
+  maximumAge: 300000,
+}
+
 function isGranted(permission: PermissionStatus | null | undefined): boolean {
   return permission?.location === 'granted' || permission?.coarseLocation === 'granted'
 }
@@ -78,6 +85,20 @@ export function useLocation(options: UseLocationOptions = {}) {
       : kind === 'services-disabled'
         ? 'disabled'
         : 'error'
+  }
+
+  async function showQuickPosition(isCurrent: () => boolean) {
+    try {
+      const quick = await Geolocation.getCurrentPosition(QUICK_POSITION_OPTIONS)
+      if (!isCurrent() || status.value !== 'waiting')
+        return
+
+      position.value = quick
+      now.value = Date.now()
+    }
+    catch {
+      // The watch reports location errors.
+    }
   }
 
   async function start() {
@@ -177,6 +198,7 @@ export function useLocation(options: UseLocationOptions = {}) {
 
     status.value = 'waiting'
     startTicking()
+    void showQuickPosition(isCurrent)
 
     let failed = false
     try {
