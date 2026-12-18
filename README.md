@@ -1,17 +1,35 @@
-# Sensorify
-### To do list :
-   - Usare la Google Fit API per il Pedometro (prendere passi fatti fino ad adesso)
-   - Permettere la cancellazione degli screenshot fatti
-   - Vedere se si può calcolare velocità basandosi sul Pedometro
-   - Non far ricominciare da capo l'arcprogress quando il valore cambia
-   - Vedere perchè Fonometro e Battito cardiaco non fanno premere tasti se non concedo i loro permessi
-   
-## Other
+# Nuxt Minimal Starter
 
-- If you find bugs, **report them** to _me_ and I will try to solve them !
-- I **accept any kind of suggestions** to _improve_ my projects !
-- If you want and you can help me, or you just want to talk with me, **contact me** ! 
+Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
 
-## Contacts 
-- Discord : **_Alwe#4796_**
-- Developer email : alwe.dev@gmail.com
+## Setup
+
+Make sure to install dependencies:
+
+```bash
+bun install
+```
+
+## Development Server
+
+Start the development server on `http://localhost:3000`:
+
+```bash
+bun run dev
+```
+
+## Production
+
+Build the application for production:
+
+```bash
+bun run build
+```
+
+Locally preview production build:
+
+```bash
+bun run preview
+```
+
+Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.

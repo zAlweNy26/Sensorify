@@ -1,0 +1,537 @@
+{
+  "app": {
+    "name": "Sensorify"
+  },
+  "nav": {
+    "home": "Home",
+    "missing": "Unavailable",
+    "settings": "Settings",
+    "primary": "Primary navigation",
+    "skip": "Skip to content"
+  },
+  "units": {
+    "secShort": "s",
+    "minShort": "min",
+    "hourShort": "h",
+    "steps": "steps"
+  },
+  "common": {
+    "now": "now",
+    "retry": "Retry",
+    "errorTitle": "Something went wrong",
+    "permissionDenied": "Permission denied",
+    "permissionHint": "Allow access to sensor data, then try again.",
+    "unavailable": "Unavailable",
+    "pause": "Pause",
+    "resume": "Resume",
+    "share": "Share",
+    "shareFailed": "Couldn't share this reading. Try again."
+  },
+  "status": {
+    "battery": "Battery",
+    "network": "Network",
+    "storage": "Storage",
+    "gps": "GPS"
+  },
+  "sound": {
+    "title": "Sound meter",
+    "statusReady": "Ready",
+    "statusPermissionNeeded": "Permission needed",
+    "statusUnavailable": "Unavailable",
+    "tapToMeasure": "Tap to measure",
+    "amplitude": "Amplitude",
+    "noise": "Noise",
+    "info": "The sound meter shows a relative level in decibels (dB), not a calibrated measurement. It compares the loudest microphone sample with a fixed reference, so 0 dB is a reference point, not silence, and negative values are normal for quiet sounds.",
+    "permissionDenied": "Permission denied",
+    "permissionHint": "Allow microphone access, then try again.",
+    "unsupported": "Microphone unavailable",
+    "unsupportedHint": "This device or browser does not provide microphone access."
+  },
+  "gps": {
+    "title": "GPS",
+    "statusReady": "Ready",
+    "statusPermissionNeeded": "Permission needed",
+    "statusUnavailable": "Unavailable",
+    "latitude": "Latitude",
+    "longitude": "Longitude",
+    "dms": "DMS",
+    "coordinates": "Coordinates",
+    "readings": "Readings",
+    "accuracy": "Accuracy",
+    "altitude": "Altitude",
+    "altitudeAccuracy": "Altitude accuracy",
+    "speed": "Speed",
+    "lastUpdate": "Last update",
+    "fixAge": "Fix age",
+    "live": "Live",
+    "tapToOpen": "Tap to open",
+    "permissionDenied": "Location permission denied",
+    "permissionHint": "Allow location access for Sensorify in system settings, then try again.",
+    "locationDisabled": "Location services are off",
+    "locationDisabledHint": "Turn on location services in system settings, then try again.",
+    "timeout": "Location request timed out",
+    "timeoutHint": "A position could not be determined in time. Try again.",
+    "unavailable": "Location unavailable",
+    "unavailableHint": "This device or browser cannot provide your location right now.",
+    "errorHint": "Couldn't read your location. Try again.",
+    "mapTitle": "Map preview",
+    "mapUnavailable": "Map preview unavailable",
+    "mapDataFrom": "Data from"
+  },
+  "camera": {
+    "title": "Camera",
+    "count": "{count} camera | {count} cameras",
+    "name": "Camera {number}",
+    "facingLabel": "Facing",
+    "facing": {
+      "back": "Back",
+      "front": "Front",
+      "external": "External",
+      "unknown": "Unknown"
+    },
+    "megapixels": "Megapixels",
+    "megapixelsValue": "{value} MP",
+    "photoResolution": "Max photo resolution",
+    "videoResolution": "Max video resolution",
+    "frameRate": "Max video frame rate",
+    "frameRateValue": "{value} fps",
+    "flash": "Flash",
+    "torch": "Torch",
+    "zoom": "Zoom",
+    "opticalStabilization": "Optical stabilization",
+    "videoStabilization": "Video stabilization",
+    "videoHdr": "HDR video",
+    "physicalCameras": "Physical cameras",
+    "supportedPhotoResolutions": "Supported photo resolutions",
+    "supportedVideoResolutions": "Supported video resolutions",
+    "moreDetails": "Resolutions & details",
+    "features": "Features",
+    "sensor": "Sensor & optics",
+    "sensorPhysicalSize": "Sensor size",
+    "sensorPixelArray": "Pixel array",
+    "sensorActiveArray": "Active array",
+    "sensorOrientation": "Orientation",
+    "sensorFocalLengths": "Focal lengths",
+    "sensorApertures": "Apertures",
+    "sensorMinFocusDistance": "Min focus distance",
+    "sensorHardwareLevel": "Hardware level",
+    "sensorCapabilities": "Capabilities",
+    "hardwareLevel": {
+      "legacy": "Legacy",
+      "limited": "Limited",
+      "full": "Full",
+      "level_3": "Level 3",
+      "external": "External",
+      "unknown": "Unknown"
+    },
+    "capabilities": {
+      "manualSensor": "Manual sensor controls",
+      "raw": "RAW capture",
+      "depth": "Depth output",
+      "highResolution": "High-resolution photo"
+    },
+    "noCameras": "No cameras found",
+    "noCamerasHint": "This device did not report any cameras."
+  },
+  "home": {
+    "sensors": "Sensors",
+    "availableCount": "{available} of {total} available",
+    "unavailableCount": "Unavailable on this device: {count}",
+    "noSensors": "No sensors reported",
+    "noSensorsHint": "This device or browser doesn't report sensor data. Try Sensorify on a phone.",
+    "allGroups": "All",
+    "groupFilter": "Filter by group"
+  },
+  "groups": {
+    "motion": "Motion",
+    "position": "Position",
+    "environment": "Environment",
+    "activity": "Activity",
+    "other": "Other"
+  },
+  "sensors": {
+    "accelerometer": {
+      "title": "Accelerometer",
+      "description": "Acceleration on X, Y, Z, including gravity"
+    },
+    "gyroscope": {
+      "title": "Gyroscope",
+      "description": "Rotation rate around X, Y, Z in rad/s"
+    },
+    "linearAcceleration": {
+      "title": "Linear acceleration",
+      "description": "Acceleration from movement only, gravity removed"
+    },
+    "gravity": {
+      "title": "Gravity",
+      "description": "Gravity vector on X, Y, Z in m/s²"
+    },
+    "rotationVector": {
+      "title": "Rotation vector",
+      "description": "Orientation as a quaternion, fused from gyroscope and magnetometer"
+    },
+    "gameRotationVector": {
+      "title": "Game rotation vector",
+      "description": "Orientation as a quaternion, without magnetic heading"
+    },
+    "geomagneticRotationVector": {
+      "title": "Geomagnetic rotation",
+      "description": "Orientation as a quaternion from magnetic field and accelerometer"
+    },
+    "magnetometer": {
+      "title": "Magnetometer",
+      "description": "Magnetic field strength on X, Y, Z in µT"
+    },
+    "proximity": {
+      "title": "Proximity",
+      "description": "Distance to the nearest object in front of the device"
+    },
+    "absoluteOrientation": {
+      "title": "Absolute orientation",
+      "description": "Orientation relative to Earth's magnetic north and gravity"
+    },
+    "relativeOrientation": {
+      "title": "Relative orientation",
+      "description": "Orientation relative to the device's starting pose"
+    },
+    "ambientLight": {
+      "title": "Ambient light",
+      "description": "Illuminance of surrounding light in lux"
+    },
+    "temperature": {
+      "title": "Temperature",
+      "description": "Ambient temperature in °C"
+    },
+    "pressure": {
+      "title": "Pressure",
+      "description": "Atmospheric pressure in hPa"
+    },
+    "relativeHumidity": {
+      "title": "Humidity",
+      "description": "Relative humidity of the air in %"
+    },
+    "stepCounter": {
+      "title": "Step counter",
+      "description": "Total steps taken since boot"
+    },
+    "stepDetector": {
+      "title": "Step detector",
+      "description": "Fires an event each time a step is detected"
+    },
+    "significantMotion": {
+      "title": "Significant motion",
+      "description": "One-shot trigger when the device starts moving"
+    },
+    "motionDetector": {
+      "title": "Motion detector",
+      "description": "Signals when the device is moving, without counting steps"
+    },
+    "stationaryDetector": {
+      "title": "Stationary detector",
+      "description": "Signals when the device is still"
+    },
+    "heartRate": {
+      "title": "Heart rate",
+      "description": "Heart rate in beats per minute (bpm)"
+    },
+    "heartBeat": {
+      "title": "Heart beat",
+      "description": "Fires an event for each detected heartbeat"
+    },
+    "pose6Dof": {
+      "title": "Pose 6DOF",
+      "description": "Position and orientation in space across six degrees of freedom"
+    }
+  },
+  "sensor": {
+    "title": "Sensor",
+    "value": "Value",
+    "resultant": "Resultant",
+    "window": "Time window",
+    "stats": "Statistics",
+    "min": "Min",
+    "max": "Max",
+    "avg": "Avg",
+    "specs": "Specifications",
+    "vendor": "Vendor",
+    "version": "Version",
+    "power": "Power",
+    "resolution": "Resolution",
+    "range": "Max range",
+    "minDelay": "Min delay",
+    "maxDelay": "Max delay",
+    "waiting": "Waiting for data",
+    "live": "Live",
+    "paused": "Paused",
+    "unavailable": "Unavailable",
+    "unavailableHint": "This device doesn't report this sensor.",
+    "preview": "Preview data",
+    "chartAria": "Line chart over time for {series}",
+    "notFound": "Sensor not found"
+  },
+  "system": {
+    "title": "System",
+    "resources": "Resources",
+    "device": "Device",
+    "software": "Software",
+    "processor": "Processor",
+    "features": "Features",
+    "ram": "Memory",
+    "storage": "Internal storage",
+    "sd": "SD card",
+    "brand": "Brand",
+    "model": "Model",
+    "modelCode": "Model code",
+    "manufacturer": "Manufacturer",
+    "board": "Board",
+    "deviceId": "Device ID",
+    "timezone": "Time zone",
+    "os": "Operating system",
+    "osVersion": "OS version",
+    "sdk": "SDK",
+    "securityPatch": "Security patch",
+    "uiVersion": "UI version",
+    "bootloader": "Bootloader",
+    "abis": "Supported ABIs",
+    "locales": "Locales",
+    "cpu": "CPU",
+    "cores": "Cores",
+    "cluster": "Core cluster"
+  },
+  "battery": {
+    "title": "Battery",
+    "level": "Battery level",
+    "realLevel": "Real level",
+    "status": "Status",
+    "healthLabel": "Health",
+    "stateLabel": "State",
+    "chargeMode": "Charge mode",
+    "batteryInfo": "Battery",
+    "designCapacity": "Design capacity",
+    "currentCapacity": "Current capacity",
+    "technology": "Technology",
+    "temperature": "Temperature",
+    "voltage": "Voltage",
+    "current": "Current",
+    "power": "Power",
+    "charging": "Charging",
+    "discharging": "Discharging",
+    "full": "Full",
+    "timeToFull": "{time} to full",
+    "timeToEmpty": "{time} remaining",
+    "noBattery": "No battery detected",
+    "noBatteryHint": "This device doesn't report battery data.",
+    "state": {
+      "unknown": "Unknown",
+      "not_charging": "Not charging",
+      "discharging": "Discharging",
+      "charging": "Charging",
+      "full": "Full"
+    },
+    "health": {
+      "unknown": "Unknown",
+      "cold": "Cold",
+      "dead": "Dead",
+      "good": "Good",
+      "overheat": "Overheating",
+      "over_voltage": "Over voltage",
+      "failure": "Failure"
+    },
+    "mode": {
+      "unknown": "Unknown",
+      "none": "None",
+      "ac": "AC",
+      "usb": "USB",
+      "dock": "Dock",
+      "wireless": "Wireless"
+    }
+  },
+  "connection": {
+    "title": "Connection",
+    "wifi": "Wi-Fi",
+    "cellular": "Cellular",
+    "link": "Link",
+    "traffic": "Traffic",
+    "sinceBoot": "Since boot",
+    "sims": "SIM cards",
+    "sim": "SIM {index}",
+    "slot": "Slot {slot}",
+    "ssid": "SSID",
+    "signal": "Signal",
+    "frequency": "Frequency",
+    "linkSpeed": "Link speed",
+    "standard": "Standard",
+    "security": {
+      "open": "Open",
+      "wep": "WEP",
+      "psk": "WPA-PSK",
+      "eap": "WPA-Enterprise",
+      "sae": "WPA3-SAE",
+      "owe": "OWE",
+      "wapi_psk": "WAPI-PSK",
+      "wapi_cert": "WAPI-Cert",
+      "eap_wpa3_enterprise": "WPA3-Enterprise",
+      "eap_wpa3_enterprise_192": "WPA3-Enterprise 192",
+      "unknown": "—",
+      "other": "—"
+    },
+    "bssid": "BSSID",
+    "hidden": "Hidden network",
+    "operator": "Operator",
+    "operatorCode": "Operator code",
+    "generation": "Generation",
+    "country": "Country",
+    "ipv4": "IPv4",
+    "ipv6": "IPv6",
+    "interface": "Interface",
+    "dns": "DNS",
+    "mtu": "MTU",
+    "proxy": "Proxy",
+    "received": "Received",
+    "transmitted": "Transmitted",
+    "mobileReceived": "Mobile received",
+    "mobileTransmitted": "Mobile transmitted",
+    "carrier": "Carrier",
+    "state": "State",
+    "online": "Online",
+    "offline": "Offline",
+    "verified": "Verified",
+    "metered": "Metered",
+    "roaming": "Roaming",
+    "captivePortal": "Captive portal",
+    "dataSaver": "Data saver",
+    "airplaneMode": "Airplane mode",
+    "permissionHint": "Wi-Fi details need the nearby devices or location permission.",
+    "noSim": "No SIM cards reported.",
+    "type": {
+      "bluetooth": "Bluetooth",
+      "cellular": "Cellular",
+      "ethernet": "Ethernet",
+      "none": "Offline",
+      "vpn": "VPN",
+      "wifi": "Wi-Fi",
+      "wimax": "WiMAX",
+      "other": "Other",
+      "unknown": "Unknown"
+    },
+    "simState": {
+      "unknown": "Unknown",
+      "absent": "Absent",
+      "pin_required": "PIN required",
+      "puk_required": "PUK required",
+      "network_locked": "Network locked",
+      "ready": "Ready",
+      "not_ready": "Not ready",
+      "permanently_disabled": "Permanently disabled",
+      "io_error": "I/O error",
+      "restricted": "Restricted"
+    },
+    "wifiStandard": {
+      "legacy": "Legacy",
+      "wifi4": "Wi-Fi 4",
+      "wifi5": "Wi-Fi 5",
+      "wifi6": "Wi-Fi 6",
+      "wifi60ghz": "Wi-Fi 6E",
+      "wifi7": "Wi-Fi 7",
+      "unknown": "—"
+    }
+  },
+  "missing": {
+    "title": "Missing sensors",
+    "description": "These sensors are part of the catalog but this device doesn't report them. Availability depends on the hardware and the {platform} build.",
+    "platformAndroid": "Android",
+    "platformIos": "iOS",
+    "platformWeb": "Web",
+    "allAvailable": "All sensors available",
+    "allAvailableHint": "Every sensor in the catalog is available on this device."
+  },
+  "settings": {
+    "title": "Settings",
+    "display": "Display",
+    "appearance": "Appearance",
+    "system": "System",
+    "light": "Light",
+    "dark": "Dark",
+    "language": "Language",
+    "units": "Measurement units",
+    "metric": "Metric",
+    "imperial": "Imperial",
+    "keepAwake": "Keep screen awake",
+    "keepAwakeHint": "Prevent the screen from turning off while using the app.",
+    "lockOrientation": "Lock screen rotation",
+    "lockOrientationHint": "Keep the screen in the orientation it had when this setting was enabled.",
+    "sensors": "Sensors",
+    "chartWindow": "Default chart window",
+    "chartWindowHint": "Starting range on sensor charts.",
+    "samplingRate": "Sampling rate",
+    "samplingFast": "Fast",
+    "samplingBalanced": "Balanced",
+    "samplingSaver": "Saver",
+    "samplingFastHint": "Smoother traces, higher battery use",
+    "samplingBalancedHint": "Balanced detail and battery use",
+    "samplingSaverHint": "Lower battery use",
+    "about": "About",
+    "version": "Version",
+    "review": "Rate Sensorify",
+    "privacy": "Privacy policy"
+  },
+  "privacy": {
+    "title": "Privacy policy",
+    "intro": "This policy applies to the Sensorify app and explains what the app reads, where that information stays, and the choices and rights you have.",
+    "lastUpdated": "Last updated: {date}",
+    "controllerTitle": "Controller and contact",
+    "controllerBody": "The data controller for Sensorify is Danyalwe. For privacy questions or requests, you can contact us by email:",
+    "dataTitle": "Data stays on your device",
+    "dataBody": "Sensor readings, battery details, network information (such as Wi-Fi and mobile connection details), and device specifications are processed locally and held only in memory while the app is open. Sensorify does not collect, store, or transmit them to us or to third parties. Previews of missing sensors use simulated values and do not read real sensors. When you open the GPS screen, location coordinates, altitude and speed are also processed locally and kept only in memory; they are not sent to us. On the Sound meter screen, the app measures the sound level from microphone audio in memory only. No audio is saved to a file, played back, copied, or sent.",
+    "localStorageTitle": "Local settings and storage",
+    "localStorageBody": "App preferences, such as units, chart window, sampling rate, display options, language, and appearance, are stored locally on your device and are not transmitted to us. They remain until you clear the app's local data. If you enable device backups, your device's backup service may copy these preferences under its own terms.",
+    "permissionsTitle": "Permissions",
+    "permissionsBody": "Sensorify uses device permissions only to provide its features. The app requests sensor, activity, microphone, network, and internet access permissions where needed. Some network details, such as a Wi-Fi name, may require an additional location or nearby-device permission. You can deny or revoke permissions in your device settings at any time; some readings will then be unavailable. Location permission is requested only when you open the GPS screen or enable location from its card. Microphone permission is requested only when you open the Sound meter screen.",
+    "legalBasesTitle": "Legal bases (GDPR)",
+    "legalBasesBody": "Where the EU General Data Protection Regulation applies to processing carried out on your device, we rely on your consent for permission-based processing (Article 6(1)(a)) and on the need to provide the app's features at your request (Article 6(1)(b)). We do not receive your readings and do not use your data for advertising, profiling, or automated decision-making.",
+    "thirdPartiesTitle": "Sharing and third parties",
+    "thirdPartiesBody": "We do not sell, rent, or share your data. Sensorify contains no analytics, tracking, or advertising SDKs and does not send readings to us. {store} handles installation, updates, and reviews under its own privacy policy; opening a listing takes you to that provider's service. When the map preview is shown, map tiles are requested from OpenFreeMap (openfreemap.org), which receives network metadata and the viewed map area, revealing your approximate location.",
+    "sharingTitle": "When you share a reading",
+    "sharingBody": "When you tap Share, Sensorify creates a text and an image with the main values of that page and passes them to the app you choose, which handles them under its own privacy policy. On the GPS screen they include your exact coordinates. Wi-Fi names, network addresses, SIM details and device identifiers are never included. The image is the only reading saved to storage: it stays in the app's cache until you share again or the cache is cleared.",
+    "storeAndroid": "Google Play",
+    "storeIos": "The App Store",
+    "storeWeb": "The distributor you obtain the app from",
+    "retentionTitle": "Retention",
+    "retentionBody": "We do not retain any data on our servers. Sensor readings, sound levels and demo values exist only in memory while the app is open and are discarded when it closes. Local preferences remain on your device until you clear the app's local data.",
+    "rightsTitle": "Your rights",
+    "rightsBody": "Where GDPR applies, you have the right to access, rectify, erase, restrict, or object to the processing of your personal data, to data portability, and to withdraw consent at any time, without affecting processing already carried out. Because we do not receive your data, you can delete local preferences by clearing the app's local data. To exercise your rights or ask a question, contact us at the email above. You also have the right to lodge a complaint with your local supervisory authority; in Italy, this is the Garante per la protezione dei dati personali.",
+    "childrenTitle": "Children",
+    "childrenBody": "Sensorify is a general-purpose utility and is not directed to children. We do not knowingly collect personal data from children, and the app does not create an account or profile.",
+    "securityTitle": "Security and international transfers",
+    "securityBody": "Because readings are processed locally and not sent to us, we do not transfer personal data internationally and do not maintain a server database. The app relies on your device's security sandbox, permission controls, and system protections. Distributors of the app operate independently and may process their own data under their policies.",
+    "changesTitle": "Changes",
+    "changesBody": "We may update this policy from time to time. The date shown at the top of this page indicates when it was last updated, and material changes will be noted in the release that introduces them."
+  },
+  "error": {
+    "title": "Something went wrong",
+    "notFound": "Page not found",
+    "notFoundHint": "The page you're looking for doesn't exist. Head back to the sensor list.",
+    "genericHint": "Try again or return to the sensor list.",
+    "home": "Back to sensors"
+  },
+  "features": {
+    "bluetooth": "Bluetooth",
+    "bluetoothLowEnergy": "Bluetooth LE",
+    "microphone": "Microphone",
+    "speaker": "Speaker",
+    "nfc": "NFC",
+    "camera": "Camera",
+    "gamepad": "Gamepad",
+    "gps": "GPS",
+    "touchscreen": "Touchscreen",
+    "wifi": "Wi-Fi",
+    "fingerprint": "Fingerprint",
+    "face": "Face unlock",
+    "ethernet": "Ethernet"
+  },
+  "demo": {
+    "vendor": "Sensorify preview",
+    "carrier": "Demo Mobile",
+    "ssid": "CasaDany"
+  }
+}
