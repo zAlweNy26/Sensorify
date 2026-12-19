@@ -45,7 +45,15 @@
     "permissionDenied": "Autorisation refusée",
     "permissionHint": "Autorisez l'accès au microphone, puis réessayez.",
     "unsupported": "Microphone indisponible",
-    "unsupportedHint": "Cet appareil ou ce navigateur ne fournit pas d'accès au microphone."
+    "unsupportedHint": "Cet appareil ou ce navigateur ne fournit pas d'accès au microphone.",
+    "band": {
+      "veryQuiet": "Très faible",
+      "quiet": "Faible",
+      "moderate": "Modéré",
+      "loud": "Fort",
+      "nearMax": "Proche de la limite du micro"
+    },
+    "avgNote": "La moyenne est énergétique : les moments forts comptent plus que les calmes."
   },
   "gps": {
     "title": "GPS",
@@ -297,6 +305,11 @@
     "chartAria": "Graphique temporel de {series}",
     "notFound": "Capteur introuvable"
   },
+  "chart": {
+    "min": "Min",
+    "max": "Max",
+    "avg": "Moyenne"
+  },
   "system": {
     "title": "Système",
     "resources": "Ressources",
@@ -491,6 +504,8 @@
     "sensors": "Capteurs",
     "chartWindow": "Fenêtre de graphique par défaut",
     "chartWindowHint": "Plage initiale des graphiques de capteurs.",
+    "chartStats": "Afficher min, moyenne et max sur les graphiques",
+    "chartStatsHint": "Des lignes pointillées marquent la valeur la plus basse, la moyenne et la plus haute de la plage visible.",
     "samplingRate": "Fréquence d’échantillonnage",
     "samplingFast": "Rapide",
     "samplingBalanced": "Équilibrée",

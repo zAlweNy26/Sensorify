@@ -10,7 +10,7 @@ const WINDOW_MS = 10_000
 const DEMO_INTERVAL_MS = 250
 
 const { t, locale } = useI18n()
-const { demo } = usePreferences()
+const { demo, chartStats } = usePreferences()
 
 const latest = ref<SoundLevel | null>(null)
 const samples = ref<SensorSample[]>([])
@@ -56,6 +56,13 @@ const amplitudeValue = computed(() => {
   return formatFixed(20 * Math.log10(amplitude / 32767), locale.value, 1)
 })
 
+const bandText = computed(() => {
+  const decibels = latest.value?.decibels
+  return isFiniteNumber(decibels)
+    ? t(`sound.band.${soundBand(decibels)}`)
+    : ''
+})
+
 const noiseText = computed(() => `${t('sound.noise')} = ${noiseValue.value} dB`)
 const amplitudeText = computed(() => `${t('sound.amplitude')} = ${amplitudeValue.value} dBFS`)
 
@@ -87,6 +94,29 @@ function pushDemoLevel() {
   pushLevel(demoSoundLevel(Date.now() / 1000))
 }
 
+/** The same window and energy average as the chart lines. */
+function statsRows(): ShareReading['rows'] {
+  const levels = samples.value.map(sample => sample.values[0]).filter(isFiniteNumber)
+  if (levels.length === 0)
+    return []
+
+  const { min, max } = seriesStats(samples.value, 0)
+  return [
+    {
+      label: t('sensor.min'),
+      value: min,
+    },
+    {
+      label: t('sensor.max'),
+      value: max,
+    },
+    {
+      label: t('sensor.avg'),
+      value: energyAverage(levels),
+    },
+  ].map(({ label, value }) => ({ label, value: `${formatFixed(value, locale.value, 1)} dB` }))
+}
+
 function shareReading(): ShareReading {
   return {
     value: noiseValue.value,
@@ -96,6 +126,7 @@ function shareReading(): ShareReading {
         label: t('sound.amplitude'),
         value: `${amplitudeValue.value} dBFS`,
       },
+      ...statsRows(),
     ],
     chart: { samples: samples.value, series: 1 },
     time: latest.value?.timestamp,
@@ -153,6 +184,9 @@ async function requestMicrophone(): Promise<boolean> {
               :disabled="!latest"
             />
           </div>
+          <p v-if="bandText" class="mt-2 text-base font-medium text-highlighted">
+            {{ bandText }}
+          </p>
           <div class="mt-2 text-sm text-muted">
             {{ noiseText }}
           </div>
@@ -166,7 +200,11 @@ async function requestMicrophone(): Promise<boolean> {
           :window-ms="WINDOW_MS"
           :labels="[t('sound.noise')]"
           :decimals="1"
+          :average="energyAverage"
         />
+        <p v-if="chartStats" class="-mt-3 text-xs text-dimmed">
+          {{ t('sound.avgNote') }}
+        </p>
 
         <PageSection :title="t('sound.title')">
           <p class="mt-1 text-sm leading-relaxed text-muted">

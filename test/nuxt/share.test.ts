@@ -73,7 +73,14 @@ describe('sharing a reading', () => {
     [
       '/sound',
       SoundPage,
-      ['Sound meter', ' dB', 'Amplitude: '],
+      [
+        'Sound meter',
+        ' dB',
+        'Amplitude: ',
+        'Min: ',
+        'Max: ',
+        'Avg: ',
+      ],
     ],
     [
       '/battery',

@@ -6,7 +6,7 @@ definePageMeta({ titleKey: 'settings.title' })
 const { t, locales, locale, setLocale, n } = useI18n()
 const colorMode = useColorMode()
 const runtimeConfig = useRuntimeConfig()
-const { unitSystem, chartWindow, samplingRate, keepAwake, lockOrientation } = usePreferences()
+const { unitSystem, chartWindow, samplingRate, keepAwake, lockOrientation, chartStats } = usePreferences()
 const chartWindows = useChartWindows()
 const { privacyOptionsRequired, showPrivacyOptions } = useAds()
 
@@ -141,6 +141,8 @@ function setTheme(preference: string) {
             {{ t('settings.chartWindowHint') }}
           </p>
         </SettingTabs>
+
+        <USwitch v-model="chartStats" :label="t('settings.chartStats')" :description="t('settings.chartStatsHint')" />
 
         <SettingTabs v-model="samplingRate" :label="t('settings.samplingRate')" :options="samplingRateOptions">
           <p class="mt-2 flex flex-wrap gap-x-2 text-xs text-muted">

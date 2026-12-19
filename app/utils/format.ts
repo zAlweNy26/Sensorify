@@ -114,6 +114,10 @@ export function formatMicroseconds(value: number | null | undefined, locale: str
   return `${numberFormat(locale, { maximumFractionDigits: 0 }).format(value)} µs`
 }
 
+export function arithmeticMean(values: number[]): number {
+  return values.reduce((sum, value) => sum + value, 0) / values.length
+}
+
 export function seriesStats(samples: SensorSample[], index: number): SeriesStats {
   let min: number | null = null
   let max: number | null = null

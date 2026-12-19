@@ -11,6 +11,7 @@ export function usePreferences() {
     samplingRate: usePreference('samplingRate'),
     keepAwake: usePreference('keepAwake'),
     lockOrientation: usePreference('lockOrientation'),
+    chartStats: usePreference('chartStats'),
     /** Whether every page shows sample data: only with `?demo` in development. */
     demo: computed(isDemoMode),
   }

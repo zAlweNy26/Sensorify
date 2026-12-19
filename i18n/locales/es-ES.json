@@ -45,7 +45,15 @@
     "permissionDenied": "Permiso denegado",
     "permissionHint": "Permite el acceso al micrófono y vuelve a intentarlo.",
     "unsupported": "Micrófono no disponible",
-    "unsupportedHint": "Este dispositivo o navegador no proporciona acceso al micrófono."
+    "unsupportedHint": "Este dispositivo o navegador no proporciona acceso al micrófono.",
+    "band": {
+      "veryQuiet": "Muy bajo",
+      "quiet": "Bajo",
+      "moderate": "Moderado",
+      "loud": "Fuerte",
+      "nearMax": "Cerca del límite del micrófono"
+    },
+    "avgNote": "La media es energética: los momentos fuertes cuentan más que los silenciosos."
   },
   "gps": {
     "title": "GPS",
@@ -297,6 +305,11 @@
     "chartAria": "Gráfico temporal de {series}",
     "notFound": "Sensor no encontrado"
   },
+  "chart": {
+    "min": "Mín",
+    "max": "Máx",
+    "avg": "Media"
+  },
   "system": {
     "title": "Sistema",
     "resources": "Recursos",
@@ -491,6 +504,8 @@
     "sensors": "Sensores",
     "chartWindow": "Ventana de gráfica predeterminada",
     "chartWindowHint": "Rango inicial en las gráficas de sensores.",
+    "chartStats": "Mostrar mín, media y máx en las gráficas",
+    "chartStatsHint": "Líneas discontinuas marcan el valor más bajo, la media y el más alto del rango visible.",
     "samplingRate": "Frecuencia de muestreo",
     "samplingFast": "Rápida",
     "samplingBalanced": "Equilibrada",

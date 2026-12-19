@@ -45,7 +45,15 @@
     "permissionDenied": "Berechtigung verweigert",
     "permissionHint": "Erlaube den Zugriff auf das Mikrofon und versuche es erneut.",
     "unsupported": "Mikrofon nicht verfügbar",
-    "unsupportedHint": "Dieses Gerät oder dieser Browser bietet keinen Zugriff auf das Mikrofon."
+    "unsupportedHint": "Dieses Gerät oder dieser Browser bietet keinen Zugriff auf das Mikrofon.",
+    "band": {
+      "veryQuiet": "Sehr leise",
+      "quiet": "Leise",
+      "moderate": "Mittel",
+      "loud": "Laut",
+      "nearMax": "Nahe der Mikrofongrenze"
+    },
+    "avgNote": "Der Mittelwert ist energetisch: Laute Momente zählen mehr als leise."
   },
   "gps": {
     "title": "GPS",
@@ -297,6 +305,11 @@
     "chartAria": "Zeitdiagramm für {series}",
     "notFound": "Sensor nicht gefunden"
   },
+  "chart": {
+    "min": "Min",
+    "max": "Max",
+    "avg": "Mittel"
+  },
   "system": {
     "title": "System",
     "resources": "Ressourcen",
@@ -491,6 +504,8 @@
     "sensors": "Sensoren",
     "chartWindow": "Standard-Diagrammfenster",
     "chartWindowHint": "Startbereich für Sensordiagramme.",
+    "chartStats": "Min, Mittel und Max in Diagrammen anzeigen",
+    "chartStatsHint": "Gestrichelte Linien markieren den niedrigsten, mittleren und höchsten Wert im sichtbaren Bereich.",
     "samplingRate": "Abtastrate",
     "samplingFast": "Schnell",
     "samplingBalanced": "Ausgewogen",

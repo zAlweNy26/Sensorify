@@ -1,16 +1,20 @@
 <script setup lang="ts">
 import type { SensorSample } from '~/utils/format'
-import { defineChart, lineY } from '@tanstack/charts'
+import { defineChart, lineY, ruleY, text } from '@tanstack/charts'
 import { scaleLinear } from '@tanstack/charts/scales/linear'
+import { arithmeticMean } from '~/utils/format'
 
-const { samples, windowMs, labels, decimals } = defineProps<{
+const { samples, windowMs, labels, decimals, average = arithmeticMean } = defineProps<{
   samples: SensorSample[]
   windowMs: number
   labels: string[]
   decimals: number
+  /** How the average line is computed, e.g. an energy average for decibels. */
+  average?: (values: number[]) => number
 }>()
 
 const { t, n, locale } = useI18n()
+const { chartStats } = usePreferences()
 
 const Y_TICKS = 4
 
@@ -39,6 +43,63 @@ function legendLineStyle(index: number): Record<string, string> {
 }
 
 const latest = computed(() => samples.at(-1)?.values ?? [])
+
+interface StatLine {
+  key: 'max' | 'avg' | 'min'
+  value: number
+}
+
+function statLines(values: number[]): StatLine[] {
+  return [
+    {
+      key: 'max',
+      value: values.reduce((a, b) => Math.max(a, b)),
+    },
+    {
+      key: 'avg',
+      value: average(values),
+    },
+    {
+      key: 'min',
+      value: values.reduce((a, b) => Math.min(a, b)),
+    },
+  ]
+}
+
+/** Labels only fit a single series; with several, the lines take the series colour instead. */
+function statMarks(series: { v: number }[][], left: number) {
+  const labelled = series.length === 1
+  return series.flatMap((rows, index) => rows.length === 0
+    ? []
+    : statLines(rows.map(row => row.v)).flatMap(({ key, value }) => [
+        ruleY([value], {
+          stroke: labelled
+            ? 'var(--ui-text-dimmed)'
+            : colorFor(index),
+          strokeOpacity: labelled ? 1 : 0.6,
+          strokeWidth: 1,
+          strokeDasharray: '4 3',
+        }),
+        ...labelled
+          ? [
+              text([
+                { x: left, y: value, label: `${t(`chart.${key}`)} ${formatFixed(value, locale.value, decimals)}` },
+              ], {
+                x: 'x',
+                y: 'y',
+                text: 'label',
+                anchor: 'start',
+                dx: 4,
+                dy: key === 'min'
+                  ? 12
+                  : -4,
+                fontSize: 11,
+                fill: 'var(--ui-text-muted)',
+              }),
+            ]
+          : [],
+      ]))
+}
 
 const legendColumns = computed(() => {
   const count = labels.length
@@ -85,7 +146,10 @@ function downsample<T>(rows: T[]): T[] {
   return sampled
 }
 
-/** A rounded scale around the values. A flat line gets some room above and below. */
+/**
+ * A rounded scale around the values. A flat line gets some room above and below.
+ * A gap of floating-point noise counts as flat (an energy average of one reading lands a hair off it).
+ */
 function yScale(values: number[]) {
   let min = values.reduce((a, b) => Math.min(a, b), Number.POSITIVE_INFINITY)
   let max = values.reduce((a, b) => Math.max(a, b), Number.NEGATIVE_INFINITY)
@@ -94,7 +158,7 @@ function yScale(values: number[]) {
     min = 0
     max = 1
   }
-  else if (min === max) {
+  else if (max - min <= Math.abs(max) * 1e-9) {
     const padding = Math.abs(min) * 0.1 || 1
     min -= padding
     max += padding
@@ -130,17 +194,22 @@ const definition = computed(() => {
   const yDecimals = decimalsForStep(yTicks[1]! - yTicks[0]!)
 
   return defineChart({
-    marks: series.map((rows, index) =>
-      lineY(downsample(rows), {
-        x: 't',
-        y: 'v',
-        stroke: colorFor(index),
-        strokeWidth: 1.6,
-        strokeDasharray: dashFor(index),
-        lineCap: 'round',
-        lineJoin: 'round',
-      }),
-    ),
+    marks: [
+      ...chartStats.value
+        ? statMarks(series, -span)
+        : [],
+      ...series.map((rows, index) =>
+        lineY(downsample(rows), {
+          x: 't',
+          y: 'v',
+          stroke: colorFor(index),
+          strokeWidth: 1.6,
+          strokeDasharray: dashFor(index),
+          lineCap: 'round',
+          lineJoin: 'round',
+        }),
+      ),
+    ],
     scales: {
       x: {
         scale: scaleLinear().domain([-span, 0]),

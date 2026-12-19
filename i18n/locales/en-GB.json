@@ -45,7 +45,15 @@
     "permissionDenied": "Permission denied",
     "permissionHint": "Allow microphone access, then try again.",
     "unsupported": "Microphone unavailable",
-    "unsupportedHint": "This device or browser does not provide microphone access."
+    "unsupportedHint": "This device or browser does not provide microphone access.",
+    "band": {
+      "veryQuiet": "Very quiet",
+      "quiet": "Quiet",
+      "moderate": "Moderate",
+      "loud": "Loud",
+      "nearMax": "Near the microphone limit"
+    },
+    "avgNote": "The average is an energy average, so loud moments count more than quiet ones."
   },
   "gps": {
     "title": "GPS",
@@ -297,6 +305,11 @@
     "chartAria": "Line chart over time for {series}",
     "notFound": "Sensor not found"
   },
+  "chart": {
+    "min": "Min",
+    "max": "Max",
+    "avg": "Average"
+  },
   "system": {
     "title": "System",
     "resources": "Resources",
@@ -491,6 +504,8 @@
     "sensors": "Sensors",
     "chartWindow": "Default chart window",
     "chartWindowHint": "Starting range on sensor charts.",
+    "chartStats": "Show min, average and max on charts",
+    "chartStatsHint": "Dashed lines mark the lowest, average and highest value in the visible range.",
     "samplingRate": "Sampling rate",
     "samplingFast": "Fast",
     "samplingBalanced": "Balanced",

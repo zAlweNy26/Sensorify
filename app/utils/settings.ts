@@ -24,6 +24,10 @@ export const PREFERENCES = {
     values: [true, false],
     default: false,
   },
+  chartStats: {
+    values: [true, false],
+    default: true,
+  },
 } as const
 
 export type PreferenceName = keyof typeof PREFERENCES
