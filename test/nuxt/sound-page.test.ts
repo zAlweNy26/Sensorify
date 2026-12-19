@@ -1,6 +1,7 @@
+import type { ShareReading } from '~/utils/share'
 import { mockNuxtImport, mountSuspended } from '@nuxt/test-utils/runtime'
 import { flushPromises } from '@vue/test-utils'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { usePreferences } from '#imports'
 import SoundPage from '~/pages/sound.vue'
 
@@ -39,6 +40,33 @@ describe('sound meter statistics', () => {
     expect(wrapper.text()).not.toContain('energy average')
     wrapper.unmount()
     usePreferences().chartStats.value = true
+  })
+
+  it('keeps the last 10 seconds of levels, and shares a copy of them', async () => {
+    vi.useFakeTimers({
+      toFake: [
+        'setTimeout',
+        'clearTimeout',
+        'setInterval',
+        'clearInterval',
+        'Date',
+      ],
+    })
+    const wrapper = await mountSuspended(SoundPage, { route: '/sound' })
+    await flushPromises()
+    await vi.advanceTimersByTimeAsync(30_000)
+
+    const reading = wrapper.findComponent({ name: 'ShareButton' }).props('reading') as () => ShareReading
+    const { samples } = reading().chart!
+    const last = samples.at(-1)!.t
+    // One demo level every 250 ms at the balanced rate, both window ends included.
+    expect(samples).toHaveLength(41)
+    expect(samples[0]!.t).toBe(last - 10_000)
+
+    await vi.advanceTimersByTimeAsync(1000)
+    expect(samples.at(-1)!.t).toBe(last)
+    wrapper.unmount()
+    vi.useRealTimers()
   })
 
   it('describes the current level in words', async () => {

@@ -19,7 +19,7 @@ const {
   demo,
   retry,
   togglePause,
-} = useSensorStream(meta.type, meta.key, preview)
+} = useSensorStream({ type: meta.type, key: meta.key, preview })
 
 const windowMs = ref(chartWindow.value)
 const windows = useChartWindows()
@@ -29,14 +29,8 @@ const unit = computed(() => meta.unitKey
   : getDisplayUnit(meta.unit, unitSystem.value))
 const usesConvertedValues = computed(() => unitSystem.value === 'imperial' && hasUnitConversion(meta.unit))
 const displayValues = computed(() => usesConvertedValues.value
-  ? values.value.map(value => convertUnitValue(value, meta.unit, unitSystem.value))
+  ? convertValues(values.value)
   : values.value)
-const displaySamples = computed(() => usesConvertedValues.value
-  ? samples.value.map(sample => ({
-      ...sample,
-      values: sample.values.map(value => convertUnitValue(value, meta.unit, unitSystem.value)),
-    }))
-  : samples.value)
 const seriesLabels = computed(() => axisLabelsFor(values.value.length || meta.axes))
 const showResultantLayout = computed(() => meta.axes === 1 || meta.axes === 3)
 const gridClass = computed(() => {
@@ -84,13 +78,24 @@ const statusClass = computed(() => {
   return 'text-muted'
 })
 
+/** The one window slice that the chart, the stats and the share card all read. */
 const windowSamples = computed(() => {
-  const all = displaySamples.value
+  const all = samples.value
   const end = all.at(-1)?.t ?? Date.now()
-  return all.filter(sample => sample.t >= end - windowMs.value)
+  const inWindow = all.filter(sample => sample.t >= end - windowMs.value)
+  return usesConvertedValues.value
+    ? inWindow.map(sample => ({
+        ...sample,
+        values: convertValues(sample.values),
+      }))
+    : inWindow
 })
 
-const stats = computed(() => seriesLabels.value.map((_, index) => seriesStats(windowSamples.value, index)))
+const stats = computed(() => allSeriesStats(windowSamples.value, seriesLabels.value.length))
+
+function convertValues(readings: number[]): number[] {
+  return readings.map(value => convertUnitValue(value, meta.unit, unitSystem.value))
+}
 
 function requireSensor(sensorKey: string): SensorMeta {
   const sensor = sensorByKey(sensorKey)
@@ -289,7 +294,7 @@ const specs = computed(() => {
 
           <div class="mt-3">
             <SensorChart
-              :samples="displaySamples"
+              :samples="windowSamples"
               :window-ms="windowMs"
               :labels="seriesLabels"
               :decimals="meta.decimals"

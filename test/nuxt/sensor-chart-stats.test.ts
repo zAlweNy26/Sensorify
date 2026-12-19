@@ -43,6 +43,7 @@ const statLines = (wrapper: VueWrapper) => wrapper.find('svg').html().split(STAT
 
 afterEach(() => {
   usePreferences().chartStats.value = true
+  usePreferences().unitSystem.value = 'metric'
 })
 
 describe('sensor chart statistics lines', () => {
@@ -135,6 +136,17 @@ describe('statistics lines on the sensor pages', () => {
 
     expect(statLines(wrapper)).toBe(3)
     expect(wrapper.find('svg').text()).toMatch(/Max \d/)
+    wrapper.unmount()
+  })
+
+  it('measures the chart and the stats table in the chosen unit system', async () => {
+    usePreferences().unitSystem.value = 'imperial'
+    const wrapper = await mountSensor('temperature')
+    const max = wrapper.find('svg').text().match(/Max (\d+\.\d)/)?.[1]
+
+    // The demo room sits near 24.6 °C, about 76 °F.
+    expect(Number(max)).toBeGreaterThan(70)
+    expect(wrapper.find('table').text()).toContain(max)
     wrapper.unmount()
   })
 

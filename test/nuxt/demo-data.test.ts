@@ -1,17 +1,15 @@
 import { describe, expect, it } from 'vitest'
 import {
-  demoAvailableTypes,
   demoBatteryData,
   demoBatteryInfos,
   demoCameraInfos,
   demoConnectionData,
   demoLocationPosition,
   demoRuntime,
-  demoSensorInfos,
-  demoSensorValues,
   demoSoundLevel,
   demoSystemInfo,
 } from '~/utils/demo'
+import { demoAvailableTypes, demoSensorInfos, demoSensorValues } from '~/utils/demo-sensors'
 
 const SENSOR_LENGTHS: Record<string, number> = {
   accelerometer: 3,

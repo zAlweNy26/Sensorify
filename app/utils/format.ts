@@ -9,17 +9,25 @@ export interface SeriesStats {
   avg: number | null
 }
 
+/** Intl formatters are slow to build, and readings re-render every second or faster. */
+export function cachedFormatter<T>({ cache, key, create }: { cache: Map<string, T>, key: string, create: () => T }): T {
+  const cached = cache.get(key)
+  if (cached !== undefined)
+    return cached
+
+  const formatter = create()
+  cache.set(key, formatter)
+  return formatter
+}
+
 const numberFormats = new Map<string, Intl.NumberFormat>()
 
 export function numberFormat(locale: string, options: Intl.NumberFormatOptions): Intl.NumberFormat {
-  const key = `${locale}:${JSON.stringify(options)}`
-  const cached = numberFormats.get(key)
-  if (cached)
-    return cached
-
-  const formatter = new Intl.NumberFormat(locale, options)
-  numberFormats.set(key, formatter)
-  return formatter
+  return cachedFormatter({
+    cache: numberFormats,
+    key: `${locale}:${JSON.stringify(options)}`,
+    create: () => new Intl.NumberFormat(locale, options),
+  })
 }
 
 export function isFiniteNumber(value: number | null | undefined): value is number {
@@ -118,34 +126,35 @@ export function arithmeticMean(values: number[]): number {
   return values.reduce((sum, value) => sum + value, 0) / values.length
 }
 
-export function seriesStats(samples: SensorSample[], index: number): SeriesStats {
-  let min: number | null = null
-  let max: number | null = null
-  let sum = 0
-  let count = 0
+/** The stats of the first `count` series, in one pass over the samples. */
+export function allSeriesStats(samples: SensorSample[], count: number): SeriesStats[] {
+  const totals = Array.from({ length: count }, () => ({
+    min: Number.POSITIVE_INFINITY,
+    max: Number.NEGATIVE_INFINITY,
+    sum: 0,
+    count: 0,
+  }))
 
   for (const sample of samples) {
-    const value = sample.values[index]
-    if (!isFiniteNumber(value))
-      continue
+    for (const [index, total] of totals.entries()) {
+      const value = sample.values[index]
+      if (!isFiniteNumber(value))
+        continue
 
-    min = min === null
-      ? value
-      : Math.min(min, value)
-    max = max === null
-      ? value
-      : Math.max(max, value)
-    sum += value
-    count += 1
+      total.min = Math.min(total.min, value)
+      total.max = Math.max(total.max, value)
+      total.sum += value
+      total.count += 1
+    }
   }
 
-  return {
-    min,
-    max,
-    avg: count > 0
-      ? sum / count
-      : null,
-  }
+  return totals.map(total => total.count > 0
+    ? { min: total.min, max: total.max, avg: total.sum / total.count }
+    : { min: null, max: null, avg: null })
+}
+
+export function seriesStats(samples: SensorSample[], index: number): SeriesStats {
+  return allSeriesStats(samples, index + 1)[index]!
 }
 
 export function clampPercent(value: number | null | undefined): number {

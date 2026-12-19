@@ -27,16 +27,8 @@ function dashFor(index: number): string | undefined {
 }
 
 function legendLineStyle(index: number): Record<string, string> {
-  const styles = [
-    'solid',
-    'dashed',
-    'dotted',
-    'dashed',
-    'dashed',
-    'dotted',
-  ]
   return {
-    borderTop: `2px ${styles[index % styles.length]} ${colorFor(index)}`,
+    borderTop: `2px ${SERIES_BORDER_STYLES[index % SERIES_BORDER_STYLES.length]} ${colorFor(index)}`,
     width: '14px',
     height: '0',
   }
@@ -67,11 +59,11 @@ function statLines(values: number[]): StatLine[] {
 }
 
 /** Labels only fit a single series; with several, the lines take the series colour instead. */
-function statMarks(series: { v: number }[][], left: number) {
+function statMarks(series: number[][], left: number) {
   const labelled = series.length === 1
-  return series.flatMap((rows, index) => rows.length === 0
+  return series.flatMap((values, index) => values.length === 0
     ? []
-    : statLines(rows.map(row => row.v)).flatMap(({ key, value }) => [
+    : statLines(values).flatMap(({ key, value }) => [
         ruleY([value], {
           stroke: labelled
             ? 'var(--ui-text-dimmed)'
@@ -101,18 +93,9 @@ function statMarks(series: { v: number }[][], left: number) {
       ]))
 }
 
-const legendColumns = computed(() => {
-  const count = labels.length
-  if (count <= 1)
-    return 1
-  if (count === 2)
-    return 2
-  if (count === 3)
-    return 3
-  if (count === 4)
-    return 2
-  return 3
-})
+/** Legend columns by series count: four series sit in two even rows. */
+const LEGEND_COLUMNS = [1, 1, 2, 3, 2]
+const legendColumns = computed(() => LEGEND_COLUMNS[labels.length] ?? 3)
 
 const ariaLabel = computed(() =>
   t('sensor.chartAria', {
@@ -172,31 +155,41 @@ function decimalsForStep(step: number): number {
   return Math.max(0, Math.ceil(-Math.log10(step) - 1e-6))
 }
 
+/** One pass over the samples: each series keeps its finite readings inside the window, in seconds before `now`. */
+function seriesInWindow(now: number) {
+  const rows = labels.map(() => [] as { t: number, v: number }[])
+  const values = labels.map(() => [] as number[])
+
+  for (const sample of samples) {
+    if (sample.t < now - windowMs)
+      continue
+
+    for (const [index, series] of rows.entries()) {
+      const value = sample.values[index]
+      if (!isFiniteNumber(value))
+        continue
+
+      series.push({ t: (sample.t - now) / 1000, v: value })
+      values[index]!.push(value)
+    }
+  }
+
+  return { rows, values }
+}
+
 const definition = computed(() => {
   const now = samples.at(-1)?.t ?? Date.now()
   const span = windowMs / 1000
-  const start = now - windowMs
+  const { rows: series, values } = seriesInWindow(now)
 
-  const series = labels.map((_, seriesIndex) =>
-    samples
-      .filter((sample) => {
-        const value = sample.values[seriesIndex]
-        return sample.t >= start && value !== undefined && Number.isFinite(value)
-      })
-      .map(sample => ({
-        t: (sample.t - now) / 1000,
-        v: sample.values[seriesIndex] as number,
-      })),
-  )
-
-  const y = yScale(series.flatMap(rows => rows.map(row => row.v)))
+  const y = yScale(values.flat())
   const yTicks = y.ticks(Y_TICKS)
   const yDecimals = decimalsForStep(yTicks[1]! - yTicks[0]!)
 
   return defineChart({
     marks: [
       ...chartStats.value
-        ? statMarks(series, -span)
+        ? statMarks(values, -span)
         : [],
       ...series.map((rows, index) =>
         lineY(downsample(rows), {

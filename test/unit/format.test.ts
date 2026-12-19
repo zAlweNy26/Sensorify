@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
+  allSeriesStats,
   cleanValue,
   formatBytes,
   formatFixed,
@@ -56,6 +57,11 @@ describe('format utilities', () => {
     expect(seriesStats(samples, 0)).toEqual({ min: -1, max: 3, avg: 1 })
     expect(seriesStats(samples, 1)).toEqual({ min: 10, max: 20, avg: 15 })
     expect(seriesStats(samples, 5)).toEqual({ min: null, max: null, avg: null })
+    expect(allSeriesStats(samples, 3)).toEqual([
+      { min: -1, max: 3, avg: 1 },
+      { min: 10, max: 20, avg: 15 },
+      { min: null, max: null, avg: null },
+    ])
   })
 
   it('formats fixed decimals and falls back for missing values', () => {

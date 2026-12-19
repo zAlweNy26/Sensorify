@@ -177,6 +177,8 @@ async function loadSoundStatus() {
       : 'permission-needed'
   }
   catch {
+    // The plugin throws when the platform has no microphone support; the tile
+    // then reads unavailable, which is the whole answer, so nothing to log.
     soundStatus.value = 'unavailable'
   }
 }

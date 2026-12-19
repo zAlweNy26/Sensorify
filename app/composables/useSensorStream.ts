@@ -8,7 +8,14 @@ export type SensorStreamStatus = 'idle' | 'waiting' | 'live' | 'paused' | 'unava
 const MAX_POINTS = 6000
 const WATCHDOG_MS = 5000
 
-export function useSensorStream(type: SensorType, key: string, preview = false) {
+export interface SensorStreamOptions {
+  type: SensorType
+  key: string
+  /** Shows sample data, for sensors the device lacks. */
+  preview?: boolean
+}
+
+export function useSensorStream({ type, key, preview = false }: SensorStreamOptions) {
   const { t } = useI18n()
   const { samplingRate, demo: demoEnabled } = usePreferences()
   const status = ref<SensorStreamStatus>('idle')
@@ -40,13 +47,15 @@ export function useSensorStream(type: SensorType, key: string, preview = false) 
       return
 
     values.value = result.values
-    samples.value = [
-      ...samples.value.slice(-(MAX_POINTS - 1)),
-      {
-        t: Date.now(),
-        values: result.values,
-      },
-    ]
+    // Appended in place, so a flush does not copy up to MAX_POINTS samples; triggerRef tells the readers.
+    const buffer = samples.value
+    buffer.push({
+      t: Date.now(),
+      values: result.values,
+    })
+    if (buffer.length > MAX_POINTS)
+      buffer.shift()
+    triggerRef(samples)
     status.value = 'live'
   }
 
@@ -69,6 +78,59 @@ export function useSensorStream(type: SensorType, key: string, preview = false) 
     startFlushing()
   }
 
+  /** Resolves false when the sensor cannot run; the status then says why. */
+  async function initSensor(isCurrent: () => boolean): Promise<boolean> {
+    const { sensors } = await Sensors.getAvailableSensors()
+    if (!isCurrent())
+      return false
+    if (!sensors.includes(type)) {
+      status.value = 'unavailable'
+      return false
+    }
+
+    const initialized = await Sensors.init({ type })
+    if (!isCurrent())
+      return false
+    if (!initialized) {
+      status.value = 'unavailable'
+      return false
+    }
+
+    infos.value = initialized.infos
+
+    // Permission APIs are not available everywhere; the listener reports real failures.
+    const permission = await Sensors.requestPermissions({ type }).catch(() => null)
+    if (!isCurrent())
+      return false
+    if (permission?.sensors === 'denied') {
+      status.value = 'denied'
+      return false
+    }
+
+    return true
+  }
+
+  async function startSensor(isCurrent: () => boolean) {
+    if (!await initSensor(isCurrent))
+      return
+
+    const handle = await Sensors.addListener(type, (data) => {
+      pending = data
+    })
+    if (!isCurrent()) {
+      await handle.remove().catch(() => {})
+      return
+    }
+
+    listener = handle
+    await Sensors.start({ type })
+    if (!isCurrent())
+      return
+
+    startFlushing()
+    startWatchdog()
+  }
+
   async function start() {
     const current = ++session
     const isCurrent = () => current === session
@@ -82,48 +144,7 @@ export function useSensorStream(type: SensorType, key: string, preview = false) 
     }
 
     try {
-      const { sensors } = await Sensors.getAvailableSensors()
-      if (!isCurrent())
-        return
-      if (!sensors.includes(type)) {
-        status.value = 'unavailable'
-        return
-      }
-
-      const initialized = await Sensors.init({ type })
-      if (!isCurrent())
-        return
-      if (!initialized) {
-        status.value = 'unavailable'
-        return
-      }
-
-      infos.value = initialized.infos
-
-      // Permission APIs are not available everywhere; the listener reports real failures.
-      const permission = await Sensors.requestPermissions({ type }).catch(() => null)
-      if (!isCurrent())
-        return
-      if (permission?.sensors === 'denied') {
-        status.value = 'denied'
-        return
-      }
-
-      const handle = await Sensors.addListener(type, (data) => {
-        pending = data
-      })
-      if (!isCurrent()) {
-        await handle.remove().catch(() => {})
-        return
-      }
-
-      listener = handle
-      await Sensors.start({ type })
-      if (!isCurrent())
-        return
-
-      startFlushing()
-      startWatchdog()
+      await startSensor(isCurrent)
     }
     catch (cause) {
       if (!isCurrent())

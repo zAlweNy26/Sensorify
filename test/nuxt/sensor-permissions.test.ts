@@ -19,7 +19,7 @@ vi.mock('@danyalwe/capacitor-sensors', () => ({ Sensors: sensorsMock }))
 function createHarness() {
   return defineComponent({
     setup() {
-      const { status, retry } = useSensorStream('ACCELEROMETER', 'accelerometer')
+      const { status, retry } = useSensorStream({ type: 'ACCELEROMETER', key: 'accelerometer' })
 
       return () => h('div', [
         h('span', { 'data-testid': 'status' }, status.value),

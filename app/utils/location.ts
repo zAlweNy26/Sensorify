@@ -1,5 +1,5 @@
 import type { UnitSystem } from './settings'
-import { formatFixed, isFiniteNumber, numberFormat } from './format'
+import { cachedFormatter, formatFixed, isFiniteNumber, numberFormat } from './format'
 
 export type CoordinateAxis = 'latitude' | 'longitude'
 
@@ -120,6 +120,9 @@ export function formatSpeed(
   return `${formatFixed(converted, locale, fractionDigits)} ${unit}`
 }
 
+const relativeTimeFormats = new Map<string, Intl.RelativeTimeFormat>()
+const fixTimeFormats = new Map<string, Intl.DateTimeFormat>()
+
 export function formatFixAge(
   timestamp: number | null | undefined,
   now: number,
@@ -129,7 +132,11 @@ export function formatFixAge(
     return '—'
 
   const seconds = Math.max(0, Math.round((now - timestamp) / 1000))
-  const relative = new Intl.RelativeTimeFormat(locale, { numeric: 'auto' })
+  const relative = cachedFormatter({
+    cache: relativeTimeFormats,
+    key: locale,
+    create: () => new Intl.RelativeTimeFormat(locale, { numeric: 'auto' }),
+  })
 
   if (seconds < 60)
     return relative.format(-seconds, 'second')
@@ -148,10 +155,14 @@ export function formatFixTime(
   if (!isFiniteNumber(timestamp))
     return '—'
 
-  return new Intl.DateTimeFormat(locale, {
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit',
+  return cachedFormatter({
+    cache: fixTimeFormats,
+    key: locale,
+    create: () => new Intl.DateTimeFormat(locale, {
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+    }),
   }).format(new Date(timestamp))
 }
 

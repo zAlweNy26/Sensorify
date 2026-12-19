@@ -85,13 +85,13 @@ const statusLiveText = computed(() => {
 function pushLevel(level: SoundLevel) {
   latest.value = level
   const cutoff = level.timestamp - WINDOW_MS
-  samples.value = [
-    ...samples.value,
-    {
-      t: level.timestamp,
-      values: [level.decibels],
-    },
-  ].filter(sample => sample.t >= cutoff)
+  const levels = samples.value
+  levels.push({
+    t: level.timestamp,
+    values: [level.decibels],
+  })
+  // Levels arrive in time order, so the stale ones sit at the front.
+  levels.splice(0, levels.findIndex(sample => sample.t >= cutoff))
 }
 
 function pushDemoLevel() {
@@ -132,7 +132,11 @@ function shareReading(): ShareReading {
       },
       ...statsRows(),
     ],
-    chart: { samples: samples.value, series: 1 },
+    // A copy: the window keeps changing in place while the card draws.
+    chart: {
+      samples: [...samples.value],
+      series: 1,
+    },
     time: latest.value?.timestamp,
   }
 }

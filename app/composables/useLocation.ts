@@ -101,100 +101,100 @@ export function useLocation(options: UseLocationOptions = {}) {
     }
   }
 
-  async function start() {
-    await stop()
-    if (unmounted)
-      return
+  function startDemo() {
+    demoStart = Date.now()
+    tick()
+    status.value = 'ready'
+    if (watch)
+      startTicking()
+  }
 
-    const current = ++session
-    const isCurrent = () => !unmounted && current === session
+  /** Resolves true when a one-off read may go ahead without asking; otherwise the status says why. */
+  async function hasPermission(isCurrent: () => boolean): Promise<boolean> {
+    let permission: PermissionStatus | null = null
+    try {
+      permission = await Geolocation.checkPermissions()
+    }
+    catch (error) {
+      if (!isCurrent())
+        return false
 
-    errorKind.value = null
-    permissionDenied.value = false
-    now.value = Date.now()
+      const kind = classifyLocationError(error)
+      if (kind === 'denied' || kind === 'services-disabled') {
+        applyError(error)
+        return false
+      }
 
-    if (demo.value) {
-      demoStart = Date.now()
-      tick()
-      status.value = 'ready'
-      if (watch)
-        startTicking()
-      return
+      status.value = 'prompt'
+      return false
     }
 
-    if (!watch) {
-      status.value = 'loading'
+    if (!isCurrent())
+      return false
 
-      let permission: PermissionStatus | null = null
-      try {
-        permission = await Geolocation.checkPermissions()
-      }
-      catch (error) {
-        if (!isCurrent())
-          return
+    if (!isGranted(permission)) {
+      const denied = permission?.location === 'denied' || permission?.coarseLocation === 'denied'
+      permissionDenied.value = denied
+      errorKind.value = denied ? 'denied' : null
+      status.value = denied ? 'denied' : 'prompt'
+      return false
+    }
 
-        const kind = classifyLocationError(error)
-        if (kind === 'denied' || kind === 'services-disabled') {
-          applyError(error)
-          return
-        }
+    return true
+  }
 
-        status.value = 'prompt'
-        return
-      }
+  async function startOnce(isCurrent: () => boolean) {
+    status.value = 'loading'
+    if (!await hasPermission(isCurrent))
+      return
 
+    try {
+      const currentPosition = await Geolocation.getCurrentPosition(POSITION_OPTIONS)
       if (!isCurrent())
         return
 
+      position.value = currentPosition
+      now.value = Date.now()
+      status.value = 'ready'
+    }
+    catch (error) {
+      if (!isCurrent())
+        return
+      applyError(error)
+    }
+  }
+
+  /** Resolves true when the watch may start; the web asks on its first read instead. */
+  async function requestWatchPermission(isCurrent: () => boolean): Promise<boolean> {
+    if (getAppPlatform() === 'web')
+      return true
+
+    try {
+      const permission = await Geolocation.requestPermissions({
+        permissions: ['location'],
+      })
+      if (!isCurrent())
+        return false
+
       if (!isGranted(permission)) {
-        const denied = permission?.location === 'denied' || permission?.coarseLocation === 'denied'
-        permissionDenied.value = denied
-        errorKind.value = denied ? 'denied' : null
-        status.value = denied ? 'denied' : 'prompt'
-        return
+        permissionDenied.value = true
+        errorKind.value = 'denied'
+        status.value = 'denied'
+        return false
       }
-
-      try {
-        const currentPosition = await Geolocation.getCurrentPosition(POSITION_OPTIONS)
-        if (!isCurrent())
-          return
-
-        position.value = currentPosition
-        now.value = Date.now()
-        status.value = 'ready'
-      }
-      catch (error) {
-        if (!isCurrent())
-          return
-        applyError(error)
-      }
-      return
+      return true
     }
+    catch (error) {
+      if (isCurrent())
+        applyError(error)
+      return false
+    }
+  }
 
+  async function startWatch(isCurrent: () => boolean) {
     status.value = 'loading'
-
-    if (getAppPlatform() !== 'web') {
-      try {
-        const permission = await Geolocation.requestPermissions({
-          permissions: ['location'],
-        })
-        if (!isCurrent())
-          return
-
-        if (!isGranted(permission)) {
-          permissionDenied.value = true
-          errorKind.value = 'denied'
-          status.value = 'denied'
-          return
-        }
-      }
-      catch (error) {
-        if (!isCurrent())
-          return
-        applyError(error)
-        return
-      }
-    }
+    if (!await requestWatchPermission(isCurrent))
+      return
 
     status.value = 'waiting'
     startTicking()
@@ -214,13 +214,8 @@ export function useLocation(options: UseLocationOptions = {}) {
           return
         }
 
-        if (next) {
-          position.value = next
-          now.value = Date.now()
-          errorKind.value = null
-          permissionDenied.value = false
-          status.value = 'ready'
-        }
+        if (next)
+          applyPosition(next)
       })
 
       if (!isCurrent() || failed) {
@@ -241,6 +236,34 @@ export function useLocation(options: UseLocationOptions = {}) {
       stopTicking()
       applyError(error)
     }
+  }
+
+  function applyPosition(next: Position) {
+    position.value = next
+    now.value = Date.now()
+    errorKind.value = null
+    permissionDenied.value = false
+    status.value = 'ready'
+  }
+
+  async function start() {
+    await stop()
+    if (unmounted)
+      return
+
+    const current = ++session
+    const isCurrent = () => !unmounted && current === session
+
+    errorKind.value = null
+    permissionDenied.value = false
+    now.value = Date.now()
+
+    if (demo.value)
+      startDemo()
+    else if (watch)
+      await startWatch(isCurrent)
+    else
+      await startOnce(isCurrent)
   }
 
   onMounted(() => {

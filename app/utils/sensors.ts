@@ -247,6 +247,16 @@ export const SERIES_DASHES = [
   '2 2.5 6 2.5',
 ]
 
+/** The CSS border style closest to each of `SERIES_DASHES`, for the chart legend. */
+export const SERIES_BORDER_STYLES = [
+  'solid',
+  'dashed',
+  'dotted',
+  'dashed',
+  'dashed',
+  'dotted',
+]
+
 export function sensorByKey(key: string): SensorMeta | undefined {
   return sensorCatalog.find(sensor => sensor.key === key)
 }

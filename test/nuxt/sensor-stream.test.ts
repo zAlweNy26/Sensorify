@@ -20,20 +20,39 @@ const remove = vi.fn(async () => {})
 let emit: ((data: SensorResult) => void) | undefined
 
 const Harness = defineComponent({
-  setup() {
-    const { status, error, values, togglePause } = useSensorStream('ACCELEROMETER', 'accelerometer')
+  props: { preview: Boolean },
+  setup(props) {
+    const { status, error, values, samples, togglePause } = useSensorStream({
+      type: 'ACCELEROMETER',
+      key: 'accelerometer',
+      preview: props.preview,
+    })
 
     return () => h('div', [
       h('span', { 'data-testid': 'status' }, status.value),
       h('span', { 'data-testid': 'error' }, error.value ?? ''),
       h('span', { 'data-testid': 'values' }, values.value.join(',')),
+      h('span', { 'data-testid': 'samples' }, samples.value.length),
+      h('span', { 'data-testid': 'first' }, samples.value[0]?.t),
       h('button', { type: 'button', onClick: togglePause }, 'Pause'),
     ])
   },
 })
 
-async function mountHarness() {
-  const wrapper = await mountSuspended(Harness)
+function useFakeTimers() {
+  vi.useFakeTimers({
+    toFake: [
+      'setTimeout',
+      'clearTimeout',
+      'setInterval',
+      'clearInterval',
+      'Date',
+    ],
+  })
+}
+
+async function mountHarness(props: { preview?: boolean } = {}) {
+  const wrapper = await mountSuspended(Harness, { props })
   await flushPromises()
   return {
     wrapper,
@@ -76,6 +95,7 @@ afterEach(() => {
 
 describe('sensor stream', () => {
   it('shows readings, and holds them while paused', async () => {
+    useFakeTimers()
     const { wrapper, text } = await mountHarness()
 
     // Nothing read yet, so resuming goes back to waiting.
@@ -94,7 +114,7 @@ describe('sensor stream', () => {
     emit!({
       values: [4, 5, 6],
     })
-    await new Promise(resolve => setTimeout(resolve, 250))
+    await vi.advanceTimersByTimeAsync(250)
     expect(text('status')).toBe('paused')
     expect(text('values')).toBe('1,2,3')
 
@@ -125,15 +145,20 @@ describe('sensor stream', () => {
     wrapper.unmount()
   })
 
+  it('keeps only the latest 6000 readings', async () => {
+    useFakeTimers()
+    const { wrapper, text } = await mountHarness({ preview: true })
+    const firstReading = Number(text('first'))
+
+    // One demo reading lands every 100 ms at the balanced rate.
+    await vi.advanceTimersByTimeAsync(600_000)
+    expect(text('samples')).toBe('6000')
+    expect(Number(text('first'))).toBeGreaterThan(firstReading)
+    wrapper.unmount()
+  })
+
   it('becomes unavailable when no reading arrives in time', async () => {
-    vi.useFakeTimers({
-      toFake: [
-        'setTimeout',
-        'clearTimeout',
-        'setInterval',
-        'clearInterval',
-      ],
-    })
+    useFakeTimers()
     const { wrapper, text } = await mountHarness()
 
     expect(text('status')).toBe('waiting')

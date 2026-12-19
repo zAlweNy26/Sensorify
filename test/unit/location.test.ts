@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import {
   classifyLocationError,
   formatCoordinate,
@@ -60,6 +60,21 @@ describe('fix age and time formatting', () => {
   it('formats fix timestamps', () => {
     expect(formatFixTime(undefined, 'en-GB')).toBe('—')
     expect(formatFixTime(1_700_000_000_000, 'en-GB')).toMatch(/\d{2}:\d{2}:\d{2}/)
+  })
+
+  it('builds each formatter once per locale', () => {
+    const relative = vi.spyOn(Intl, 'RelativeTimeFormat')
+    const time = vi.spyOn(Intl, 'DateTimeFormat')
+
+    for (const now of [11_000, 12_000, 13_000]) {
+      formatFixAge(10_000, now, 'pt-BR')
+      formatFixTime(now, 'pt-BR')
+    }
+
+    expect(relative).toHaveBeenCalledTimes(1)
+    expect(time).toHaveBeenCalledTimes(1)
+    expect(formatFixAge(10_000, 13_000, 'pt-BR')).toBe('há 3 segundos')
+    vi.restoreAllMocks()
   })
 })
 

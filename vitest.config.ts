@@ -27,7 +27,9 @@ export default defineConfig({
       }),
     ],
     coverage: {
-      enabled: true,
+      // CI runs `bun run test --run` and must keep the 80% gate; local runs skip coverage
+      // for speed, and `bun run test:coverage` turns it on.
+      enabled: process.env.CI === 'true',
       provider: 'v8',
       thresholds: {
         lines: 80,

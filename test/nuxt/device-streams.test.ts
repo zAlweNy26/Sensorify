@@ -111,7 +111,7 @@ describe('leaving while a page is still loading', () => {
 
     const wrapper = await mountSuspended(defineComponent({
       setup() {
-        useSensorStream('ACCELEROMETER', 'accelerometer')
+        useSensorStream({ type: 'ACCELEROMETER', key: 'accelerometer' })
         return () => null
       },
     }))
