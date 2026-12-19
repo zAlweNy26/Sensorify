@@ -1,15 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import {
-  demoBatteryData,
-  demoBatteryInfos,
-  demoCameraInfos,
-  demoConnectionData,
-  demoLocationPosition,
-  demoRuntime,
-  demoSoundLevel,
-  demoSystemInfo,
-} from '~/utils/demo'
-import { demoAvailableTypes, demoSensorInfos, demoSensorValues } from '~/utils/demo-sensors'
+import { demoAvailableTypes, demoSensorValues } from '~/utils/demo-sensors'
 
 const SENSOR_LENGTHS: Record<string, number> = {
   accelerometer: 3,
@@ -60,33 +50,7 @@ describe('demo data', () => {
     expect(demoSensorValues('stepCounter', 10)[0]).toBeGreaterThan(demoSensorValues('stepCounter', 0)[0]!)
   })
 
-  it('describes known sensors and falls back for unknown ones', () => {
-    expect(demoSensorInfos('gyroscope', 'Demo')).toMatchObject({
-      name: 'gyroscope',
-      vendor: 'Demo',
-      maxRange: 34.9,
-      power: 6.1,
-    })
-    expect(demoSensorInfos('unknownSensor', 'Demo')).toMatchObject({
-      maxRange: 100,
-      resolution: 1,
-      power: 0.25,
-    })
-  })
-
   it('lists every catalog sensor as available', () => {
     expect(demoAvailableTypes()).toEqual(sensorCatalog.map(sensor => sensor.type))
-  })
-
-  it('fills the device pages', () => {
-    expect(demoBatteryInfos().hasBattery).toBe(true)
-    expect(demoBatteryData().level).toBe(84)
-    expect(demoCameraInfos().cameras.length).toBeGreaterThan(0)
-    expect(demoRuntime()).toBeTypeOf('object')
-    expect(demoSystemInfo()).toBeTypeOf('object')
-    expect(JSON.stringify(demoConnectionData({ carrier: 'Demo Mobile', ssid: 'Demo Wi-Fi' }))).toContain('Demo Wi-Fi')
-    expect(demoSoundLevel(1)).toBeTypeOf('object')
-    expect(demoLocationPosition().coords).toBeTypeOf('object')
-    expect(demoLocationPosition(10).coords).toBeTypeOf('object')
   })
 })

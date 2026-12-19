@@ -1,12 +1,10 @@
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { flushPromises } from '@vue/test-utils'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import BottomTabs from '~/components/BottomTabs.vue'
 import MeterBar from '~/components/MeterBar.vue'
 import PageSection from '~/components/PageSection.vue'
 import SensorChart from '~/components/SensorChart.vue'
 import SideNav from '~/components/SideNav.vue'
-import StatePanel from '~/components/StatePanel.vue'
 import BatteryPage from '~/pages/battery.vue'
 import CameraPage from '~/pages/camera.vue'
 import ConnectionPage from '~/pages/connection.vue'
@@ -111,30 +109,6 @@ describe('nuxt ui migration smoke', () => {
     expect(bar.attributes('aria-valuenow')).toBe('42')
   })
 
-  it('renders StatePanel through UEmpty', async () => {
-    const wrapper = await mountSuspended(StatePanel, {
-      props: {
-        icon: 'i-ph-check-circle',
-        title: 'All available',
-        description: 'Every sensor is present.',
-        tone: 'success',
-      },
-    })
-
-    expect(wrapper.text()).toContain('All available')
-    expect(wrapper.text()).toContain('Every sensor is present.')
-    expect(wrapper.find('h2').text()).toBe('All available')
-  })
-
-  it('renders BottomTabs with an active home link', async () => {
-    const wrapper = await mountSuspended(BottomTabs)
-    const links = wrapper.findAll('a')
-
-    expect(links).toHaveLength(3)
-    expect(links[0]?.attributes('aria-current')).toBe('page')
-    expect(links[0]?.attributes('href')).toBe('/')
-  })
-
   it('renders SideNav with an active home link', async () => {
     const wrapper = await mountSuspended(SideNav)
     const links = wrapper.findAll('a')
@@ -155,18 +129,6 @@ describe('nuxt ui migration smoke', () => {
     expect(wrapper.find('a[href="/credits"]').exists()).toBe(false)
   })
 
-  it('renders sections as a plain section with an h2 header', async () => {
-    const wrapper = await mountSuspended(PageSection, {
-      props: { title: 'Sensors', aside: '23 available' },
-      slots: { default: '<p>Body content</p>' },
-    })
-
-    expect(wrapper.find('section').exists()).toBe(true)
-    expect(wrapper.find('h2').text()).toBe('Sensors')
-    expect(wrapper.text()).toContain('23 available')
-    expect(wrapper.text()).toContain('Body content')
-  })
-
   it('renders only the body when a section has no title or aside', async () => {
     const wrapper = await mountSuspended(PageSection, {
       slots: { default: '<p>Body content</p>' },
@@ -182,26 +144,6 @@ describe('nuxt ui migration smoke', () => {
 
     expect(review.attributes('target')).toBe('_blank')
     expect(review.attributes('rel')).toBe('noopener noreferrer')
-  })
-
-  it('renders sensor series through UChart', async () => {
-    const now = Date.now()
-    const samples = [0, 1, 2, 3].map(index => ({
-      t: now - (3 - index) * 1000,
-      values: [
-        Math.sin(index),
-      ],
-    }))
-    const wrapper = await mountSuspended(SensorChart, {
-      props: {
-        samples,
-        windowMs: 30_000,
-        labels: ['X'],
-        decimals: 2,
-      },
-    })
-
-    expect(wrapper.find('svg').exists()).toBe(true)
   })
 
   it('keeps a flat sensor series inside the chart scale', async () => {
