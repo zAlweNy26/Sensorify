@@ -4,10 +4,25 @@ import {
   formatBytes,
   formatFixed,
   formatFrequency,
+  formatPatchDate,
   seriesStats,
 } from '../../app/utils/format'
 
 describe('format utilities', () => {
+  it('formats Android security patch dates in the UI locale', () => {
+    expect(formatPatchDate('2026-11-01', 'it-IT')).toBe('1 novembre 2026')
+    expect(formatPatchDate('2026-11-01', 'de-DE')).toBe('1. November 2026')
+    expect(formatPatchDate('2026-11-01', 'en-GB')).toBe('1 November 2026')
+    expect(formatPatchDate('2026-11-05', 'en')).toBe('5 November 2026')
+  })
+
+  it('returns unrecognised patch values unchanged and keeps missing values missing', () => {
+    expect(formatPatchDate('2026-11', 'en-GB')).toBe('2026-11')
+    expect(formatPatchDate('not a date', 'en-GB')).toBe('not a date')
+    expect(formatPatchDate(null, 'en-GB')).toBeNull()
+    expect(formatPatchDate(undefined, 'en-GB')).toBeUndefined()
+  })
+
   it('formats byte sizes with sensible precision', () => {
     expect(formatBytes(0, 'en-GB')).toBe('0 B')
     expect(formatBytes(1024, 'en-GB')).toBe('1 KB')

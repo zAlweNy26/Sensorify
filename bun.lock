@@ -24,7 +24,7 @@
         "@danyalwe/capacitor-connection": "^1.2.2",
         "@danyalwe/capacitor-sensors": "^1.2.2",
         "@danyalwe/capacitor-sound": "^0.1.2",
-        "@danyalwe/capacitor-systeminfo": "^1.2.2",
+        "@danyalwe/capacitor-systeminfo": "^1.2.3",
         "@nuxt/eslint": "^1.17.0",
         "@nuxt/test-utils": "^4.5.0",
         "@nuxt/ui": "^4.13.3",
@@ -173,7 +173,7 @@
 
     "@danyalwe/capacitor-sound": ["@danyalwe/capacitor-sound@0.1.2", "", { "peerDependencies": { "@capacitor/core": ">=9.0.0" } }, "sha512-ViagcQGneP6tXz8g8te4m4O6232y9fBjXMJYVTMjyv+we7UGuAfaCcel8x+Auueoh7do7DgcpyRj9zMrBH2zLg=="],
 
-    "@danyalwe/capacitor-systeminfo": ["@danyalwe/capacitor-systeminfo@1.2.2", "", { "dependencies": { "platform": "^1.3.6" }, "peerDependencies": { "@capacitor/core": ">=9.0.0" } }, "sha512-SzfH6be5mKkjy/fR3JMQhV0RRcRkVhnDWJUw1+kE4Eiddj4rJiYEvzghHp2PmyppaokdunRQUhkO/vbtwe84bw=="],
+    "@danyalwe/capacitor-systeminfo": ["@danyalwe/capacitor-systeminfo@1.2.3", "", { "dependencies": { "platform": "^1.3.6" }, "peerDependencies": { "@capacitor/core": ">=9.0.0" } }, "sha512-qmFeoXCA6vgf/+i06e9OYwDZsGydYa4NBZLHEfrhRsk5MwlR2fNURqeCcTlswThmAyCo5Hb5wIg3tOjZ+Y1tTw=="],
 
     "@devframes/agentic": ["@devframes/agentic@1.4.0", "", { "dependencies": { "@modelcontextprotocol/client": "^2.4.0", "@modelcontextprotocol/server": "^2.4.0", "h3": "^2.0.8", "pathe": "^2.0.3" }, "peerDependencies": { "devframe": "1.4.0" } }, "sha512-SSjopXcQ4kXc1uKntx1kG4bHCMCc5FUnkdovm6/3ukDLFe6eI8MQhw9ZB3/+h/fyUs69t0rMxfQ/G4LJO9NY8Q=="],
 

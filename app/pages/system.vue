@@ -103,7 +103,7 @@ function shareReading(): ShareReading {
           <DefRow :label="t('system.os')" :value="infos.osName" />
           <DefRow :label="t('system.osVersion')" :value="infos.osVersion" mono />
           <DefRow :label="t('system.sdk')" :value="softwareValue" mono />
-          <DefRow :label="t('system.securityPatch')" :value="infos.securityPatch" mono />
+          <DefRow :label="t('system.securityPatch')" :value="formatPatchDate(infos.securityPatch, locale)" mono />
           <DefRow :label="t('system.uiVersion')" :value="infos.uiVersion" mono />
           <DefRow :label="t('system.bootloader')" :value="infos.bootloaderVersion" mono />
           <DefRow :label="t('system.abis')" :value="infos.supportedABIs?.join(', ')" mono />
