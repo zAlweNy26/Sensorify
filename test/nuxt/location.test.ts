@@ -81,7 +81,11 @@ vi.mock('@danyalwe/capacitor-camera', () => ({ CameraInfo: cameraMock }))
 vi.mock('@danyalwe/capacitor-connection', () => ({ Connection: connectionMock }))
 vi.mock('@danyalwe/capacitor-sensors', () => ({ Sensors: sensorsMock }))
 vi.mock('@danyalwe/capacitor-systeminfo', () => ({ SystemInfo: systemInfoMock }))
-vi.mock('maplibre-gl', () => ({ Map: maplibreMock.Map, Marker: maplibreMock.Marker }))
+vi.mock('maplibre-gl', () => ({
+  Map: maplibreMock.Map,
+  Marker: maplibreMock.Marker,
+  setWorkerUrl: vi.fn(),
+}))
 
 const platformSpy = vi.spyOn(Capacitor, 'getPlatform')
 
@@ -426,6 +430,33 @@ describe('gps page', () => {
 
     expect(wrapper.text()).toContain('Location request timed out')
     expect(wrapper.findAll('button').some(button => button.text().includes('Retry'))).toBe(true)
+
+    wrapper.unmount()
+  })
+
+  it('expands the map card with the button and collapses it back', async () => {
+    const wrapper = await mountSuspended(GpsPage, { route: '/gps' })
+    await flushPromises()
+
+    const card = () => wrapper.find('[role="region"][aria-label="Map preview"]')
+    expect(card().classes()).toContain('h-44')
+
+    const expand = wrapper.find('button[aria-label="Expand map"]')
+    expect(expand.attributes('aria-expanded')).toBe('false')
+    await expand.trigger('click')
+    await flushPromises()
+
+    expect(card().classes()).toContain('h-[60svh]')
+    expect(card().classes()).not.toContain('h-44')
+    const collapse = wrapper.find('button[aria-label="Collapse map"]')
+    expect(collapse.attributes('aria-expanded')).toBe('true')
+
+    await collapse.trigger('click')
+    await flushPromises()
+
+    expect(card().classes()).toContain('h-44')
+    expect(card().classes()).not.toContain('h-[60svh]')
+    expect(wrapper.find('button[aria-label="Expand map"]').attributes('aria-expanded')).toBe('false')
 
     wrapper.unmount()
   })

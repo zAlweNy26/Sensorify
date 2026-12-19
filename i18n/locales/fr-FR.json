@@ -75,6 +75,8 @@
     "unavailableHint": "Cet appareil ou ce navigateur ne peut pas fournir votre position pour le moment.",
     "errorHint": "Impossible de lire votre position. Réessayez.",
     "mapTitle": "Aperçu de la carte",
+    "expandMap": "Agrandir la carte",
+    "collapseMap": "Réduire la carte",
     "mapUnavailable": "Aperçu de la carte indisponible",
     "mapDataFrom": "Données de"
   },

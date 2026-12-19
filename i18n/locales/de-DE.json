@@ -75,6 +75,8 @@
     "unavailableHint": "Dieses Gerät oder dieser Browser kann deinen Standort gerade nicht bereitstellen.",
     "errorHint": "Dein Standort konnte nicht gelesen werden. Versuche es erneut.",
     "mapTitle": "Kartenvorschau",
+    "expandMap": "Karte vergrößern",
+    "collapseMap": "Karte verkleinern",
     "mapUnavailable": "Kartenvorschau nicht verfügbar",
     "mapDataFrom": "Daten von"
   },

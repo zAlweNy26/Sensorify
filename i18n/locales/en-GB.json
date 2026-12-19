@@ -75,6 +75,8 @@
     "unavailableHint": "This device or browser cannot provide your location right now.",
     "errorHint": "Couldn't read your location. Try again.",
     "mapTitle": "Map preview",
+    "expandMap": "Expand map",
+    "collapseMap": "Collapse map",
     "mapUnavailable": "Map preview unavailable",
     "mapDataFrom": "Data from"
   },

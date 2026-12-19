@@ -17,6 +17,7 @@ const DARK_STYLE = 'https://tiles.openfreemap.org/styles/dark'
 const mapEl = useTemplateRef('mapEl')
 const mapReady = ref(false)
 const mapError = ref(false)
+const expanded = ref(false)
 
 let map: MapLibreMap | null = null
 let marker: Marker | null = null
@@ -127,7 +128,8 @@ onBeforeUnmount(() => {
 
 <template>
   <div
-    class="relative h-44 overflow-hidden rounded-lg border border-muted bg-elevated"
+    class="relative overflow-hidden rounded-lg border border-muted bg-elevated transition-[height] duration-300 motion-reduce:transition-none"
+    :class="expanded ? 'h-[60svh] min-h-44' : 'h-44'"
     role="region"
     :aria-label="t('gps.mapTitle')"
   >
@@ -153,9 +155,22 @@ onBeforeUnmount(() => {
       />
     </div>
 
+    <UButton
+      v-if="!mapError && mapReady"
+      type="button"
+      color="neutral"
+      variant="outline"
+      square
+      class="absolute top-1 right-1 z-10 size-10 justify-center bg-default"
+      :icon="expanded ? 'i-ph-arrows-in' : 'i-ph-arrows-out'"
+      :aria-label="expanded ? t('gps.collapseMap') : t('gps.expandMap')"
+      :aria-expanded="expanded"
+      @click="expanded = !expanded"
+    />
+
     <div
       v-if="!mapError && mapReady"
-      class="absolute right-1 bottom-1 z-10 rounded bg-elevated/90 px-1.5 py-0.5 text-xs text-muted"
+      class="absolute right-1 bottom-1 z-10 rounded px-1.5 py-0.5 text-xs text-muted"
     >
       <ULink
         href="https://www.openstreetmap.org/copyright"
