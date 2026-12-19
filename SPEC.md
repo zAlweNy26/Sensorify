@@ -43,6 +43,8 @@ Built topic by topic with the owner on 2026-12-18. Each row shows its own status
 - Stay on TypeScript 6. Moving to 7 is a later, separate change.
 - Use the owner's Capacitor plugins from npm. Local `file:` links are gone.
 - `@prettier/plugin-xml` is removed (no Prettier).
+- `@capacitor-community/admob` `^9.1.0` is added (owner, 2026-12-19). Android only. It bundles Google Mobile Ads and UMP; do not add a second Mobile Ads dependency.
+- Ads (owner, 2026-12-19): one AdMob adaptive banner at the top of the home screen, below the status bar. UMP consent runs first; no consent means no ads. Test ads everywhere except the CI release build.
 
 ---
 

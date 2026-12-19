@@ -50,7 +50,12 @@ jobs:
       - name: Test
         run: bun run test --run
 
+      # Real ads only in the push release build. Pull requests keep test ads.
+      # ADMOB_BANNER_ID is a repository variable: an ad unit ID ships in the app, so it is not a secret.
       - name: Build the web app and sync it to Android
+        env:
+          NUXT_PUBLIC_ADS_TESTING: ${{ github.event_name == 'push' && 'false' || 'true' }}
+          NUXT_PUBLIC_ADMOB_BANNER_ID: ${{ github.event_name == 'push' && vars.ADMOB_BANNER_ID || '' }}
         run: |
           bun run generate
           bunx cap sync android

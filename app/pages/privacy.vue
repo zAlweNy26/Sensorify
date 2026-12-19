@@ -8,7 +8,7 @@ interface PolicySection {
 definePageMeta({ titleKey: 'privacy.title', parent: '/settings' })
 
 const contactEmail = 'alwe.dev@gmail.com'
-const lastUpdated = '2026-12-18'
+const lastUpdated = '2026-12-19'
 
 const { t, locale } = useI18n()
 
@@ -103,7 +103,9 @@ const sections = computed<PolicySection[]>(() => [
         {{ section.body }}
       </p>
       <p v-if="section.email" class="mt-1.5 text-base leading-relaxed text-muted">
-        <ULink :href="`mailto:${section.email}`" class="break-all text-primary underline">{{ section.email }}</ULink>
+        <ULink :href="`mailto:${section.email}`" class="break-all text-primary underline">
+          {{ section.email }}
+        </ULink>
       </p>
     </section>
   </div>

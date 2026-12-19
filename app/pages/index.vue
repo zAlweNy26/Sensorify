@@ -21,6 +21,7 @@ const { usage } = useSystem()
 const { cameras } = useCameras()
 const { available, missing, status, errorMessage, reload } = useSensorCatalog()
 const { status: locationStatus } = useLocation()
+useAdBanner()
 
 const NO_READING: TileReading = { value: '—' }
 

@@ -2,6 +2,7 @@
 const { t, locale } = useI18n()
 const colorMode = useColorMode()
 const route = useRoute()
+const { bannerOffset } = useAds()
 
 const themeColor = computed(() => (colorMode.value === 'dark'
   ? '#0b0e0c'
@@ -40,7 +41,11 @@ useHead(() => ({
       {{ t('nav.skip') }}
     </a>
 
-    <div class="flex h-dvh w-full flex-col overflow-hidden bg-default pt-safe px-safe">
+    <!-- The top ad banner is a native view over the app: move everything below it. -->
+    <div
+      class="flex h-dvh w-full flex-col overflow-hidden bg-default pt-[calc(env(safe-area-inset-top)_+_var(--banner-offset,0px))] px-safe"
+      :style="{ '--banner-offset': `${bannerOffset}px` }"
+    >
       <NuxtRouteAnnouncer />
       <h1 class="sr-only">
         {{ title }}

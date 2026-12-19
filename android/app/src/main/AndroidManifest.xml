@@ -40,6 +40,12 @@
                 android:resource="@xml/file_paths"
             />
         </provider>
+
+        <!-- The AdMob app ID is public: it ships in every APK. -->
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="@string/admob_app_id"
+        />
     </application>
 
     <!-- Permissions -->
@@ -51,6 +57,8 @@
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <!-- Declared here so ads do not depend on what the ads SDK merges in. -->
+    <uses-permission android:name="com.google.android.gms.permission.AD_ID" />
 
     <!-- The connection plugin asks for it; SIM details work without it. -->
     <uses-permission android:name="android.permission.READ_PHONE_STATE" tools:node="remove" />

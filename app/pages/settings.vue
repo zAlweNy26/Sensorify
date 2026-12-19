@@ -8,9 +8,11 @@ const colorMode = useColorMode()
 const runtimeConfig = useRuntimeConfig()
 const { unitSystem, chartWindow, samplingRate, keepAwake, lockOrientation } = usePreferences()
 const chartWindows = useChartWindows()
+const { privacyOptionsRequired, showPrivacyOptions } = useAds()
 
 const reviewUrl = 'https://play.google.com/store/apps/details?id=it.alwe.sensorify'
 const version = computed(() => String(runtimeConfig.public.appVersion ?? ''))
+const linkRowClass = 'flex min-h-12 w-full items-center justify-between border-b border-muted text-left text-base text-default transition-colors last:border-b-0 hover:bg-elevated'
 
 const appearance = computed(() => [
   {
@@ -159,18 +161,27 @@ function setTheme(preference: string) {
           :href="reviewUrl"
           target="_blank"
           rel="noopener noreferrer"
-          class="flex min-h-12 items-center justify-between border-b border-muted text-base text-default transition-colors hover:bg-elevated"
+          :class="linkRowClass"
         >
           <span>{{ t('settings.review') }}</span>
           <UIcon name="i-ph-arrow-square-out" class="size-4 text-dimmed" />
         </ULink>
         <NuxtLink
           to="/privacy"
-          class="flex min-h-12 items-center justify-between border-b border-muted text-base text-default transition-colors last:border-b-0 hover:bg-elevated"
+          :class="linkRowClass"
         >
           <span>{{ t('settings.privacy') }}</span>
           <UIcon name="i-ph-caret-right" class="size-4 text-dimmed" />
         </NuxtLink>
+        <button
+          v-if="privacyOptionsRequired"
+          type="button"
+          :class="linkRowClass"
+          @click="showPrivacyOptions"
+        >
+          <span>{{ t('settings.adPrivacy') }}</span>
+          <UIcon name="i-ph-caret-right" class="size-4 text-dimmed" />
+        </button>
       </div>
     </PageSection>
   </div>

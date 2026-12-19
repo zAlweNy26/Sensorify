@@ -44,6 +44,10 @@ export default defineNuxtConfig({
   runtimeConfig: {
     public: {
       appVersion: pkg.version,
+      // Test ads by default. Only the CI release build sets NUXT_PUBLIC_ADS_TESTING=false
+      // and NUXT_PUBLIC_ADMOB_BANNER_ID; ad unit IDs ship in the app, so they are not secrets.
+      adsTesting: true,
+      admobBannerId: '',
     },
   },
 
@@ -74,6 +78,7 @@ export default defineNuxtConfig({
     },
     optimizeDeps: {
       include: [
+        '@capacitor-community/admob',
         '@danyalwe/capacitor-sensors',
         '@danyalwe/capacitor-systeminfo',
         '@danyalwe/capacitor-battery',

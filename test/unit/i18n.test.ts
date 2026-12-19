@@ -29,4 +29,14 @@ describe('locale catalogs', () => {
       expect(leafKeys(catalog), locale).toEqual(reference)
     }
   })
+
+  it('disclose the Android ads SDK in the privacy policy', () => {
+    for (const locale of locales) {
+      const { privacy } = JSON.parse(readFileSync(new URL(`../../i18n/locales/${locale}.json`, import.meta.url), 'utf8'))
+      expect(privacy.thirdPartiesBody, locale).toContain('Google AdMob')
+      expect(privacy.thirdPartiesBody, locale).toContain('policies.google.com/privacy')
+      expect(privacy.thirdPartiesBody, locale).toContain('{store}')
+      expect(privacy.legalBasesBody, locale).toContain('Google AdMob')
+    }
+  })
 })
