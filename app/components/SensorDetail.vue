@@ -256,6 +256,9 @@ const specs = computed(() => {
             </div>
           </div>
 
+          <CompassDial v-if="meta.key === 'absoluteOrientation'" class="mt-4" :values="values" />
+          <BubbleLevel v-else-if="meta.key === 'accelerometer'" class="mt-4" :values="values" :demo="demo" />
+
           <div class="mt-4 flex items-center gap-2">
             <UTabs
               v-model="windowMs"

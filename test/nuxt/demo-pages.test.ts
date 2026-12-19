@@ -68,7 +68,24 @@ describe('demo mode', () => {
     [
       '/sensor/accelerometer',
       SensorPage,
-      ['Preview', 'Live', 'm/s²', 'Resultant'],
+      [
+        'Preview',
+        'Live',
+        'm/s²',
+        'Resultant',
+        'Front to back',
+        'Side to side',
+      ],
+    ],
+    [
+      '/sensor/absoluteOrientation',
+      SensorPage,
+      [
+        'Preview',
+        'Compass',
+        '°',
+        'Magnetic north',
+      ],
     ],
   ])('renders %s without untranslated labels', async (route, page, texts) => {
     const wrapper = await mountSuspended(page, { route })
@@ -76,7 +93,7 @@ describe('demo mode', () => {
 
     for (const text of texts)
       expect(wrapper.text()).toContain(text)
-    expect(wrapper.text()).not.toMatch(/NaN|undefined|\[object|\b(?:common|connection|battery|camera|features|sensors)\.[a-z]/)
+    expect(wrapper.text()).not.toMatch(/NaN|undefined|\[object|\b(?:common|compass|connection|battery|camera|features|level|sensors|sound)\.[a-z]/)
     wrapper.unmount()
   })
 

@@ -80,6 +80,32 @@
     "mapUnavailable": "Map preview unavailable",
     "mapDataFrom": "Data from"
   },
+  "compass": {
+    "title": "Compass",
+    "magneticNorth": "Magnetic north",
+    "flatHint": "Hold the phone flat, away from magnets and metal.",
+    "calibrateHint": "If the direction looks wrong, move the phone in a figure 8.",
+    "dialAria": "Compass dial, {heading}",
+    "points": {
+      "n": "N",
+      "ne": "NE",
+      "e": "E",
+      "se": "SE",
+      "s": "S",
+      "sw": "SW",
+      "w": "W",
+      "nw": "NW"
+    }
+  },
+  "level": {
+    "title": "Level",
+    "frontBack": "Front to back",
+    "sideToSide": "Side to side",
+    "flat": "Flat",
+    "tilted": "Tilted",
+    "hint": "Lay the phone on the surface you want to check.",
+    "bubbleAria": "Bubble level: {pitch} front to back, {roll} side to side"
+  },
   "camera": {
     "title": "Camera",
     "count": "{count} camera | {count} cameras",

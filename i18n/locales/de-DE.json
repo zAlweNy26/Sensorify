@@ -80,6 +80,32 @@
     "mapUnavailable": "Kartenvorschau nicht verfügbar",
     "mapDataFrom": "Daten von"
   },
+  "compass": {
+    "title": "Kompass",
+    "magneticNorth": "Magnetischer Norden",
+    "flatHint": "Halte das Telefon waagerecht, fern von Magneten und Metall.",
+    "calibrateHint": "Wenn die Richtung falsch wirkt, bewege das Telefon in Form einer 8.",
+    "dialAria": "Kompassrose, {heading}",
+    "points": {
+      "n": "N",
+      "ne": "NO",
+      "e": "O",
+      "se": "SO",
+      "s": "S",
+      "sw": "SW",
+      "w": "W",
+      "nw": "NW"
+    }
+  },
+  "level": {
+    "title": "Wasserwaage",
+    "frontBack": "Vor und zurück",
+    "sideToSide": "Seitlich",
+    "flat": "Waagerecht",
+    "tilted": "Geneigt",
+    "hint": "Lege das Telefon auf die Fläche, die du prüfen willst.",
+    "bubbleAria": "Wasserwaage: {pitch} vor und zurück, {roll} seitlich"
+  },
   "camera": {
     "title": "Kamera",
     "count": "{count} Kamera | {count} Kameras",

@@ -80,6 +80,32 @@
     "mapUnavailable": "Anteprima mappa non disponibile",
     "mapDataFrom": "Dati da"
   },
+  "compass": {
+    "title": "Bussola",
+    "magneticNorth": "Nord magnetico",
+    "flatHint": "Tieni il telefono in piano, lontano da calamite e metallo.",
+    "calibrateHint": "Se la direzione sembra sbagliata, muovi il telefono a forma di 8.",
+    "dialAria": "Quadrante della bussola, {heading}",
+    "points": {
+      "n": "N",
+      "ne": "NE",
+      "e": "E",
+      "se": "SE",
+      "s": "S",
+      "sw": "SO",
+      "w": "O",
+      "nw": "NO"
+    }
+  },
+  "level": {
+    "title": "Livella",
+    "frontBack": "Avanti-indietro",
+    "sideToSide": "Laterale",
+    "flat": "In piano",
+    "tilted": "Inclinato",
+    "hint": "Appoggia il telefono sulla superficie da controllare.",
+    "bubbleAria": "Livella a bolla: {pitch} avanti-indietro, {roll} laterale"
+  },
   "camera": {
     "title": "Fotocamera",
     "count": "{count} fotocamera | {count} fotocamere",

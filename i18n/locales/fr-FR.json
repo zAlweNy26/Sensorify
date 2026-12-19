@@ -80,6 +80,32 @@
     "mapUnavailable": "Aperçu de la carte indisponible",
     "mapDataFrom": "Données de"
   },
+  "compass": {
+    "title": "Boussole",
+    "magneticNorth": "Nord magnétique",
+    "flatHint": "Tenez le téléphone à plat, loin des aimants et du métal.",
+    "calibrateHint": "Si la direction semble fausse, déplacez le téléphone en forme de 8.",
+    "dialAria": "Cadran de la boussole, {heading}",
+    "points": {
+      "n": "N",
+      "ne": "NE",
+      "e": "E",
+      "se": "SE",
+      "s": "S",
+      "sw": "SO",
+      "w": "O",
+      "nw": "NO"
+    }
+  },
+  "level": {
+    "title": "Niveau",
+    "frontBack": "Avant-arrière",
+    "sideToSide": "Latéral",
+    "flat": "De niveau",
+    "tilted": "Incliné",
+    "hint": "Posez le téléphone sur la surface à vérifier.",
+    "bubbleAria": "Niveau à bulle : {pitch} avant-arrière, {roll} latéral"
+  },
   "camera": {
     "title": "Appareil photo",
     "count": "{count} appareil photo | {count} appareils photo",

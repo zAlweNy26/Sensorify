@@ -80,6 +80,32 @@
     "mapUnavailable": "Vista previa del mapa no disponible",
     "mapDataFrom": "Datos de"
   },
+  "compass": {
+    "title": "Brújula",
+    "magneticNorth": "Norte magnético",
+    "flatHint": "Mantén el teléfono en horizontal, lejos de imanes y metal.",
+    "calibrateHint": "Si la dirección parece incorrecta, mueve el teléfono dibujando un 8.",
+    "dialAria": "Esfera de la brújula, {heading}",
+    "points": {
+      "n": "N",
+      "ne": "NE",
+      "e": "E",
+      "se": "SE",
+      "s": "S",
+      "sw": "SO",
+      "w": "O",
+      "nw": "NO"
+    }
+  },
+  "level": {
+    "title": "Nivel",
+    "frontBack": "Adelante y atrás",
+    "sideToSide": "Lateral",
+    "flat": "Nivelado",
+    "tilted": "Inclinado",
+    "hint": "Apoya el teléfono sobre la superficie que quieres comprobar.",
+    "bubbleAria": "Nivel de burbuja: {pitch} adelante y atrás, {roll} lateral"
+  },
   "camera": {
     "title": "Cámara",
     "count": "{count} cámara | {count} cámaras",
