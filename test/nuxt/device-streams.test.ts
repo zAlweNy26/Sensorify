@@ -2,6 +2,7 @@ import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { flushPromises } from '@vue/test-utils'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { defineComponent } from 'vue'
+import { usePreferences } from '#imports'
 import { useSensorStream } from '~/composables/useSensorStream'
 import BatteryPage from '~/pages/battery.vue'
 import ConnectionPage from '~/pages/connection.vue'
@@ -168,6 +169,27 @@ describe('leaving while a page is still loading', () => {
 
     expect(mocks.sound.stop).not.toHaveBeenCalled()
     second.unmount()
+  })
+})
+
+describe('sound sampling rate', () => {
+  it('restarts the microphone at the interval of the chosen sampling rate', async () => {
+    const { samplingRate } = usePreferences()
+    const wrapper = await mountSuspended(SoundPage)
+    await flushPromises()
+    expect(mocks.sound.start).toHaveBeenLastCalledWith({ interval: 250 })
+
+    samplingRate.value = 'fast'
+    await flushPromises()
+    expect(mocks.sound.stop).toHaveBeenCalled()
+    expect(mocks.sound.start).toHaveBeenLastCalledWith({ interval: 100 })
+
+    samplingRate.value = 'saver'
+    await flushPromises()
+    expect(mocks.sound.start).toHaveBeenLastCalledWith({ interval: 1000 })
+
+    wrapper.unmount()
+    samplingRate.value = 'balanced'
   })
 })
 

@@ -41,6 +41,13 @@ export const SAMPLING_RATE_INTERVALS: Record<SamplingRate, number> = {
   saver: 1000,
 }
 
+/** The sound meter's own map: each reading is the peak since the last one, so 250 ms stays the default. */
+export const SOUND_INTERVALS: Record<SamplingRate, number> = {
+  fast: 100,
+  balanced: 250,
+  saver: 1000,
+}
+
 export interface SettingsStorage {
   get: (key: string) => Promise<string | null>
   set: (key: string, value: string) => Promise<void>

@@ -7,15 +7,15 @@ import { useIntervalFn } from '@vueuse/core'
 definePageMeta({ titleKey: 'sound.title', parent: '/' })
 
 const WINDOW_MS = 10_000
-const DEMO_INTERVAL_MS = 250
 
 const { t, locale } = useI18n()
-const { demo, chartStats } = usePreferences()
+const { demo, chartStats, samplingRate } = usePreferences()
+const interval = computed(() => SOUND_INTERVALS[samplingRate.value])
 
 const latest = ref<SoundLevel | null>(null)
 const samples = ref<SensorSample[]>([])
 
-const { resume: startDemo } = useIntervalFn(pushDemoLevel, DEMO_INTERVAL_MS, { immediate: false })
+const { resume: startDemo } = useIntervalFn(pushDemoLevel, interval, { immediate: false })
 
 const { status, errorMessage, reload } = useDeviceData({
   loadDemo() {
@@ -34,8 +34,12 @@ const { status, errorMessage, reload } = useDeviceData({
   stream: {
     plugin: Sound,
     listen: () => Sound.addListener('soundLevel', pushLevel),
+    start: () => Sound.start({ interval: interval.value }),
   },
 })
+
+// A running meter ignores a second start(), so a new rate needs a full restart.
+watch(samplingRate, reload)
 
 const microphoneIssue = computed(() => {
   if (status.value !== 'error')

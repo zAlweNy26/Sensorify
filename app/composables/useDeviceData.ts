@@ -8,6 +8,8 @@ interface StreamPlugin {
 interface DeviceStream {
   plugin: StreamPlugin
   listen: () => Promise<PluginListenerHandle>
+  /** Starts the plugin with options; `plugin.start()` when omitted. */
+  start?: () => Promise<unknown>
 }
 
 export interface DeviceDataOptions {
@@ -39,7 +41,7 @@ export function useDeviceData({ loadDemo, load, stream }: DeviceDataOptions) {
   let session = 0
   let disconnect: (() => Promise<void>) | undefined
 
-  async function connect({ plugin, listen }: DeviceStream, isCurrent: () => boolean) {
+  async function connect({ plugin, listen, start }: DeviceStream, isCurrent: () => boolean) {
     const handle = await listen()
     if (!isCurrent()) {
       await handle.remove().catch(() => {})
@@ -54,7 +56,9 @@ export function useDeviceData({ loadDemo, load, stream }: DeviceDataOptions) {
       if (usersOf(plugin) === 0)
         await plugin.stop().catch(() => {})
     }
-    await plugin.start()
+    await (start
+      ? start()
+      : plugin.start())
 
     // On the web `start()` can finish after the `stop()` of a page that already left.
     if (!isCurrent() && usersOf(plugin) === 0)

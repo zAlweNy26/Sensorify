@@ -42,7 +42,7 @@
     "@danyalwe/capacitor-camera": "^0.1.1",
     "@danyalwe/capacitor-connection": "^1.2.2",
     "@danyalwe/capacitor-sensors": "^1.2.2",
-    "@danyalwe/capacitor-sound": "^0.1.2",
+    "@danyalwe/capacitor-sound": "^0.1.3",
     "@danyalwe/capacitor-systeminfo": "^1.2.3",
     "@nuxt/eslint": "^1.17.0",
     "@nuxt/test-utils": "^4.5.0",
