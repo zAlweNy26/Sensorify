@@ -188,95 +188,118 @@
   "sensors": {
     "accelerometer": {
       "title": "Accelerometer",
-      "description": "Acceleration on X, Y, Z, including gravity"
+      "description": "Acceleration on X, Y, Z, including gravity",
+      "about": "Measures how fast your phone speeds up or slows down, gravity included. Even still on a table it reads the pull of gravity; shake the phone and the values jump."
     },
     "gyroscope": {
       "title": "Gyroscope",
-      "description": "Rotation rate around X, Y, Z in rad/s"
+      "description": "Rotation rate around X, Y, Z in rad/s",
+      "about": "Measures how fast your phone turns around each of its three axes. Held still, it reads close to zero; spin the phone and the values rise."
     },
     "linearAcceleration": {
       "title": "Linear acceleration",
-      "description": "Acceleration from movement only, gravity removed"
+      "description": "Acceleration from movement only, gravity removed",
+      "about": "Measures only the movement you add, with gravity taken out. Still on a table, it reads close to zero; move the phone and it rises."
     },
     "gravity": {
       "title": "Gravity",
-      "description": "Gravity vector on X, Y, Z in m/s²"
+      "description": "Gravity vector on X, Y, Z in m/s²",
+      "about": "Shows which way is down for your phone. The total pull stays the same; as you tilt the phone, it spreads across the three axes."
     },
     "rotationVector": {
       "title": "Rotation vector",
-      "description": "Orientation as a quaternion, fused from gyroscope and magnetometer"
+      "description": "Orientation as a quaternion, fused from gyroscope and magnetometer",
+      "about": "Describes how your phone is turned in space, combining the motion sensors and the compass. The four numbers are a compact maths form of that turn."
     },
     "gameRotationVector": {
       "title": "Game rotation vector",
-      "description": "Orientation as a quaternion, without magnetic heading"
+      "description": "Orientation as a quaternion, without magnetic heading",
+      "about": "Like the rotation vector, but without the compass, so magnets do not disturb it. Over time the direction it faces can slowly drift."
     },
     "geomagneticRotationVector": {
       "title": "Geomagnetic rotation",
-      "description": "Orientation as a quaternion from magnetic field and accelerometer"
+      "description": "Orientation as a quaternion from magnetic field and accelerometer",
+      "about": "Like the rotation vector, but built from the compass and the accelerometer, without the gyroscope. It uses less battery, but reacts more slowly."
     },
     "magnetometer": {
       "title": "Magnetometer",
-      "description": "Magnetic field strength on X, Y, Z in µT"
+      "description": "Magnetic field strength on X, Y, Z in µT",
+      "about": "Measures the magnetic field around your phone, mostly the Earth's. Magnets, speakers and metal make the values jump. The compass relies on it."
     },
     "proximity": {
       "title": "Proximity",
-      "description": "Distance to the nearest object in front of the device"
+      "description": "Distance to the nearest object in front of the device",
+      "about": "Senses whether something is close to the front of your phone, such as your ear during a call. Many phones only report near or far."
     },
     "absoluteOrientation": {
       "title": "Absolute orientation",
-      "description": "Orientation relative to Earth's magnetic north and gravity"
+      "description": "Orientation relative to Earth's magnetic north and gravity",
+      "about": "Shows which way your phone points compared with north and the ground. The compass below uses it; keep away from magnets for a accurate reading."
     },
     "relativeOrientation": {
       "title": "Relative orientation",
-      "description": "Orientation relative to the device's starting pose"
+      "description": "Orientation relative to the device's starting pose",
+      "about": "Shows how your phone has turned since the sensor started, without using north. It is steady over short times, but can slowly drift."
     },
     "ambientLight": {
       "title": "Ambient light",
-      "description": "Illuminance of surrounding light in lux"
+      "description": "Illuminance of surrounding light in lux",
+      "about": "Measures how bright the light around your phone is. Even a bright office reads far lower than direct sunlight."
     },
     "temperature": {
       "title": "Temperature",
-      "description": "Ambient temperature in °C"
+      "description": "Ambient temperature in °C",
+      "about": "Measures the air temperature around your phone. Few phones have this sensor, and the phone's own warmth can push the reading up."
     },
     "pressure": {
       "title": "Pressure",
-      "description": "Atmospheric pressure in hPa"
+      "description": "Atmospheric pressure in hPa",
+      "about": "Measures the air pressure around your phone. It is highest at sea level and drops as you climb, so it can show a change in height."
     },
     "relativeHumidity": {
       "title": "Humidity",
-      "description": "Relative humidity of the air in %"
+      "description": "Relative humidity of the air in %",
+      "about": "Measures how much moisture is in the air, as a percentage. Few phones have this sensor."
     },
     "stepCounter": {
       "title": "Step counter",
-      "description": "Total steps taken since boot"
+      "description": "Total steps taken since boot",
+      "about": "Counts your steps since the phone last restarted, so the number only grows. It needs the physical activity permission."
     },
     "stepDetector": {
       "title": "Step detector",
-      "description": "Fires an event each time a step is detected"
+      "description": "Fires an event each time a step is detected",
+      "about": "Sends a short signal each time it notices a step, so you see steps as they happen. The step counter keeps the total."
     },
     "significantMotion": {
       "title": "Significant motion",
-      "description": "One-shot trigger when the device starts moving"
+      "description": "One-shot trigger when the device starts moving",
+      "about": "Sends a signal when your phone starts moving in a way that may change your location, like walking or a car ride. Small shakes do not count."
     },
     "motionDetector": {
       "title": "Motion detector",
-      "description": "Signals when the device is moving, without counting steps"
+      "description": "Signals when the device is moving, without counting steps",
+      "about": "Tells you when your phone has been moving for a few seconds, for example in a pocket while you walk. It does not count steps."
     },
     "stationaryDetector": {
       "title": "Stationary detector",
-      "description": "Signals when the device is still"
+      "description": "Signals when the device is still",
+      "about": "Tells you when your phone has been still for a few seconds, for example on a desk."
     },
     "heartRate": {
       "title": "Heart rate",
-      "description": "Heart rate in beats per minute (bpm)"
+      "description": "Heart rate in beats per minute (bpm)",
+      "about": "Shows how fast your heart beats. It is mostly found on watches with a heart sensor and needs the body sensors permission. The reading is not for medical use."
     },
     "heartBeat": {
       "title": "Heart beat",
-      "description": "Fires an event for each detected heartbeat"
+      "description": "Fires an event for each detected heartbeat",
+      "about": "Sends a signal at each heartbeat it detects. It is mostly found on watches with a heart sensor."
     },
     "pose6Dof": {
       "title": "Pose 6DOF",
-      "description": "Position and orientation in space across six degrees of freedom"
+      "description": "Position and orientation in space across six degrees of freedom",
+      "about": "Tracks where your phone is and how it is turned as it moves in any direction. Very few phones have this sensor."
     }
   },
   "sensor": {

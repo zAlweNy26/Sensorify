@@ -188,95 +188,118 @@
   "sensors": {
     "accelerometer": {
       "title": "Accelerometro",
-      "description": "Accelerazione su X, Y e Z, gravità inclusa"
+      "description": "Accelerazione su X, Y e Z, gravità inclusa",
+      "about": "Misura quanto il telefono accelera o rallenta, compresa la gravità. Anche fermo su un tavolo segna l'attrazione della gravità; se lo scuoti, i valori salgono di colpo."
     },
     "gyroscope": {
       "title": "Giroscopio",
-      "description": "Velocità di rotazione attorno a X, Y e Z in rad/s"
+      "description": "Velocità di rotazione attorno a X, Y e Z in rad/s",
+      "about": "Misura quanto velocemente il telefono ruota attorno ai suoi tre assi. Fermo, segna quasi zero; se lo fai girare, i valori salgono."
     },
     "linearAcceleration": {
       "title": "Accelerazione lineare",
-      "description": "Accelerazione del solo movimento, senza gravità"
+      "description": "Accelerazione del solo movimento, senza gravità",
+      "about": "Misura solo il movimento che aggiungi, senza la gravità. Fermo su un tavolo segna quasi zero; se muovi il telefono, sale."
     },
     "gravity": {
       "title": "Gravità",
-      "description": "Vettore di gravità su X, Y e Z in m/s²"
+      "description": "Vettore di gravità su X, Y e Z in m/s²",
+      "about": "Indica da che parte è il basso per il telefono. L'attrazione totale resta la stessa; quando inclini il telefono si distribuisce sui tre assi."
     },
     "rotationVector": {
       "title": "Vettore di rotazione",
-      "description": "Orientamento come quaternione, fuso da giroscopio e magnetometro"
+      "description": "Orientamento come quaternione, fuso da giroscopio e magnetometro",
+      "about": "Descrive come è girato il telefono nello spazio, unendo i sensori di movimento e la bussola. I quattro numeri sono una forma matematica compatta di questa rotazione."
     },
     "gameRotationVector": {
       "title": "Vettore di rotazione di gioco",
-      "description": "Orientamento come quaternione, senza direzione magnetica"
+      "description": "Orientamento come quaternione, senza direzione magnetica",
+      "about": "Come il vettore di rotazione, ma senza la bussola, così i magneti non lo disturbano. Col tempo la direzione può spostarsi lentamente."
     },
     "geomagneticRotationVector": {
       "title": "Rotazione geomagnetica",
-      "description": "Orientamento come quaternione da campo magnetico e accelerometro"
+      "description": "Orientamento come quaternione da campo magnetico e accelerometro",
+      "about": "Come il vettore di rotazione, ma calcolato da bussola e accelerometro, senza giroscopio. Consuma meno batteria, ma reagisce più lentamente."
     },
     "magnetometer": {
       "title": "Magnetometro",
-      "description": "Intensità del campo magnetico su X, Y e Z in µT"
+      "description": "Intensità del campo magnetico su X, Y e Z in µT",
+      "about": "Misura il campo magnetico attorno al telefono, soprattutto quello terrestre. Magneti, altoparlanti e metallo fanno saltare i valori. La bussola si basa su di lui."
     },
     "proximity": {
       "title": "Prossimità",
-      "description": "Distanza dall'oggetto più vicino davanti al dispositivo"
+      "description": "Distanza dall'oggetto più vicino davanti al dispositivo",
+      "about": "Rileva se qualcosa è vicino alla parte frontale del telefono, come l'orecchio durante una chiamata. Molti telefoni indicano solo vicino o lontano."
     },
     "absoluteOrientation": {
       "title": "Orientamento assoluto",
-      "description": "Orientamento rispetto al nord magnetico terrestre e alla gravità"
+      "description": "Orientamento rispetto al nord magnetico terrestre e alla gravità",
+      "about": "Indica dove punta il telefono rispetto al nord e al suolo. La bussola qui sotto lo usa; stai lontano dai magneti per una lettura accurata."
     },
     "relativeOrientation": {
       "title": "Orientamento relativo",
-      "description": "Orientamento rispetto alla posizione iniziale del dispositivo"
+      "description": "Orientamento rispetto alla posizione iniziale del dispositivo",
+      "about": "Indica quanto il telefono ha ruotato dall'avvio del sensore, senza usare il nord. È stabile per poco tempo, ma può spostarsi lentamente."
     },
     "ambientLight": {
       "title": "Luminosità",
-      "description": "Illuminamento della luce ambientale in lux"
+      "description": "Illuminamento della luce ambientale in lux",
+      "about": "Misura quanto è luminosa la luce attorno al telefono. Anche un ufficio ben illuminato segna molto meno del sole diretto."
     },
     "temperature": {
       "title": "Temperatura",
-      "description": "Temperatura ambiente in °C"
+      "description": "Temperatura ambiente in °C",
+      "about": "Misura la temperatura dell'aria attorno al telefono. Pochi telefoni hanno questo sensore, e il calore del telefono può alzare la lettura."
     },
     "pressure": {
       "title": "Pressione",
-      "description": "Pressione atmosferica in hPa"
+      "description": "Pressione atmosferica in hPa",
+      "about": "Misura la pressione dell'aria attorno al telefono. È più alta al livello del mare e scende man mano che sali, quindi può mostrare un cambio di altitudine."
     },
     "relativeHumidity": {
       "title": "Umidità",
-      "description": "Umidità relativa dell'aria in %"
+      "description": "Umidità relativa dell'aria in %",
+      "about": "Misura quanta umidità c'è nell'aria, in percentuale. Pochi telefoni hanno questo sensore."
     },
     "stepCounter": {
       "title": "Contatore di passi",
-      "description": "Passi totali dall'accensione"
+      "description": "Passi totali dall'accensione",
+      "about": "Conta i passi dall'ultimo riavvio del telefono, quindi il numero può solo crescere. Serve il permesso per l'attività fisica."
     },
     "stepDetector": {
       "title": "Rilevatore di passi",
-      "description": "Genera un evento a ogni passo rilevato"
+      "description": "Genera un evento a ogni passo rilevato",
+      "about": "Invia un breve segnale ogni volta che nota un passo, così vedi i passi mentre accadono. Il totale lo tiene il contatore di passi."
     },
     "significantMotion": {
       "title": "Movimento significativo",
-      "description": "Attivazione singola quando il dispositivo inizia a muoversi"
+      "description": "Attivazione singola quando il dispositivo inizia a muoversi",
+      "about": "Invia un segnale quando il telefono inizia a muoversi in un modo che può cambiare la tua posizione, come camminare o andare in auto. I piccoli scossoni non contano."
     },
     "motionDetector": {
       "title": "Rilevatore di movimento",
-      "description": "Segnala quando il dispositivo è in movimento, senza contare i passi"
+      "description": "Segnala quando il dispositivo è in movimento, senza contare i passi",
+      "about": "Ti dice quando il telefono si muove da qualche secondo, per esempio in tasca mentre cammini. Non conta i passi."
     },
     "stationaryDetector": {
       "title": "Rilevatore di quiete",
-      "description": "Segnala quando il dispositivo è fermo"
+      "description": "Segnala quando il dispositivo è fermo",
+      "about": "Ti dice quando il telefono è fermo da qualche secondo, per esempio su una scrivania."
     },
     "heartRate": {
       "title": "Frequenza cardiaca",
-      "description": "Frequenza cardiaca in battiti al minuto (bpm)"
+      "description": "Frequenza cardiaca in battiti al minuto (bpm)",
+      "about": "Mostra quanto velocemente batte il cuore. Si trova soprattutto sugli orologi con sensore cardiaco e serve il permesso per i sensori del corpo. La lettura non è per uso medico."
     },
     "heartBeat": {
       "title": "Battito cardiaco",
-      "description": "Genera un evento per ogni battito rilevato"
+      "description": "Genera un evento per ogni battito rilevato",
+      "about": "Invia un segnale a ogni battito cardiaco rilevato. Si trova soprattutto sugli orologi con sensore cardiaco."
     },
     "pose6Dof": {
       "title": "Posa 6DOF",
-      "description": "Posizione e orientamento nello spazio su sei gradi di libertà"
+      "description": "Posizione e orientamento nello spazio su sei gradi di libertà",
+      "about": "Segue dove si trova il telefono e come è girato mentre si muove in ogni direzione. Pochissimi telefoni hanno questo sensore."
     }
   },
   "sensor": {

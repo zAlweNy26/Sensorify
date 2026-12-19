@@ -188,95 +188,118 @@
   "sensors": {
     "accelerometer": {
       "title": "Acelerómetro",
-      "description": "Aceleración en X, Y y Z, incluida la gravedad"
+      "description": "Aceleración en X, Y y Z, incluida la gravedad",
+      "about": "Mide cuánto acelera o frena tu teléfono, incluida la gravedad. Incluso quieto sobre una mesa marca la atracción de la gravedad; si lo agitas, los valores suben de golpe."
     },
     "gyroscope": {
       "title": "Giroscopio",
-      "description": "Velocidad de rotación alrededor de X, Y y Z en rad/s"
+      "description": "Velocidad de rotación alrededor de X, Y y Z en rad/s",
+      "about": "Mide lo rápido que gira tu teléfono alrededor de sus tres ejes. Quieto, marca casi cero; si lo haces girar, los valores suben."
     },
     "linearAcceleration": {
       "title": "Aceleración lineal",
-      "description": "Aceleración solo por movimiento, sin gravedad"
+      "description": "Aceleración solo por movimiento, sin gravedad",
+      "about": "Mide solo el movimiento que añades, sin la gravedad. Quieto sobre una mesa marca casi cero; si mueves el teléfono, sube."
     },
     "gravity": {
       "title": "Gravedad",
-      "description": "Vector de gravedad en X, Y y Z en m/s²"
+      "description": "Vector de gravedad en X, Y y Z en m/s²",
+      "about": "Indica dónde está abajo para tu teléfono. La atracción total se mantiene igual; al inclinar el teléfono se reparte entre los tres ejes."
     },
     "rotationVector": {
       "title": "Vector de rotación",
-      "description": "Orientación como cuaternión, fusionada de giroscopio y magnetómetro"
+      "description": "Orientación como cuaternión, fusionada de giroscopio y magnetómetro",
+      "about": "Describe cómo está girado tu teléfono en el espacio, combinando los sensores de movimiento y la brújula. Los cuatro números son una forma matemática compacta de ese giro."
     },
     "gameRotationVector": {
       "title": "Vector de rotación de juego",
-      "description": "Orientación como cuaternión, sin rumbo magnético"
+      "description": "Orientación como cuaternión, sin rumbo magnético",
+      "about": "Como el vector de rotación, pero sin la brújula, así los imanes no lo alteran. Con el tiempo, la dirección puede desviarse poco a poco."
     },
     "geomagneticRotationVector": {
       "title": "Rotación geomagnética",
-      "description": "Orientación como cuaternión a partir del campo magnético y el acelerómetro"
+      "description": "Orientación como cuaternión a partir del campo magnético y el acelerómetro",
+      "about": "Como el vector de rotación, pero calculado con la brújula y el acelerómetro, sin giroscopio. Gasta menos batería, pero reacciona más despacio."
     },
     "magnetometer": {
       "title": "Magnetómetro",
-      "description": "Intensidad del campo magnético en X, Y y Z en µT"
+      "description": "Intensidad del campo magnético en X, Y y Z en µT",
+      "about": "Mide el campo magnético alrededor de tu teléfono, sobre todo el de la Tierra. Los imanes, altavoces y metales hacen saltar los valores. La brújula depende de él."
     },
     "proximity": {
       "title": "Proximidad",
-      "description": "Distancia al objeto más cercano delante del dispositivo"
+      "description": "Distancia al objeto más cercano delante del dispositivo",
+      "about": "Detecta si algo está cerca de la parte frontal de tu teléfono, como tu oreja durante una llamada. Muchos teléfonos solo indican cerca o lejos."
     },
     "absoluteOrientation": {
       "title": "Orientación absoluta",
-      "description": "Orientación respecto al norte magnético de la Tierra y la gravedad"
+      "description": "Orientación respecto al norte magnético de la Tierra y la gravedad",
+      "about": "Indica hacia dónde apunta tu teléfono respecto al norte y al suelo. La brújula de abajo lo usa; aléjate de los imanes para una lectura fiable."
     },
     "relativeOrientation": {
       "title": "Orientación relativa",
-      "description": "Orientación respecto a la posición inicial del dispositivo"
+      "description": "Orientación respecto a la posición inicial del dispositivo",
+      "about": "Indica cuánto ha girado tu teléfono desde que arrancó el sensor, sin usar el norte. Es estable durante poco tiempo, pero puede desviarse poco a poco."
     },
     "ambientLight": {
       "title": "Luz ambiental",
-      "description": "Iluminancia de la luz ambiental en lux"
+      "description": "Iluminancia de la luz ambiental en lux",
+      "about": "Mide lo brillante que es la luz alrededor de tu teléfono. Incluso una oficina bien iluminada marca mucho menos que la luz directa del sol."
     },
     "temperature": {
       "title": "Temperatura",
-      "description": "Temperatura ambiente en °C"
+      "description": "Temperatura ambiente en °C",
+      "about": "Mide la temperatura del aire alrededor de tu teléfono. Pocos teléfonos tienen este sensor, y el calor del propio teléfono puede subir la lectura."
     },
     "pressure": {
       "title": "Presión",
-      "description": "Presión atmosférica en hPa"
+      "description": "Presión atmosférica en hPa",
+      "about": "Mide la presión del aire alrededor de tu teléfono. Es más alta al nivel del mar y baja a medida que subes, así que puede mostrar un cambio de altura."
     },
     "relativeHumidity": {
       "title": "Humedad",
-      "description": "Humedad relativa del aire en %"
+      "description": "Humedad relativa del aire en %",
+      "about": "Mide cuánta humedad hay en el aire, en porcentaje. Pocos teléfonos tienen este sensor."
     },
     "stepCounter": {
       "title": "Podómetro",
-      "description": "Pasos totales desde el arranque"
+      "description": "Pasos totales desde el arranque",
+      "about": "Cuenta tus pasos desde el último reinicio del teléfono, así que el número solo crece. Necesita el permiso de actividad física."
     },
     "stepDetector": {
       "title": "Detector de pasos",
-      "description": "Emite un evento cada vez que se detecta un paso"
+      "description": "Emite un evento cada vez que se detecta un paso",
+      "about": "Envía una señal breve cada vez que detecta un paso, así ves los pasos en el momento. El total lo lleva el contador de pasos."
     },
     "significantMotion": {
       "title": "Movimiento significativo",
-      "description": "Activación única cuando el dispositivo empieza a moverse"
+      "description": "Activación única cuando el dispositivo empieza a moverse",
+      "about": "Envía una señal cuando tu teléfono empieza a moverse de una forma que puede cambiar tu ubicación, como caminar o ir en coche. Las pequeñas sacudidas no cuentan."
     },
     "motionDetector": {
       "title": "Detector de movimiento",
-      "description": "Señala cuando el dispositivo se mueve, sin contar pasos"
+      "description": "Señala cuando el dispositivo se mueve, sin contar pasos",
+      "about": "Avisa cuando tu teléfono lleva unos segundos en movimiento, por ejemplo en el bolsillo mientras caminas. No cuenta pasos."
     },
     "stationaryDetector": {
       "title": "Detector de reposo",
-      "description": "Señala cuando el dispositivo está quieto"
+      "description": "Señala cuando el dispositivo está quieto",
+      "about": "Avisa cuando tu teléfono lleva unos segundos quieto, por ejemplo sobre un escritorio."
     },
     "heartRate": {
       "title": "Frecuencia cardíaca",
-      "description": "Frecuencia cardíaca en pulsaciones por minuto (bpm)"
+      "description": "Frecuencia cardíaca en pulsaciones por minuto (bpm)",
+      "about": "Muestra lo rápido que late tu corazón. Está sobre todo en relojes con sensor cardíaco y necesita el permiso de sensores corporales. La lectura no es para uso médico."
     },
     "heartBeat": {
       "title": "Latido",
-      "description": "Emite un evento por cada latido detectado"
+      "description": "Emite un evento por cada latido detectado",
+      "about": "Envía una señal en cada latido que detecta. Está sobre todo en relojes con sensor cardíaco."
     },
     "pose6Dof": {
       "title": "Pose 6DOF",
-      "description": "Posición y orientación en el espacio con seis grados de libertad"
+      "description": "Posición y orientación en el espacio con seis grados de libertad",
+      "about": "Sigue dónde está tu teléfono y cómo está girado mientras se mueve en cualquier dirección. Muy pocos teléfonos tienen este sensor."
     }
   },
   "sensor": {

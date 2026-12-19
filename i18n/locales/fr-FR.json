@@ -188,95 +188,118 @@
   "sensors": {
     "accelerometer": {
       "title": "Accéléromètre",
-      "description": "Accélération sur X, Y et Z, gravité incluse"
+      "description": "Accélération sur X, Y et Z, gravité incluse",
+      "about": "Mesure à quel point ton téléphone accélère ou ralentit, gravité comprise. Même immobile sur une table, il mesure l'attraction de la gravité ; secoue-le et les valeurs grimpent d'un coup."
     },
     "gyroscope": {
       "title": "Gyroscope",
-      "description": "Vitesse de rotation autour de X, Y et Z en rad/s"
+      "description": "Vitesse de rotation autour de X, Y et Z en rad/s",
+      "about": "Mesure la vitesse à laquelle ton téléphone tourne autour de ses trois axes. Immobile, il affiche presque zéro ; fais-le tourner et les valeurs montent."
     },
     "linearAcceleration": {
       "title": "Accélération linéaire",
-      "description": "Accélération du mouvement seul, sans gravité"
+      "description": "Accélération du mouvement seul, sans gravité",
+      "about": "Mesure seulement le mouvement que tu ajoutes, sans la gravité. Immobile sur une table, il affiche presque zéro ; bouge le téléphone et il monte."
     },
     "gravity": {
       "title": "Gravité",
-      "description": "Vecteur de gravité sur X, Y et Z en m/s²"
+      "description": "Vecteur de gravité sur X, Y et Z en m/s²",
+      "about": "Indique où se trouve le bas pour ton téléphone. L'attraction totale reste la même ; quand tu inclines le téléphone, elle se répartit sur les trois axes."
     },
     "rotationVector": {
       "title": "Vecteur de rotation",
-      "description": "Orientation sous forme de quaternion, fusionnée du gyroscope et du magnétomètre"
+      "description": "Orientation sous forme de quaternion, fusionnée du gyroscope et du magnétomètre",
+      "about": "Décrit comment ton téléphone est tourné dans l'espace, en combinant les capteurs de mouvement et la boussole. Les quatre nombres sont une forme mathématique compacte de cette rotation."
     },
     "gameRotationVector": {
       "title": "Vecteur de rotation de jeu",
-      "description": "Orientation sous forme de quaternion, sans cap magnétique"
+      "description": "Orientation sous forme de quaternion, sans cap magnétique",
+      "about": "Comme le vecteur de rotation, mais sans la boussole, donc les aimants ne le perturbent pas. Avec le temps, la direction peut dériver lentement."
     },
     "geomagneticRotationVector": {
       "title": "Rotation géomagnétique",
-      "description": "Orientation sous forme de quaternion à partir du champ magnétique et de l'accéléromètre"
+      "description": "Orientation sous forme de quaternion à partir du champ magnétique et de l'accéléromètre",
+      "about": "Comme le vecteur de rotation, mais calculé avec la boussole et l'accéléromètre, sans gyroscope. Il consomme moins de batterie, mais réagit plus lentement."
     },
     "magnetometer": {
       "title": "Magnétomètre",
-      "description": "Intensité du champ magnétique sur X, Y et Z en µT"
+      "description": "Intensité du champ magnétique sur X, Y et Z en µT",
+      "about": "Mesure le champ magnétique autour de ton téléphone, surtout celui de la Terre. Les aimants, haut-parleurs et objets en métal font sauter les valeurs. La boussole s'appuie dessus."
     },
     "proximity": {
       "title": "Proximité",
-      "description": "Distance à l'objet le plus proche devant l'appareil"
+      "description": "Distance à l'objet le plus proche devant l'appareil",
+      "about": "Détecte si quelque chose est proche de l'avant de ton téléphone, comme ton oreille pendant un appel. Beaucoup de téléphones indiquent seulement proche ou loin."
     },
     "absoluteOrientation": {
       "title": "Orientation absolue",
-      "description": "Orientation par rapport au nord magnétique terrestre et à la gravité"
+      "description": "Orientation par rapport au nord magnétique terrestre et à la gravité",
+      "about": "Indique où pointe ton téléphone par rapport au nord et au sol. La boussole ci-dessous l'utilise ; éloigne-toi des aimants pour une mesure juste."
     },
     "relativeOrientation": {
       "title": "Orientation relative",
-      "description": "Orientation par rapport à la position de départ de l'appareil"
+      "description": "Orientation par rapport à la position de départ de l'appareil",
+      "about": "Indique de combien ton téléphone a tourné depuis le démarrage du capteur, sans utiliser le nord. Il est stable sur de courtes durées, mais peut dériver lentement."
     },
     "ambientLight": {
       "title": "Lumière ambiante",
-      "description": "Éclairement de la lumière ambiante en lux"
+      "description": "Éclairement de la lumière ambiante en lux",
+      "about": "Mesure la luminosité autour de ton téléphone. Même un bureau bien éclairé se situe bien en dessous du plein soleil."
     },
     "temperature": {
       "title": "Température",
-      "description": "Température ambiante en °C"
+      "description": "Température ambiante en °C",
+      "about": "Mesure la température de l'air autour de ton téléphone. Peu de téléphones ont ce capteur, et la chaleur du téléphone peut faire monter la mesure."
     },
     "pressure": {
       "title": "Pression",
-      "description": "Pression atmosphérique en hPa"
+      "description": "Pression atmosphérique en hPa",
+      "about": "Mesure la pression de l'air autour de ton téléphone. Elle est plus forte au niveau de la mer et baisse quand tu montes, donc elle peut montrer un changement d'altitude."
     },
     "relativeHumidity": {
       "title": "Humidité",
-      "description": "Humidité relative de l'air en %"
+      "description": "Humidité relative de l'air en %",
+      "about": "Mesure la quantité d'humidité dans l'air, en pourcentage. Peu de téléphones ont ce capteur."
     },
     "stepCounter": {
       "title": "Podomètre",
-      "description": "Nombre total de pas depuis le démarrage"
+      "description": "Nombre total de pas depuis le démarrage",
+      "about": "Compte tes pas depuis le dernier redémarrage du téléphone, donc le nombre ne fait qu'augmenter. Il a besoin de l'autorisation d'activité physique."
     },
     "stepDetector": {
       "title": "Détecteur de pas",
-      "description": "Déclenche un événement à chaque pas détecté"
+      "description": "Déclenche un événement à chaque pas détecté",
+      "about": "Envoie un bref signal chaque fois qu'il repère un pas, pour voir tes pas en direct. Le total est tenu à jour par le compteur de pas."
     },
     "significantMotion": {
       "title": "Mouvement significatif",
-      "description": "Déclenchement unique lorsque l'appareil commence à bouger"
+      "description": "Déclenchement unique lorsque l'appareil commence à bouger",
+      "about": "Envoie un signal quand ton téléphone commence à bouger d'une façon qui peut changer ta position, comme marcher ou rouler en voiture. Les petites secousses ne comptent pas."
     },
     "motionDetector": {
       "title": "Détecteur de mouvement",
-      "description": "Signale quand l'appareil bouge, sans compter les pas"
+      "description": "Signale quand l'appareil bouge, sans compter les pas",
+      "about": "Signale quand ton téléphone bouge depuis quelques secondes, par exemple dans ta poche pendant que tu marches. Il ne compte pas les pas."
     },
     "stationaryDetector": {
       "title": "Détecteur d'immobilité",
-      "description": "Signale quand l'appareil est immobile"
+      "description": "Signale quand l'appareil est immobile",
+      "about": "Signale quand ton téléphone est immobile depuis quelques secondes, par exemple posé sur un bureau."
     },
     "heartRate": {
       "title": "Fréquence cardiaque",
-      "description": "Fréquence cardiaque en battements par minute (bpm)"
+      "description": "Fréquence cardiaque en battements par minute (bpm)",
+      "about": "Affiche la vitesse à laquelle ton cœur bat. On le trouve surtout sur les montres avec capteur cardiaque, et il a besoin de l'autorisation des capteurs corporels. La mesure n'est pas destinée à un usage médical."
     },
     "heartBeat": {
       "title": "Battement cardiaque",
-      "description": "Déclenche un événement à chaque battement détecté"
+      "description": "Déclenche un événement à chaque battement détecté",
+      "about": "Envoie un signal à chaque battement de cœur détecté. On le trouve surtout sur les montres avec capteur cardiaque."
     },
     "pose6Dof": {
       "title": "Pose 6DOF",
-      "description": "Position et orientation dans l'espace selon six degrés de liberté"
+      "description": "Position et orientation dans l'espace selon six degrés de liberté",
+      "about": "Suit où se trouve ton téléphone et comment il est tourné quand il bouge dans n'importe quelle direction. Très peu de téléphones ont ce capteur."
     }
   },
   "sensor": {

@@ -188,95 +188,118 @@
   "sensors": {
     "accelerometer": {
       "title": "Beschleunigungssensor",
-      "description": "Beschleunigung auf X-, Y- und Z-Achse inklusive Schwerkraft"
+      "description": "Beschleunigung auf X-, Y- und Z-Achse inklusive Schwerkraft",
+      "about": "Misst, wie stark dein Handy beschleunigt oder abbremst, einschließlich der Schwerkraft. Auch ruhig auf dem Tisch zeigt es die Schwerkraft an; beim Schütteln springen die Werte hoch."
     },
     "gyroscope": {
       "title": "Gyroskop",
-      "description": "Drehrate um die X-, Y- und Z-Achse in rad/s"
+      "description": "Drehrate um die X-, Y- und Z-Achse in rad/s",
+      "about": "Misst, wie schnell sich dein Handy um seine drei Achsen dreht. In Ruhe zeigt es fast null; drehst du das Handy, steigen die Werte."
     },
     "linearAcceleration": {
       "title": "Lineare Beschleunigung",
-      "description": "Beschleunigung nur durch Bewegung, ohne Schwerkraft"
+      "description": "Beschleunigung nur durch Bewegung, ohne Schwerkraft",
+      "about": "Misst nur die Bewegung, die du hinzufügst, ohne Schwerkraft. Ruhig auf dem Tisch zeigt es fast null; bewegst du das Handy, steigt der Wert."
     },
     "gravity": {
       "title": "Schwerkraft",
-      "description": "Schwerkraftvektor auf X-, Y- und Z-Achse in m/s²"
+      "description": "Schwerkraftvektor auf X-, Y- und Z-Achse in m/s²",
+      "about": "Zeigt, wo für dein Handy unten liegt. Die gesamte Anziehung bleibt gleich; wenn du das Handy neigst, verteilt sie sich auf die drei Achsen."
     },
     "rotationVector": {
       "title": "Rotationsvektor",
-      "description": "Ausrichtung als Quaternion, fusioniert aus Gyroskop und Magnetometer"
+      "description": "Ausrichtung als Quaternion, fusioniert aus Gyroskop und Magnetometer",
+      "about": "Beschreibt, wie dein Handy im Raum gedreht ist, aus Bewegungssensoren und Kompass kombiniert. Die vier Zahlen sind eine kompakte mathematische Form dieser Drehung."
     },
     "gameRotationVector": {
       "title": "Spiele-Rotationsvektor",
-      "description": "Ausrichtung als Quaternion, ohne magnetischen Bezug"
+      "description": "Ausrichtung als Quaternion, ohne magnetischen Bezug",
+      "about": "Wie der Rotationsvektor, aber ohne Kompass, sodass Magnete ihn nicht stören. Mit der Zeit kann die Richtung langsam wandern."
     },
     "geomagneticRotationVector": {
       "title": "Geomagnetische Rotation",
-      "description": "Ausrichtung als Quaternion aus Magnetfeldsensor und Beschleunigungssensor"
+      "description": "Ausrichtung als Quaternion aus Magnetfeldsensor und Beschleunigungssensor",
+      "about": "Wie der Rotationsvektor, aber aus Kompass und Beschleunigungssensor, ohne Gyroskop. Er braucht weniger Akku, reagiert aber langsamer."
     },
     "magnetometer": {
       "title": "Magnetometer",
-      "description": "Magnetfeldstärke auf X-, Y- und Z-Achse in µT"
+      "description": "Magnetfeldstärke auf X-, Y- und Z-Achse in µT",
+      "about": "Misst das Magnetfeld rund um dein Handy, vor allem das der Erde. Magnete, Lautsprecher und Metall lassen die Werte springen. Der Kompass beruht darauf."
     },
     "proximity": {
       "title": "Näherung",
-      "description": "Abstand zum nächsten Objekt vor dem Gerät"
+      "description": "Abstand zum nächsten Objekt vor dem Gerät",
+      "about": "Erkennt, ob etwas nah an der Vorderseite deines Handys ist, etwa dein Ohr beim Telefonieren. Viele Handys melden nur nah oder fern."
     },
     "absoluteOrientation": {
       "title": "Absolute Ausrichtung",
-      "description": "Ausrichtung relativ zu magnetischem Norden und Erdschwerkraft"
+      "description": "Ausrichtung relativ zu magnetischem Norden und Erdschwerkraft",
+      "about": "Zeigt, wohin dein Handy im Vergleich zu Norden und zum Boden ausgerichtet ist. Der Kompass unten nutzt es; halte Abstand zu Magneten für einen genauen Wert."
     },
     "relativeOrientation": {
       "title": "Relative Ausrichtung",
-      "description": "Ausrichtung relativ zur Ausgangslage des Geräts"
+      "description": "Ausrichtung relativ zur Ausgangslage des Geräts",
+      "about": "Zeigt, wie weit sich dein Handy seit dem Start des Sensors gedreht hat, ohne Bezug zum Norden. Kurzzeitig ist es stabil, kann aber langsam wandern."
     },
     "ambientLight": {
       "title": "Umgebungslicht",
-      "description": "Beleuchtungsstärke des Umgebungslichts in Lux"
+      "description": "Beleuchtungsstärke des Umgebungslichts in Lux",
+      "about": "Misst, wie hell das Licht um dein Handy ist. Selbst ein helles Büro liegt weit unter direktem Sonnenlicht."
     },
     "temperature": {
       "title": "Temperatur",
-      "description": "Umgebungstemperatur in °C"
+      "description": "Umgebungstemperatur in °C",
+      "about": "Misst die Lufttemperatur um dein Handy. Nur wenige Handys haben diesen Sensor, und die Eigenwärme des Handys kann den Wert erhöhen."
     },
     "pressure": {
       "title": "Luftdruck",
-      "description": "Atmosphärischer Druck in hPa"
+      "description": "Atmosphärischer Druck in hPa",
+      "about": "Misst den Luftdruck um dein Handy. Er ist auf Meereshöhe am höchsten und sinkt, wenn du nach oben gehst, so zeigt er auch Höhenunterschiede."
     },
     "relativeHumidity": {
       "title": "Luftfeuchtigkeit",
-      "description": "Relative Luftfeuchtigkeit in %"
+      "description": "Relative Luftfeuchtigkeit in %",
+      "about": "Misst, wie viel Feuchtigkeit in der Luft ist, in Prozent. Nur wenige Handys haben diesen Sensor."
     },
     "stepCounter": {
       "title": "Schrittzähler",
-      "description": "Gesamtzahl der Schritte seit dem Start"
+      "description": "Gesamtzahl der Schritte seit dem Start",
+      "about": "Zählt deine Schritte seit dem letzten Neustart des Handys, die Zahl wächst also nur. Er braucht die Berechtigung für körperliche Aktivität."
     },
     "stepDetector": {
       "title": "Schrittdetektor",
-      "description": "Löst bei jedem erkannten Schritt ein Ereignis aus"
+      "description": "Löst bei jedem erkannten Schritt ein Ereignis aus",
+      "about": "Sendet bei jedem erkannten Schritt ein kurzes Signal, so siehst du Schritte, während sie passieren. Die Gesamtzahl zählt der Schrittzähler."
     },
     "significantMotion": {
       "title": "Signifikante Bewegung",
-      "description": "Einmalige Auslösung, wenn das Gerät sich zu bewegen beginnt"
+      "description": "Einmalige Auslösung, wenn das Gerät sich zu bewegen beginnt",
+      "about": "Sendet ein Signal, wenn sich dein Handy so bewegt, dass sich dein Ort ändern kann, etwa beim Gehen oder Autofahren. Kleines Wackeln zählt nicht."
     },
     "motionDetector": {
       "title": "Bewegungsmelder",
-      "description": "Meldet, wenn das Gerät sich bewegt, ohne Schritte zu zählen"
+      "description": "Meldet, wenn das Gerät sich bewegt, ohne Schritte zu zählen",
+      "about": "Meldet, wenn sich dein Handy seit einigen Sekunden bewegt, zum Beispiel in der Tasche beim Gehen. Es zählt keine Schritte."
     },
     "stationaryDetector": {
       "title": "Ruheerkennung",
-      "description": "Meldet, wenn das Gerät still ist"
+      "description": "Meldet, wenn das Gerät still ist",
+      "about": "Meldet, wenn dein Handy seit einigen Sekunden still liegt, zum Beispiel auf dem Schreibtisch."
     },
     "heartRate": {
       "title": "Herzfrequenz",
-      "description": "Herzfrequenz in Schlägen pro Minute (bpm)"
+      "description": "Herzfrequenz in Schlägen pro Minute (bpm)",
+      "about": "Zeigt, wie schnell dein Herz schlägt. Er findet sich vor allem auf Uhren mit Herzsensor und braucht die Berechtigung für Körpersensoren. Der Wert ist nicht für medizinische Zwecke gedacht."
     },
     "heartBeat": {
       "title": "Herzschlag",
-      "description": "Löst bei jedem erkannten Herzschlag ein Ereignis aus"
+      "description": "Löst bei jedem erkannten Herzschlag ein Ereignis aus",
+      "about": "Sendet bei jedem erkannten Herzschlag ein Signal. Er findet sich vor allem auf Uhren mit Herzsensor."
     },
     "pose6Dof": {
       "title": "Pose 6DOF",
-      "description": "Position und Ausrichtung im Raum mit sechs Freiheitsgraden"
+      "description": "Position und Ausrichtung im Raum mit sechs Freiheitsgraden",
+      "about": "Verfolgt, wo dein Handy ist und wie es gedreht ist, während es sich in jede Richtung bewegt. Nur sehr wenige Handys haben diesen Sensor."
     }
   },
   "sensor": {

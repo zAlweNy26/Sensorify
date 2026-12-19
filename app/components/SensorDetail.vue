@@ -198,6 +198,10 @@ const specs = computed(() => {
       </div>
     </div>
 
+    <p class="my-2 text-sm text-muted">
+      {{ t(`sensors.${meta.key}.about`) }}
+    </p>
+
     <StatePanel
       v-if="status === 'unavailable'"
       icon="i-ph-device-mobile"
