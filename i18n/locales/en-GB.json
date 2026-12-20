@@ -234,7 +234,7 @@
     "absoluteOrientation": {
       "title": "Absolute orientation",
       "description": "Orientation relative to Earth's magnetic north and gravity",
-      "about": "Shows which way your phone points compared with north and the ground. The compass below uses it; keep away from magnets for a accurate reading."
+      "about": "Shows which way your phone points compared with north and the ground. The compass below uses it; keep away from magnets for an accurate reading."
     },
     "relativeOrientation": {
       "title": "Relative orientation",

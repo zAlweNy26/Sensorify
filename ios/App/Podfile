@@ -29,6 +29,7 @@ end
 
 target 'App' do
   capacitor_pods
+  pod 'WebViewNativeUIEngine', :path => '../../node_modules/@webview-native-ui/engine'
   # Add your Pods here
 end
 
