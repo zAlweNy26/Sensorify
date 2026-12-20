@@ -13,7 +13,7 @@ android {
     defaultConfig {
         applicationId "it.alwe.sensorify"
         minSdkVersion rootProject.ext.minSdkVersion
-        versionCode 34
+        versionCode 35
         // Always the version in package.json
         versionName new groovy.json.JsonSlurper().parse(rootProject.file("../package.json")).version
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
