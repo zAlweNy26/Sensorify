@@ -1,12 +1,11 @@
 import type { PluginListenerHandle } from '@capacitor/core'
 import type { SensorInfos, SensorResult, SensorType } from '@danyalwe/capacitor-sensors'
 import { Sensors } from '@danyalwe/capacitor-sensors'
-import { useIntervalFn, useTimeoutFn } from '@vueuse/core'
+import { useIntervalFn } from '@vueuse/core'
 
 export type SensorStreamStatus = 'idle' | 'waiting' | 'live' | 'paused' | 'unavailable' | 'denied' | 'error'
 
 const MAX_POINTS = 6000
-const WATCHDOG_MS = 5000
 
 export interface SensorStreamOptions {
   type: SensorType
@@ -36,11 +35,6 @@ export function useSensorStream({ type, key, preview = false }: SensorStreamOpti
     () => SAMPLING_RATE_INTERVALS[samplingRate.value],
     { immediate: false },
   )
-
-  const { start: startWatchdog, stop: stopWatchdog } = useTimeoutFn(() => {
-    if (status.value === 'waiting' && samples.value.length === 0)
-      status.value = 'unavailable'
-  }, WATCHDOG_MS, { immediate: false })
 
   function commit(result: SensorResult) {
     if (paused.value)
@@ -128,7 +122,6 @@ export function useSensorStream({ type, key, preview = false }: SensorStreamOpti
       return
 
     startFlushing()
-    startWatchdog()
   }
 
   async function start() {
@@ -157,7 +150,6 @@ export function useSensorStream({ type, key, preview = false }: SensorStreamOpti
   async function stop() {
     session += 1
     stopFlushing()
-    stopWatchdog()
     pending = null
 
     const handle = listener

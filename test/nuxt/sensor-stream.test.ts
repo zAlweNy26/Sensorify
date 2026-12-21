@@ -157,13 +157,13 @@ describe('sensor stream', () => {
     wrapper.unmount()
   })
 
-  it('becomes unavailable when no reading arrives in time', async () => {
+  it('keeps waiting when an available sensor has not emitted yet', async () => {
     useFakeTimers()
     const { wrapper, text } = await mountHarness()
 
     expect(text('status')).toBe('waiting')
     await vi.advanceTimersByTimeAsync(5000)
-    expect(text('status')).toBe('unavailable')
+    expect(text('status')).toBe('waiting')
     wrapper.unmount()
   })
 
