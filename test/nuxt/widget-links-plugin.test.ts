@@ -23,7 +23,7 @@ vi.mock('@capacitor/app', () => ({
 describe('widget links plugin', () => {
   it('opens the page a widget link points to', async () => {
     await mountSuspended(App, { route: '/' })
-    const push = vi.spyOn(useRouter(), 'push').mockResolvedValue(undefined as never)
+    const push = vi.spyOn(useRouter(), 'push').mockResolvedValue(undefined)
 
     native.urlListeners.at(-1)!({ url: 'it.alwe.sensorify://sensor/accelerometer' })
 
@@ -33,7 +33,7 @@ describe('widget links plugin', () => {
 
   it('ignores links to any other route', async () => {
     await mountSuspended(App, { route: '/' })
-    const push = vi.spyOn(useRouter(), 'push').mockResolvedValue(undefined as never)
+    const push = vi.spyOn(useRouter(), 'push').mockResolvedValue(undefined)
 
     native.urlListeners.at(-1)!({ url: 'it.alwe.sensorify://sensor/gyroscope' })
 
