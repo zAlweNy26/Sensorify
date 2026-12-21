@@ -1,13 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="widget_battery_storage_name">Akku und Speicher</string>
-    <string name="widget_battery_storage_description">Akkustand und belegter Speicher, mit einer Anzeige für jeden.</string>
-    <string name="widget_battery_label">Akku</string>
-    <string name="widget_storage_label">Speicher belegt</string>
     <string name="widget_steps_name">Schritte heute</string>
     <string name="widget_steps_description">Heute gemachte Schritte im Verhältnis zu deinem Tagesziel, etwa alle 30 Minuten aktualisiert.</string>
     <string name="widget_steps_label">Schritte heute</string>
-    <string name="widget_steps_goal">Ziel: %1$d Schritte</string>
+    <string name="widget_steps_spoken">%1$s von %2$,d</string>
     <string name="widget_compass_name">Kompass</string>
     <string name="widget_compass_description">Öffnet den Kompass in Sensorify.</string>
     <string name="widget_compass_label">Kompass</string>
@@ -16,7 +12,38 @@
     <string name="widget_level_label">Wasserwaage</string>
     <string name="widget_value_description">%1$s: %2$s</string>
     <string name="widget_value_unavailable">Nicht verfügbar</string>
-    <string name="widget_steps_hint">Aktivitätszugriff erlauben, um Schritte zu sehen.</string>
-    <string name="widget_steps_hint_no_sensor">Dieses Gerät hat keinen Schrittzähler.</string>
+    <string name="widget_steps_hint">Aktivität erlauben.</string>
+    <string name="widget_steps_hint_no_sensor">Kein Schrittzähler.</string>
+    <string name="widget_steps_hint_timeout">Noch keine Messung.</string>
     <string name="widget_open_app_description">Öffnet Sensorify.</string>
+    <string name="widget_network_open_description">Öffnet Verbindung in Sensorify.</string>
+    <string name="widget_storage_open_description">Öffnet System in Sensorify.</string>
+    <string name="widget_storage_memory_name">Speicher und RAM</string>
+    <string name="widget_storage_memory_description">Belegter Speicher und RAM, je mit einem Ring, etwa alle 30 Minuten aktualisiert.</string>
+    <string name="widget_storage_label">Speicher</string>
+    <string name="widget_storage_used">Speicher belegt</string>
+    <string name="widget_memory_used">RAM belegt</string>
+    <string name="widget_caption_used">belegt</string>
+    <string name="widget_network_name">Netzwerk</string>
+    <string name="widget_network_description">Verbindungsgeschwindigkeit und Signal deiner WLAN- oder Mobilfunkverbindung, etwa alle 30 Minuten aktualisiert.</string>
+    <string name="widget_network_label">Netzwerk</string>
+    <string name="widget_network_wifi">WLAN</string>
+    <string name="widget_network_mobile">Mobilfunk</string>
+    <string name="widget_network_wifi_speed">WLAN-Geschwindigkeit</string>
+    <string name="widget_network_mobile_speed">Geschätzte Mobilfunkgeschwindigkeit</string>
+    <string name="widget_network_estimate">Geschätzte Geschwindigkeit</string>
+    <string name="widget_network_signal">Signal: %1$s</string>
+    <string name="widget_network_hint_offline">Nicht verbunden</string>
+    <string name="widget_network_hint_unavailable">Keine Details.</string>
+    <string name="widget_network_hint_old_android">Ab Android 9.</string>
+    <!-- The speed and its unit as a screen reader says them, e.g. "433 Mbps". -->
+    <string name="widget_network_speed_spoken">%1$s %2$s</string>
+    <!-- Signal bars 0 to 4, as Android counts them. -->
+    <string-array name="widget_signal_levels">
+        <item>kein</item>
+        <item>schwach</item>
+        <item>mittel</item>
+        <item>gut</item>
+        <item>sehr gut</item>
+    </string-array>
 </resources>

@@ -6,11 +6,11 @@ export default defineNuxtPlugin({
   setup() {
     const router = useRouter()
 
-    // Widget shortcuts open a sensor page through the app's custom URL scheme. Other links are ignored.
-    void App.addListener('appUrlOpen', ({ url }) => {
+    // Widgets open their page through the app's custom URL scheme. Other links are ignored.
+    App.addListener('appUrlOpen', ({ url }) => {
       const route = widgetRouteFromUrl(url)
       if (route !== null)
         void router.push(route).catch(cause => console.error('Widget link navigation failed', cause))
-    })
+    }).catch(cause => console.error('Widget link listener failed', cause))
   },
 })

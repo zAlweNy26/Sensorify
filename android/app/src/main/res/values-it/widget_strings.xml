@@ -1,13 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="widget_battery_storage_name">Batteria e spazio</string>
-    <string name="widget_battery_storage_description">Livello della batteria e spazio in uso, con un indicatore per ciascuno.</string>
-    <string name="widget_battery_label">Batteria</string>
-    <string name="widget_storage_label">Spazio usato</string>
     <string name="widget_steps_name">Passi di oggi</string>
     <string name="widget_steps_description">Passi fatti oggi rispetto al tuo obiettivo, aggiornati circa ogni 30 minuti.</string>
     <string name="widget_steps_label">Passi di oggi</string>
-    <string name="widget_steps_goal">Obiettivo: %1$d passi</string>
+    <string name="widget_steps_spoken">%1$s su %2$,d</string>
     <string name="widget_compass_name">Bussola</string>
     <string name="widget_compass_description">Apre la bussola in Sensorify.</string>
     <string name="widget_compass_label">Bussola</string>
@@ -16,7 +12,38 @@
     <string name="widget_level_label">Livella</string>
     <string name="widget_value_description">%1$s: %2$s</string>
     <string name="widget_value_unavailable">Non disponibile</string>
-    <string name="widget_steps_hint">Consenti l\'accesso all\'attività per vedere i passi.</string>
-    <string name="widget_steps_hint_no_sensor">Questo telefono non ha un contapassi.</string>
+    <string name="widget_steps_hint">Consenti l\'attività fisica.</string>
+    <string name="widget_steps_hint_no_sensor">Nessun contapassi.</string>
+    <string name="widget_steps_hint_timeout">Ancora nessuna lettura.</string>
     <string name="widget_open_app_description">Apre Sensorify.</string>
+    <string name="widget_network_open_description">Apre Connessione in Sensorify.</string>
+    <string name="widget_storage_open_description">Apre Sistema in Sensorify.</string>
+    <string name="widget_storage_memory_name">Spazio e RAM</string>
+    <string name="widget_storage_memory_description">Spazio e RAM in uso, con un anello per ciascuno, aggiornati circa ogni 30 minuti.</string>
+    <string name="widget_storage_label">Spazio</string>
+    <string name="widget_storage_used">Spazio usato</string>
+    <string name="widget_memory_used">RAM in uso</string>
+    <string name="widget_caption_used">in uso</string>
+    <string name="widget_network_name">Rete</string>
+    <string name="widget_network_description">Velocità di collegamento e segnale del Wi-Fi o della rete mobile, aggiornati circa ogni 30 minuti.</string>
+    <string name="widget_network_label">Rete</string>
+    <string name="widget_network_wifi">Wi-Fi</string>
+    <string name="widget_network_mobile">Dati mobili</string>
+    <string name="widget_network_wifi_speed">Velocità Wi-Fi</string>
+    <string name="widget_network_mobile_speed">Velocità stimata della rete mobile</string>
+    <string name="widget_network_estimate">Velocità stimata</string>
+    <string name="widget_network_signal">Segnale: %1$s</string>
+    <string name="widget_network_hint_offline">Non connesso</string>
+    <string name="widget_network_hint_unavailable">Nessun dettaglio.</string>
+    <string name="widget_network_hint_old_android">Serve Android 9+.</string>
+    <!-- The speed and its unit as a screen reader says them, e.g. "433 Mbps". -->
+    <string name="widget_network_speed_spoken">%1$s %2$s</string>
+    <!-- Signal bars 0 to 4, as Android counts them. -->
+    <string-array name="widget_signal_levels">
+        <item>assente</item>
+        <item>debole</item>
+        <item>discreto</item>
+        <item>buono</item>
+        <item>ottimo</item>
+    </string-array>
 </resources>

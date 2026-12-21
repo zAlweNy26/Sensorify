@@ -6,7 +6,7 @@ public class LevelWidgetProvider extends ShortcutWidgetProvider {
 
     @Override
     protected String route() {
-        return "sensor/accelerometer";
+        return WidgetLinks.LEVEL;
     }
 
     @Override

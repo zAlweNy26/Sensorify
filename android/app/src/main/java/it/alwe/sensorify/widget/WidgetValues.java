@@ -8,12 +8,22 @@ public final class WidgetValues {
     /** Two segments in DSEG7. A dash character would be drawn by a font that lacks it. */
     public static final String UNKNOWN = "--";
 
+    /** The value of a percentage the device did not report. */
+    public static final long UNKNOWN_PERCENT = -1;
+
     /** The daily step goal the steps gauge fills toward. */
     public static final long STEP_GOAL = 10_000;
 
+    /** The ring is open at the bottom, so a full gauge covers three quarters of a circle. */
+    public static final float ARC_DEGREES = 270f;
+
     private WidgetValues() {}
 
-    public static String percent(long value) {
+    /**
+     * DSEG7 covers only digits, '-', '.' and ':', so it has no percent sign. No span is needed: from Android 8, a font
+     * set by fontFamily falls back to the system font for a missing glyph, so the sign is drawn in the system sans serif.
+     */
+    public static String formatPercent(long value) {
         return value < 0 ? UNKNOWN : String.format(Locale.ROOT, "%d%%", value);
     }
 
@@ -22,15 +32,25 @@ public final class WidgetValues {
         return Long.toString(value);
     }
 
-    /** The share of storage in use, or -1 when the total is unknown. */
+    /** The share in use of storage or memory, or {@link #UNKNOWN_PERCENT} when the total is unknown. */
     public static long usedPercent(long total, long available) {
         if (total <= 0)
-            return -1;
-        return (total - available) * 100 / total;
+            return UNKNOWN_PERCENT;
+        return clampPercent((total - available) * 100 / total);
     }
 
     /** How far the steps are toward the goal, from 0 to 100. */
     public static long goalPercent(long steps, long goal) {
-        return Math.min(100, Math.max(0, steps * 100 / goal));
+        return clampPercent(steps * 100 / goal);
+    }
+
+    /** Keeps a gauge value inside the ring, from empty to full. */
+    private static long clampPercent(long percent) {
+        return Math.min(100, Math.max(0, percent));
+    }
+
+    /** How many degrees of the ring to fill; an unknown value leaves it empty. */
+    public static float sweepDegrees(long percent) {
+        return clampPercent(percent) * ARC_DEGREES / 100f;
     }
 }

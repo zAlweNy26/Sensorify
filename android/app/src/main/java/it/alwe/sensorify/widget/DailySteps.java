@@ -6,7 +6,7 @@ package it.alwe.sensorify.widget;
  */
 public final class DailySteps {
 
-    /** Boot times this close are the same boot; a clock adjustment is far smaller than a reboot. */
+    /** Boot estimates this close are the same boot. Reading the wall clock and the uptime twice leaves this much jitter. */
     private static final long BOOT_TOLERANCE_MS = 5_000;
 
     private DailySteps() {}

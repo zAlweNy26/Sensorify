@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- The 2dp padding here and the label's 1dp top margin are the 40dp-cell exception to the usual widget spacing:
+     a 1x1 shortcut on a 40dp cell has no room for more around a 20dp icon and its label. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/widget_root"
     android:layout_width="match_parent"
@@ -6,25 +8,35 @@
     android:background="@drawable/widget_background"
     android:gravity="center"
     android:orientation="vertical"
-    android:padding="6dp"
+    android:padding="2dp"
 >
 
     <ImageView
         android:id="@+id/shortcut_icon"
-        android:layout_width="28dp"
-        android:layout_height="28dp"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
         android:contentDescription="@null"
     />
 
+    <!-- At a 40dp cell a long name shrinks to 9sp, then ends in an ellipsis; the tile description speaks it in full.
+         The floor is in sp, so it grows with the font scale: at 2.0 it is 18sp, every name ends in an ellipsis and the
+         tile needs about 46dp, so on a 40dp cell the label is cut off (the known limit at font scale 2.0).
+         The 1dp top margin is part of the 40dp-cell exception noted at the top. -->
     <TextView
         android:id="@+id/shortcut_label"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
+        android:layout_marginTop="1dp"
         android:importantForAccessibility="no"
+        android:gravity="center"
+        android:includeFontPadding="false"
         android:maxLines="1"
         android:ellipsize="end"
         android:textColor="@color/widget_text"
+        android:autoSizeMaxTextSize="12sp"
+        android:autoSizeMinTextSize="9sp"
+        android:autoSizeStepGranularity="1sp"
+        android:autoSizeTextType="uniform"
         android:textSize="12sp"
         android:textStyle="bold"
     />

@@ -1,10 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Fixed colours: a widget cannot follow the app theme on every Android version. Graphite, ink and brand green from DESIGN.md. -->
+    <!-- DESIGN.md graphite-surface, the card colour; graphite-bg (#0B0E0C) is the darker page behind cards. -->
     <color name="widget_background">#FF131714</color>
     <color name="widget_accent">#FF00E673</color>
     <color name="widget_text">#FFF4F6F4</color>
     <color name="widget_muted">#FFA6ADA8</color>
-    <!-- Empty part of a gauge: a step lighter than the graphite background. -->
+    <!-- Empty part of a gauge: a step lighter than the graphite-surface background. -->
     <color name="widget_track">#FF2A302C</color>
+    <!-- Unlit signal bars: the bars are the only way to read the level, so they need 3:1 on graphite-surface (3.06:1).
+         Not in the DESIGN.md palette: a widget-only addition, a grey between widget_track and widget_muted. -->
+    <color name="widget_bar_off">#FF5E6660</color>
 </resources>

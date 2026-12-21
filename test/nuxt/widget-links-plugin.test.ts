@@ -20,6 +20,11 @@ vi.mock('@capacitor/app', () => ({
   },
 }))
 
+// Sends a link to the listener the plugin registered, as Android does when a widget is tapped.
+function fireUrl(url: string) {
+  native.urlListeners.at(-1)!({ url })
+}
+
 describe('widget links plugin', () => {
   afterEach(() => {
     vi.restoreAllMocks()
@@ -29,16 +34,27 @@ describe('widget links plugin', () => {
     await mountSuspended(App, { route: '/' })
     const push = vi.spyOn(useRouter(), 'push').mockResolvedValue(undefined)
 
-    native.urlListeners.at(-1)!({ url: 'it.alwe.sensorify://sensor/accelerometer' })
+    fireUrl('it.alwe.sensorify://sensor/accelerometer')
 
     expect(push).toHaveBeenCalledWith('/sensor/accelerometer')
+  })
+
+  it('opens the connection and system pages from the network and storage widgets', async () => {
+    await mountSuspended(App, { route: '/' })
+    const push = vi.spyOn(useRouter(), 'push').mockResolvedValue(undefined)
+
+    fireUrl('it.alwe.sensorify://connection')
+    fireUrl('it.alwe.sensorify://system')
+
+    expect(push).toHaveBeenNthCalledWith(1, '/connection')
+    expect(push).toHaveBeenNthCalledWith(2, '/system')
   })
 
   it('ignores links to any other route', async () => {
     await mountSuspended(App, { route: '/' })
     const push = vi.spyOn(useRouter(), 'push').mockResolvedValue(undefined)
 
-    native.urlListeners.at(-1)!({ url: 'it.alwe.sensorify://sensor/gyroscope' })
+    fireUrl('it.alwe.sensorify://sensor/gyroscope')
 
     expect(push).not.toHaveBeenCalled()
   })

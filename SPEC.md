@@ -250,17 +250,25 @@ Owner approved on 2026-12-21. Widgets stay cheap on battery: no widget keeps a s
 
 | Widget | Size | Shows | Refresh | Status |
 |---|---|---|---|---|
-| Battery and storage | 3x2 or larger | Battery %, storage % used, each with a gauge bar | every 30 min, native APIs only | decided (owner, 2026-12-21) |
-| Steps today | 2x2 or larger | Steps since the first reading of the day, gauge toward a 10,000-step goal | every 30 min, one short step-counter read | decided (owner, 2026-12-21). Shows `--` until the owner grants activity recognition in the app |
+| Storage and RAM | 3x2 or larger | Storage % used and RAM % used, each with a radial gauge | every 30 min, native APIs only | decided (owner, 2026-12-21). Battery removed by owner request, 2026-12-21 |
+| Steps today | 3x2 or larger | Steps since the first reading of the day, radial gauge toward a 10,000-step goal. A screen reader hears the count and the goal ("Steps today: 4200 of 10,000") | every 30 min, one short step-counter read | decided (owner, 2026-12-21). Shows `--` until the owner grants activity recognition in the app. No goal text line, by owner request, 2026-12-21 |
+| Network | 2x2 or larger | Link speed in Mbps inside a radial gauge of the signal level, with signal bars beside the connection label, for Wi-Fi or mobile data. A screen reader hears the speed with its kind ("Wi-Fi speed" or "Estimated mobile data speed") | every 30 min and when the network changes, one read of the active connection | decided (owner, 2026-12-21). Refresh on network change by owner request, 2026-12-21 |
 | Compass shortcut | 1x1 | Opens `/sensor/absoluteOrientation` | none | decided (owner, 2026-12-21). 1x1 by owner request, 2026-12-21 |
 | Level shortcut | 1x1 | Opens `/sensor/accelerometer` | none | decided (owner, 2026-12-21). 1x1 by owner request, 2026-12-21 |
 
-- **Numbers:** drawn in DSEG7 Classic Bold, the only font for numbers. The font has no `%`, so the percent sign uses the system font. Words use the system font (Barlow is not bundled yet).
-- **Gauges:** a bar under each value. Unknown values show `--` and an empty bar.
-- **Steps after a reboot or a new day:** the count restarts from 0. A reboot is detected when the estimated boot time moves by more than 5 seconds; a large clock change at boot can therefore reset the day's count (known trade-off).
-- **Previews:** the widget picker shows a live preview on Android 12 and later, and a drawing on Android 8 to 11.
+- **Numbers:** drawn in DSEG7 Classic Bold, the only font for numbers. The font has no `%`, so the percent sign uses the system font. Words use the system font (Barlow is not bundled yet). The app draws each value into its ring picture, because launchers ignore a bundled font in widget text; the digits grow with the ring on a larger widget.
+- **Gauges:** a ring open at the bottom (270 degrees) around each value, filled from 0 to 100. Unknown values show `--` and an empty ring.
+- **Sizes:** minimum 180 x 110dp for the steps and the storage and RAM widgets, so 3x2 fits on every launcher; minimum 110 x 110dp for the network widget, so 2x2 fits. Android 12 and later start steps and storage and RAM at 3x2 cells and network at 2x2. Steps moved from 2x2 to 3x2 by owner request for larger text, 2026-12-21; network went to 3x2 the same day and back to 2x2 by owner request, 2026-12-21. Every network hint fits on one line at 2x2; the details and Android 8 hints were shortened by owner request, 2026-12-21. No widget text is smaller than 9sp at font scale 1.0.
+- **Steps after a reboot, a new day or a counter drop:** the count restarts from 0 after a reboot, on a new day, or when the counter drops below the stored baseline. A reboot is detected when the estimated boot time moves by more than 5 seconds, so a clock change larger than 5 seconds also restarts the count. Decided (owner, 2026-12-21).
+- **Steps, unknown values:** `--` with a short hint: no step counter ("No step counter."), no permission or sensor registration failed ("Allow activity access."), and no reading within 3 s ("No reading yet.").
+- **Network, what it shows:** the connection type on top: "Wi-Fi", "Mobile" for mobile data (owner decision, 2026-12-21), or "Network" for others. On Wi-Fi, the link speed the phone reports and the signal from RSSI in 5 levels. On mobile data, the speed Android estimates for the link, and the signal level Android reports (0 to 4). Other networks (VPN, Ethernet) show the speed Android estimates and an empty ring. The level also shows as 4 signal bars beside the connection label, and a screen reader says it as a word.
+- **Network, refresh:** read once on each widget update. Updates also come when Wi-Fi connects or mobile data becomes the network in use: Android holds this watch (a PendingIntent), so no app code stays running between updates. Losing every connection waits for the next 30 min update.
+- **Network, permissions:** only install-time permissions (network state and Wi-Fi state), so there is no prompt. The widget does not need location permission. The app still requests it for other features.
+- **Network, unknown values:** `--` with a short hint. No connection shows "Not connected"; a read Android refuses shows "No details." Before Android 9, the mobile signal value is `--` with the hint "Android 9+ only.", because Android 8 has no API for it. While a hint shows, the bars, the connection label and the unit are hidden so the ring keeps its size. A missing speed or signal shows `--` without a hint.
+- **Previews:** the widget picker shows a live preview on Android 12 and later (a copy of the widget layout with sample values), and a picture of the same layout on Android 8 to 11.
 - **Platform:** Android only. iOS widgets need a separate Xcode extension and are not planned yet.
-- **Deep links:** shortcuts use the `it.alwe.sensorify` scheme. The app accepts only the two sensor routes above, matched exactly.
+- **Taps:** the network widget opens `/connection`, the storage and RAM widget opens `/system`, the compass and level shortcuts open their sensor pages, and the steps widget opens the app. Decided (owner, 2026-12-21).
+- **Deep links:** widget taps use the `it.alwe.sensorify` scheme. The app accepts only the two sensor routes above plus `/connection` and `/system`, matched exactly.
 
 ---
 

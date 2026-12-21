@@ -1,14 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="widget_unknown" translatable="false">--</string>
-    <string name="widget_battery_storage_name">Battery and storage</string>
-    <string name="widget_battery_storage_description">Battery level and storage in use, with a gauge for each.</string>
-    <string name="widget_battery_label">Battery</string>
-    <string name="widget_storage_label">Storage used</string>
     <string name="widget_steps_name">Steps today</string>
     <string name="widget_steps_description">Steps taken today against your daily goal, updated about every 30 minutes.</string>
     <string name="widget_steps_label">Steps today</string>
-    <string name="widget_steps_goal">Goal: %1$d steps</string>
+    <string name="widget_steps_spoken">%1$s of %2$,d</string>
     <string name="widget_compass_name">Compass</string>
     <string name="widget_compass_description">Opens the compass in Sensorify.</string>
     <string name="widget_compass_label">Compass</string>
@@ -17,7 +12,41 @@
     <string name="widget_level_label">Level</string>
     <string name="widget_value_description">%1$s: %2$s</string>
     <string name="widget_value_unavailable">Not available</string>
-    <string name="widget_steps_hint">Allow activity access to see steps.</string>
-    <string name="widget_steps_hint_no_sensor">This phone has no step counter.</string>
+    <string name="widget_steps_hint">Allow activity access.</string>
+    <string name="widget_steps_hint_no_sensor">No step counter.</string>
+    <string name="widget_steps_hint_timeout">No reading yet.</string>
     <string name="widget_open_app_description">Opens Sensorify.</string>
+    <!-- What a screen reader says for the whole network tile and the whole storage and RAM tile: the page a tap opens. -->
+    <string name="widget_network_open_description">Opens Connection in Sensorify.</string>
+    <string name="widget_storage_open_description">Opens System in Sensorify.</string>
+    <string name="widget_memory_label" translatable="false">RAM</string>
+    <string name="widget_network_unit" translatable="false">Mbps</string>
+    <string name="widget_storage_memory_name">Storage and RAM</string>
+    <string name="widget_storage_memory_description">Storage and RAM in use, with a ring for each, updated about every 30 minutes.</string>
+    <string name="widget_storage_label">Storage</string>
+    <string name="widget_storage_used">Storage used</string>
+    <string name="widget_memory_used">RAM used</string>
+    <string name="widget_caption_used">used</string>
+    <string name="widget_network_name">Network</string>
+    <string name="widget_network_description">Link speed and signal of your Wi-Fi or mobile connection, updated about every 30 minutes.</string>
+    <string name="widget_network_label">Network</string>
+    <string name="widget_network_wifi">Wi-Fi</string>
+    <string name="widget_network_mobile">Mobile</string>
+    <string name="widget_network_wifi_speed">Wi-Fi speed</string>
+    <string name="widget_network_mobile_speed">Estimated mobile data speed</string>
+    <string name="widget_network_estimate">Estimated speed</string>
+    <string name="widget_network_signal">Signal: %1$s</string>
+    <string name="widget_network_hint_offline">Not connected</string>
+    <string name="widget_network_hint_unavailable">No details.</string>
+    <string name="widget_network_hint_old_android">Android 9+ only.</string>
+    <!-- The speed and its unit as a screen reader says them, e.g. "433 Mbps". -->
+    <string name="widget_network_speed_spoken">%1$s %2$s</string>
+    <!-- Signal bars 0 to 4, as Android counts them. -->
+    <string-array name="widget_signal_levels">
+        <item>none</item>
+        <item>poor</item>
+        <item>fair</item>
+        <item>good</item>
+        <item>great</item>
+    </string-array>
 </resources>

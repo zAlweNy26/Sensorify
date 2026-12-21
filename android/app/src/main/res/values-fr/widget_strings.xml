@@ -1,13 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="widget_battery_storage_name">Batterie et stockage</string>
-    <string name="widget_battery_storage_description">Niveau de batterie et stockage utilisé, avec une jauge pour chacun.</string>
-    <string name="widget_battery_label">Batterie</string>
-    <string name="widget_storage_label">Stockage utilisé</string>
     <string name="widget_steps_name">Pas aujourd\'hui</string>
     <string name="widget_steps_description">Pas faits aujourd\'hui par rapport à votre objectif, mis à jour environ toutes les 30 minutes.</string>
-    <string name="widget_steps_label">Pas aujourd\'hui</string>
-    <string name="widget_steps_goal">Objectif : %1$d pas</string>
+    <string name="widget_steps_label">Pas du jour</string>
+    <string name="widget_steps_spoken">%1$s sur %2$,d</string>
     <string name="widget_compass_name">Boussole</string>
     <string name="widget_compass_description">Ouvre la boussole dans Sensorify.</string>
     <string name="widget_compass_label">Boussole</string>
@@ -16,7 +12,38 @@
     <string name="widget_level_label">Niveau</string>
     <string name="widget_value_description">%1$s : %2$s</string>
     <string name="widget_value_unavailable">Non disponible</string>
-    <string name="widget_steps_hint">Autorisez l\'accès à l\'activité pour voir les pas.</string>
-    <string name="widget_steps_hint_no_sensor">Ce téléphone n\'a pas de compteur de pas.</string>
+    <string name="widget_steps_hint">Autorisez l\'activité.</string>
+    <string name="widget_steps_hint_no_sensor">Pas de podomètre.</string>
+    <string name="widget_steps_hint_timeout">Pas encore de mesure.</string>
     <string name="widget_open_app_description">Ouvre Sensorify.</string>
+    <string name="widget_network_open_description">Ouvre Connexion dans Sensorify.</string>
+    <string name="widget_storage_open_description">Ouvre Système dans Sensorify.</string>
+    <string name="widget_storage_memory_name">Stockage et RAM</string>
+    <string name="widget_storage_memory_description">Stockage et RAM utilisés, avec un anneau pour chacun, mis à jour environ toutes les 30 minutes.</string>
+    <string name="widget_storage_label">Stockage</string>
+    <string name="widget_storage_used">Stockage utilisé</string>
+    <string name="widget_memory_used">RAM utilisée</string>
+    <string name="widget_caption_used">utilisé</string>
+    <string name="widget_network_name">Réseau</string>
+    <string name="widget_network_description">Débit de connexion et signal de votre Wi-Fi ou réseau mobile, mis à jour environ toutes les 30 minutes.</string>
+    <string name="widget_network_label">Réseau</string>
+    <string name="widget_network_wifi">Wi-Fi</string>
+    <string name="widget_network_mobile">Mobile</string>
+    <string name="widget_network_wifi_speed">Débit Wi-Fi</string>
+    <string name="widget_network_mobile_speed">Débit estimé du réseau mobile</string>
+    <string name="widget_network_estimate">Débit estimé</string>
+    <string name="widget_network_signal">Signal : %1$s</string>
+    <string name="widget_network_hint_offline">Non connecté</string>
+    <string name="widget_network_hint_unavailable">Aucun détail.</string>
+    <string name="widget_network_hint_old_android">Dès Android 9.</string>
+    <!-- The speed and its unit as a screen reader says them, e.g. "433 Mbps". -->
+    <string name="widget_network_speed_spoken">%1$s %2$s</string>
+    <!-- Signal bars 0 to 4, as Android counts them. -->
+    <string-array name="widget_signal_levels">
+        <item>aucun</item>
+        <item>faible</item>
+        <item>moyen</item>
+        <item>bon</item>
+        <item>excellent</item>
+    </string-array>
 </resources>

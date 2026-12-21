@@ -9,7 +9,7 @@ import it.alwe.sensorify.R;
 /** A tap target that opens one sensor page. It reads nothing, so it costs no battery. */
 public abstract class ShortcutWidgetProvider extends AppWidgetProvider {
 
-    /** The sensor route, such as "sensor/accelerometer". */
+    /** The sensor route, such as {@link WidgetLinks#LEVEL}. */
     protected abstract String route();
 
     protected abstract int iconRes();
@@ -24,8 +24,7 @@ public abstract class ShortcutWidgetProvider extends AppWidgetProvider {
         RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.widget_shortcut);
         views.setImageViewResource(R.id.shortcut_icon, iconRes());
         views.setTextViewText(R.id.shortcut_label, context.getString(labelRes()));
-        views.setContentDescription(R.id.widget_root, context.getString(descriptionRes()));
-        views.setOnClickPendingIntent(R.id.widget_root, WidgetLinks.sensorPage(context, route()));
+        WidgetText.openPageOnTap(context, views, route(), descriptionRes());
         manager.updateAppWidget(appWidgetIds, views);
     }
 }

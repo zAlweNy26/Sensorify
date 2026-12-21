@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Signal bars with 4 of 4 lit, chosen in NetworkWidgetProvider. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="18dp"
+    android:height="12dp"
+    android:viewportWidth="18"
+    android:viewportHeight="12"
+>
+    <path
+        android:fillColor="@color/widget_accent"
+        android:pathData="M0,9h3v3h-3z"
+    />
+    <path
+        android:fillColor="@color/widget_accent"
+        android:pathData="M5,6h3v6h-3z"
+    />
+    <path
+        android:fillColor="@color/widget_accent"
+        android:pathData="M10,3h3v9h-3z"
+    />
+    <path
+        android:fillColor="@color/widget_accent"
+        android:pathData="M15,0h3v12h-3z"
+    />
+</vector>

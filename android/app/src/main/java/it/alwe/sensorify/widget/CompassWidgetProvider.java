@@ -6,7 +6,7 @@ public class CompassWidgetProvider extends ShortcutWidgetProvider {
 
     @Override
     protected String route() {
-        return "sensor/absoluteOrientation";
+        return WidgetLinks.COMPASS;
     }
 
     @Override

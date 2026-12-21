@@ -29,7 +29,8 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
-            <!-- Widget shortcuts open sensor pages through this scheme. Only the two widget pages match, so other apps cannot open arbitrary routes. -->
+            <!-- Widget taps open app pages through this scheme. Only the widget pages match, so other apps cannot open arbitrary routes;
+                 app/utils/widget-route.ts then accepts only the exact links. -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -45,11 +46,20 @@
                 />
             </intent-filter>
 
+            <!-- The network and storage widgets open the connection and system pages. A filter of its own: data tags in one filter
+                 combine, so the sensor paths above would otherwise apply to these hosts too. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="@string/custom_url_scheme" android:host="connection" />
+                <data android:scheme="@string/custom_url_scheme" android:host="system" />
+            </intent-filter>
+
         </activity>
 
         <receiver
-            android:name=".widget.BatteryStorageWidgetProvider"
-            android:label="@string/widget_battery_storage_name"
+            android:name=".widget.StorageMemoryWidgetProvider"
+            android:label="@string/widget_storage_memory_name"
             android:exported="false"
         >
             <intent-filter>
@@ -57,7 +67,7 @@
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_battery_storage_info"
+                android:resource="@xml/widget_storage_memory_info"
             />
         </receiver>
 
@@ -72,6 +82,20 @@
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_steps_info"
+            />
+        </receiver>
+
+        <receiver
+            android:name=".widget.NetworkWidgetProvider"
+            android:label="@string/widget_network_name"
+            android:exported="false"
+        >
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_network_info"
             />
         </receiver>
 
@@ -133,6 +157,9 @@
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <!-- Declared here so ads do not depend on what the ads SDK merges in. -->
     <uses-permission android:name="com.google.android.gms.permission.AD_ID" />
+    <!-- Install-time permissions for the network widget, declared here so it does not depend on what plugins merge in. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
 
     <!-- The connection plugin asks for it; SIM details work without it. -->
     <uses-permission android:name="android.permission.READ_PHONE_STATE" tools:node="remove" />

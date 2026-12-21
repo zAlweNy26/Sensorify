@@ -1,39 +1,44 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Sample values for the widget picker (Android 12 and later). The live widget reads the real steps. -->
+<!-- Picker preview (Android 12 and later): a copy of the widget_steps layout with sample values. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/widget_background"
     android:orientation="vertical"
-    android:padding="10dp"
+    android:padding="12dp"
 >
 
     <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_width="match_parent"
+        android:layout_height="19.5dp"
+        android:autoSizeMaxTextSize="16sp"
+        android:autoSizeMinTextSize="9dp"
+        android:autoSizeStepGranularity="1dp"
+        android:autoSizeTextType="uniform"
+        android:ellipsize="end"
+        android:gravity="center"
+        android:importantForAccessibility="no"
+        android:includeFontPadding="false"
+        android:maxLines="1"
         android:text="@string/widget_steps_label"
         android:textColor="@color/widget_muted"
-        android:textSize="12sp"
+        android:textSize="16sp"
     />
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:fontFamily="@font/dseg7_classic_bold"
-        android:text="6240"
-        android:textColor="@color/widget_accent"
-        android:textSize="22sp"
-    />
-
-    <ProgressBar
-        style="@android:style/Widget.ProgressBar.Horizontal"
+    <ImageView
         android:layout_width="match_parent"
-        android:layout_height="6dp"
-        android:layout_marginTop="4dp"
-        android:indeterminate="false"
-        android:max="100"
-        android:progress="62"
-        android:progressDrawable="@drawable/widget_gauge"
+        android:layout_height="0dp"
+        android:layout_marginTop="2dp"
+        android:layout_weight="1"
+        android:importantForAccessibility="no"
+        android:scaleType="fitCenter"
+        android:src="@drawable/preview_gauge_steps"
+    />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="16.5dp"
+        android:layout_marginTop="-10.5dp"
     />
 
 </LinearLayout>

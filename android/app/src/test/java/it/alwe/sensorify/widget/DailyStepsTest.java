@@ -77,4 +77,25 @@ public class DailyStepsTest {
 
         assertEquals(800, reading.steps());
     }
+
+    @Test
+    public void keepsTheCountAtTheBootToleranceLimit() {
+        DailySteps.Reading reading = DailySteps.compute(
+            new DailySteps.Now(1800, DAY, BOOT + 5_000L),
+            new DailySteps.Stored(DAY, 1000, BOOT)
+        );
+
+        assertEquals(800, reading.steps());
+    }
+
+    @Test
+    public void restartsJustPastTheBootToleranceLimit() {
+        DailySteps.Reading reading = DailySteps.compute(
+            new DailySteps.Now(1800, DAY, BOOT + 5_001L),
+            new DailySteps.Stored(DAY, 1000, BOOT)
+        );
+
+        assertEquals(0, reading.steps());
+        assertEquals(1800, reading.baseline());
+    }
 }
