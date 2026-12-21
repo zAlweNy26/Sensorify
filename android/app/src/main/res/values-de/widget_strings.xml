@@ -13,4 +13,7 @@
     <string name="widget_level_name">Wasserwaage</string>
     <string name="widget_level_description">Öffnet die Wasserwaage in Sensorify.</string>
     <string name="widget_level_label">Wasserwaage</string>
+    <string name="widget_value_description">%1$s: %2$s</string>
+    <string name="widget_value_unavailable">Nicht verfügbar</string>
+    <string name="widget_steps_hint">Aktivitätszugriff erlauben, um Schritte zu sehen.</string>
 </resources>

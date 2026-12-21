@@ -17,4 +17,9 @@ describe('widget deep links', () => {
   it('ignores text that is not a URL', () => {
     expect(widgetRouteFromUrl('not a url')).toBeNull()
   })
+
+  it('needs the exact scheme with its slashes', () => {
+    expect(widgetRouteFromUrl('it.alwe.sensorify:sensor/accelerometer')).toBeNull()
+    expect(widgetRouteFromUrl(' it.alwe.sensorify://sensor/accelerometer')).toBeNull()
+  })
 })

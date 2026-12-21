@@ -10,7 +10,7 @@ export default defineNuxtPlugin({
     void App.addListener('appUrlOpen', ({ url }) => {
       const route = widgetRouteFromUrl(url)
       if (route !== null)
-        void router.push(route)
+        void router.push(route).catch(cause => console.error('Widget link navigation failed', cause))
     })
   },
 })

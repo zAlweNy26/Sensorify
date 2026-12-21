@@ -18,4 +18,9 @@ public class CompassWidgetProvider extends ShortcutWidgetProvider {
     protected int labelRes() {
         return R.string.widget_compass_label;
     }
+
+    @Override
+    protected int descriptionRes() {
+        return R.string.widget_compass_description;
+    }
 }

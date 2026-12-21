@@ -1,5 +1,5 @@
 import { mountSuspended } from '@nuxt/test-utils/runtime'
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { useRouter } from '#imports'
 import App from '~/app.vue'
 
@@ -21,6 +21,10 @@ vi.mock('@capacitor/app', () => ({
 }))
 
 describe('widget links plugin', () => {
+  afterEach(() => {
+    vi.restoreAllMocks()
+  })
+
   it('opens the page a widget link points to', async () => {
     await mountSuspended(App, { route: '/' })
     const push = vi.spyOn(useRouter(), 'push').mockResolvedValue(undefined)
@@ -28,7 +32,6 @@ describe('widget links plugin', () => {
     native.urlListeners.at(-1)!({ url: 'it.alwe.sensorify://sensor/accelerometer' })
 
     expect(push).toHaveBeenCalledWith('/sensor/accelerometer')
-    push.mockRestore()
   })
 
   it('ignores links to any other route', async () => {
@@ -38,6 +41,5 @@ describe('widget links plugin', () => {
     native.urlListeners.at(-1)!({ url: 'it.alwe.sensorify://sensor/gyroscope' })
 
     expect(push).not.toHaveBeenCalled()
-    push.mockRestore()
   })
 })

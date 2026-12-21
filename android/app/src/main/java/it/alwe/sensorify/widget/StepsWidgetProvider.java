@@ -2,6 +2,7 @@ package it.alwe.sensorify.widget;
 
 import android.appwidget.AppWidgetManager;
 import android.appwidget.AppWidgetProvider;
+import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.hardware.Sensor;
@@ -11,6 +12,7 @@ import android.hardware.SensorManager;
 import android.os.Handler;
 import android.os.Looper;
 import android.util.Log;
+import android.view.View;
 import android.widget.RemoteViews;
 import it.alwe.sensorify.R;
 import java.time.LocalDate;
@@ -30,14 +32,20 @@ public class StepsWidgetProvider extends AppWidgetProvider {
 
     @Override
     public void onUpdate(Context context, AppWidgetManager manager, int[] appWidgetIds) {
+        // The read finishes after this method returns, so the receiver must stay alive until it does.
+        BroadcastReceiver.PendingResult pending = goAsync();
         SensorManager sensors = context.getSystemService(SensorManager.class);
         Sensor counter = sensors == null ? null : sensors.getDefaultSensor(Sensor.TYPE_STEP_COUNTER);
         if (counter == null) {
             show(context, manager, appWidgetIds, WidgetValues.UNKNOWN);
+            pending.finish();
             return;
         }
 
-        Consumer<Float> onCounter = value -> onCounterRead(context, manager, appWidgetIds, value);
+        Consumer<Float> onCounter = value -> {
+            onCounterRead(context, manager, appWidgetIds, value);
+            pending.finish();
+        };
         new CounterRead(sensors, new Handler(Looper.getMainLooper()), onCounter).start(counter);
     }
 
@@ -64,6 +72,8 @@ public class StepsWidgetProvider extends AppWidgetProvider {
     private static void show(Context context, AppWidgetManager manager, int[] appWidgetIds, String text) {
         RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.widget_steps);
         views.setTextViewText(R.id.steps_value, text);
+        views.setContentDescription(R.id.steps_value, WidgetText.value(context, R.string.widget_steps_label, text));
+        views.setViewVisibility(R.id.steps_hint, WidgetValues.UNKNOWN.equals(text) ? View.VISIBLE : View.GONE);
         views.setOnClickPendingIntent(R.id.widget_root, WidgetLinks.openApp(context));
         manager.updateAppWidget(appWidgetIds, views);
     }

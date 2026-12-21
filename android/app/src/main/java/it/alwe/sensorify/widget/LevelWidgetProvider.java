@@ -18,4 +18,9 @@ public class LevelWidgetProvider extends ShortcutWidgetProvider {
     protected int labelRes() {
         return R.string.widget_level_label;
     }
+
+    @Override
+    protected int descriptionRes() {
+        return R.string.widget_level_description;
+    }
 }

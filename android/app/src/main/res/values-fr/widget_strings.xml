@@ -13,4 +13,7 @@
     <string name="widget_level_name">Niveau</string>
     <string name="widget_level_description">Ouvre le niveau à bulle dans Sensorify.</string>
     <string name="widget_level_label">Niveau</string>
+    <string name="widget_value_description">%1$s : %2$s</string>
+    <string name="widget_value_unavailable">Non disponible</string>
+    <string name="widget_steps_hint">Autorisez l\'accès à l\'activité pour voir les pas.</string>
 </resources>

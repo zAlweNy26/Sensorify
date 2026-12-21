@@ -13,4 +13,7 @@
     <string name="widget_level_name">Livella</string>
     <string name="widget_level_description">Apre la livella a bolla in Sensorify.</string>
     <string name="widget_level_label">Livella</string>
+    <string name="widget_value_description">%1$s: %2$s</string>
+    <string name="widget_value_unavailable">Non disponibile</string>
+    <string name="widget_steps_hint">Consenti l\'accesso all\'attività per vedere i passi.</string>
 </resources>

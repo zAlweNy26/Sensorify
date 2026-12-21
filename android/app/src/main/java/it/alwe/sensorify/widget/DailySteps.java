@@ -12,8 +12,8 @@ public final class DailySteps {
     public record Reading(long steps, String day, long baseline) {}
 
     /**
-     * A new day, a missing baseline or a counter below the baseline (after a reboot) starts again
-     * from this reading, so the steps show zero rather than a wrong number.
+     * A new day, or a counter below the stored baseline (after a reboot), starts again from this
+     * reading, so the steps show zero rather than a wrong number.
      */
     public static Reading compute(long counter, String today, String storedDay, long storedBaseline) {
         boolean restart = !today.equals(storedDay) || counter < storedBaseline;

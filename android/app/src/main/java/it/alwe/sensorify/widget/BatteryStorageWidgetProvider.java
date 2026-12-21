@@ -14,9 +14,13 @@ public class BatteryStorageWidgetProvider extends AppWidgetProvider {
 
     @Override
     public void onUpdate(Context context, AppWidgetManager manager, int[] appWidgetIds) {
+        String battery = WidgetValues.percent(batteryPercent(context));
+        String storage = WidgetValues.percent(storageUsedPercent());
         RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.widget_battery_storage);
-        views.setTextViewText(R.id.battery_value, WidgetValues.percent(batteryPercent(context)));
-        views.setTextViewText(R.id.storage_value, WidgetValues.percent(storageUsedPercent()));
+        views.setTextViewText(R.id.battery_value, battery);
+        views.setContentDescription(R.id.battery_value, WidgetText.value(context, R.string.widget_battery_label, battery));
+        views.setTextViewText(R.id.storage_value, storage);
+        views.setContentDescription(R.id.storage_value, WidgetText.value(context, R.string.widget_storage_label, storage));
         views.setOnClickPendingIntent(R.id.widget_root, WidgetLinks.openApp(context));
         manager.updateAppWidget(appWidgetIds, views);
     }

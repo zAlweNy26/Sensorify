@@ -13,4 +13,7 @@
     <string name="widget_level_name">Nivel</string>
     <string name="widget_level_description">Abre el nivel de burbuja en Sensorify.</string>
     <string name="widget_level_label">Nivel</string>
+    <string name="widget_value_description">%1$s: %2$s</string>
+    <string name="widget_value_unavailable">No disponible</string>
+    <string name="widget_steps_hint">Permite el acceso a la actividad para ver los pasos.</string>
 </resources>

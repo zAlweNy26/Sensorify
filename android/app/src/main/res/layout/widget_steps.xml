@@ -11,19 +11,37 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:importantForAccessibility="no"
+        android:maxLines="1"
+        android:ellipsize="end"
         android:text="@string/widget_steps_label"
         android:textColor="@color/widget_muted"
-        android:textSize="12sp"
+        android:textSize="14sp"
     />
 
     <TextView
         android:id="@+id/steps_value"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:maxLines="1"
+        android:ellipsize="end"
         android:text="@string/widget_unknown"
-        android:textColor="@color/widget_text"
-        android:textSize="28sp"
+        android:textColor="@color/widget_accent"
+        android:textSize="24sp"
         android:textStyle="bold"
+    />
+
+    <TextView
+        android:id="@+id/steps_hint"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:maxLines="2"
+        android:ellipsize="end"
+        android:text="@string/widget_steps_hint"
+        android:textColor="@color/widget_muted"
+        android:textSize="12sp"
+        android:visibility="gone"
     />
 
 </LinearLayout>

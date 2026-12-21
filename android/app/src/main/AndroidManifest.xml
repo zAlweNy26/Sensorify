@@ -27,17 +27,27 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
-            <!-- Widget shortcuts open sensor pages through this scheme; the app accepts only the allowed routes. -->
+            <!-- Widget shortcuts open sensor pages through this scheme. Only the two widget pages match, so other apps cannot open arbitrary routes. -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
-                <data android:scheme="@string/custom_url_scheme" />
+                <data
+                    android:scheme="@string/custom_url_scheme"
+                    android:host="sensor"
+                    android:path="/absoluteOrientation"
+                />
+                <data
+                    android:scheme="@string/custom_url_scheme"
+                    android:host="sensor"
+                    android:path="/accelerometer"
+                />
             </intent-filter>
 
         </activity>
 
         <receiver
             android:name=".widget.BatteryStorageWidgetProvider"
+            android:label="@string/widget_battery_storage_name"
             android:exported="false"
         >
             <intent-filter>
@@ -51,6 +61,7 @@
 
         <receiver
             android:name=".widget.StepsWidgetProvider"
+            android:label="@string/widget_steps_name"
             android:exported="false"
         >
             <intent-filter>
@@ -64,6 +75,7 @@
 
         <receiver
             android:name=".widget.CompassWidgetProvider"
+            android:label="@string/widget_compass_name"
             android:exported="false"
         >
             <intent-filter>
@@ -77,6 +89,7 @@
 
         <receiver
             android:name=".widget.LevelWidgetProvider"
+            android:label="@string/widget_level_name"
             android:exported="false"
         >
             <intent-filter>

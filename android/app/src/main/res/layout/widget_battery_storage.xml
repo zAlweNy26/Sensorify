@@ -11,17 +11,22 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:importantForAccessibility="no"
+        android:maxLines="1"
+        android:ellipsize="end"
         android:text="@string/widget_battery_label"
         android:textColor="@color/widget_muted"
-        android:textSize="12sp"
+        android:textSize="14sp"
     />
 
     <TextView
         android:id="@+id/battery_value"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:maxLines="1"
+        android:ellipsize="end"
         android:text="@string/widget_unknown"
-        android:textColor="@color/widget_text"
+        android:textColor="@color/widget_accent"
         android:textSize="22sp"
         android:textStyle="bold"
     />
@@ -30,17 +35,22 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
+        android:importantForAccessibility="no"
+        android:maxLines="1"
+        android:ellipsize="end"
         android:text="@string/widget_storage_label"
         android:textColor="@color/widget_muted"
-        android:textSize="12sp"
+        android:textSize="14sp"
     />
 
     <TextView
         android:id="@+id/storage_value"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:maxLines="1"
+        android:ellipsize="end"
         android:text="@string/widget_unknown"
-        android:textColor="@color/widget_text"
+        android:textColor="@color/widget_accent"
         android:textSize="22sp"
         android:textStyle="bold"
     />
