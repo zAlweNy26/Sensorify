@@ -18,6 +18,13 @@ describe('widget deep links', () => {
     expect(widgetRouteFromUrl('not a url')).toBeNull()
   })
 
+  it('accepts only the exact route, with no query, fragment or extra path', () => {
+    expect(widgetRouteFromUrl('it.alwe.sensorify://sensor/accelerometer?x=1')).toBeNull()
+    expect(widgetRouteFromUrl('it.alwe.sensorify://sensor/accelerometer#x')).toBeNull()
+    expect(widgetRouteFromUrl('it.alwe.sensorify://sensor/gyroscope/../accelerometer')).toBeNull()
+    expect(widgetRouteFromUrl('it.alwe.sensorify://user@sensor/accelerometer')).toBeNull()
+  })
+
   it('needs the exact scheme with its slashes', () => {
     expect(widgetRouteFromUrl('it.alwe.sensorify:sensor/accelerometer')).toBeNull()
     expect(widgetRouteFromUrl(' it.alwe.sensorify://sensor/accelerometer')).toBeNull()

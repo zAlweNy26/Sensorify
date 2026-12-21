@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="widget_battery_storage_name">Batterie et stockage</string>
-    <string name="widget_battery_storage_description">Niveau de batterie et stockage utilisé.</string>
+    <string name="widget_battery_storage_description">Niveau de batterie et stockage utilisé, avec une jauge pour chacun.</string>
     <string name="widget_battery_label">Batterie</string>
     <string name="widget_storage_label">Stockage utilisé</string>
     <string name="widget_steps_name">Pas aujourd\'hui</string>
-    <string name="widget_steps_description">Pas faits aujourd\'hui, mis à jour environ toutes les 30 minutes.</string>
+    <string name="widget_steps_description">Pas faits aujourd\'hui par rapport à votre objectif, mis à jour environ toutes les 30 minutes.</string>
     <string name="widget_steps_label">Pas aujourd\'hui</string>
+    <string name="widget_steps_goal">Objectif : %1$d pas</string>
     <string name="widget_compass_name">Boussole</string>
     <string name="widget_compass_description">Ouvre la boussole dans Sensorify.</string>
     <string name="widget_compass_label">Boussole</string>
@@ -16,4 +17,6 @@
     <string name="widget_value_description">%1$s : %2$s</string>
     <string name="widget_value_unavailable">Non disponible</string>
     <string name="widget_steps_hint">Autorisez l\'accès à l\'activité pour voir les pas.</string>
+    <string name="widget_steps_hint_no_sensor">Ce téléphone n\'a pas de compteur de pas.</string>
+    <string name="widget_open_app_description">Ouvre Sensorify.</string>
 </resources>

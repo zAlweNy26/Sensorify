@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="widget_battery_storage_name">Batería y almacenamiento</string>
-    <string name="widget_battery_storage_description">Nivel de batería y almacenamiento en uso.</string>
+    <string name="widget_battery_storage_description">Nivel de batería y almacenamiento en uso, con un indicador para cada uno.</string>
     <string name="widget_battery_label">Batería</string>
     <string name="widget_storage_label">Almacenamiento usado</string>
     <string name="widget_steps_name">Pasos de hoy</string>
-    <string name="widget_steps_description">Pasos de hoy, se actualiza cada 30 minutos aprox.</string>
+    <string name="widget_steps_description">Pasos de hoy frente a tu objetivo diario, se actualiza cada 30 minutos aprox.</string>
     <string name="widget_steps_label">Pasos de hoy</string>
+    <string name="widget_steps_goal">Objetivo: %1$d pasos</string>
     <string name="widget_compass_name">Brújula</string>
     <string name="widget_compass_description">Abre la brújula en Sensorify.</string>
     <string name="widget_compass_label">Brújula</string>
@@ -16,4 +17,6 @@
     <string name="widget_value_description">%1$s: %2$s</string>
     <string name="widget_value_unavailable">No disponible</string>
     <string name="widget_steps_hint">Permite el acceso a la actividad para ver los pasos.</string>
+    <string name="widget_steps_hint_no_sensor">Este teléfono no tiene contador de pasos.</string>
+    <string name="widget_open_app_description">Abre Sensorify.</string>
 </resources>

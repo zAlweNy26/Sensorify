@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="widget_battery_storage_name">Akku und Speicher</string>
-    <string name="widget_battery_storage_description">Akkustand und belegter Speicher.</string>
+    <string name="widget_battery_storage_description">Akkustand und belegter Speicher, mit einer Anzeige für jeden.</string>
     <string name="widget_battery_label">Akku</string>
     <string name="widget_storage_label">Speicher belegt</string>
     <string name="widget_steps_name">Schritte heute</string>
-    <string name="widget_steps_description">Heute gemachte Schritte, etwa alle 30 Minuten aktualisiert.</string>
+    <string name="widget_steps_description">Heute gemachte Schritte im Verhältnis zu deinem Tagesziel, etwa alle 30 Minuten aktualisiert.</string>
     <string name="widget_steps_label">Schritte heute</string>
+    <string name="widget_steps_goal">Ziel: %1$d Schritte</string>
     <string name="widget_compass_name">Kompass</string>
     <string name="widget_compass_description">Öffnet den Kompass in Sensorify.</string>
     <string name="widget_compass_label">Kompass</string>
@@ -16,4 +17,6 @@
     <string name="widget_value_description">%1$s: %2$s</string>
     <string name="widget_value_unavailable">Nicht verfügbar</string>
     <string name="widget_steps_hint">Aktivitätszugriff erlauben, um Schritte zu sehen.</string>
+    <string name="widget_steps_hint_no_sensor">Dieses Gerät hat keinen Schrittzähler.</string>
+    <string name="widget_open_app_description">Öffnet Sensorify.</string>
 </resources>

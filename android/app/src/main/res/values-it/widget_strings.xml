@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="widget_battery_storage_name">Batteria e spazio</string>
-    <string name="widget_battery_storage_description">Livello della batteria e spazio in uso.</string>
+    <string name="widget_battery_storage_description">Livello della batteria e spazio in uso, con un indicatore per ciascuno.</string>
     <string name="widget_battery_label">Batteria</string>
     <string name="widget_storage_label">Spazio usato</string>
     <string name="widget_steps_name">Passi di oggi</string>
-    <string name="widget_steps_description">Passi fatti oggi, aggiornati circa ogni 30 minuti.</string>
+    <string name="widget_steps_description">Passi fatti oggi rispetto al tuo obiettivo, aggiornati circa ogni 30 minuti.</string>
     <string name="widget_steps_label">Passi di oggi</string>
+    <string name="widget_steps_goal">Obiettivo: %1$d passi</string>
     <string name="widget_compass_name">Bussola</string>
     <string name="widget_compass_description">Apre la bussola in Sensorify.</string>
     <string name="widget_compass_label">Bussola</string>
@@ -16,4 +17,6 @@
     <string name="widget_value_description">%1$s: %2$s</string>
     <string name="widget_value_unavailable">Non disponibile</string>
     <string name="widget_steps_hint">Consenti l\'accesso all\'attività per vedere i passi.</string>
+    <string name="widget_steps_hint_no_sensor">Questo telefono non ha un contapassi.</string>
+    <string name="widget_open_app_description">Apre Sensorify.</string>
 </resources>

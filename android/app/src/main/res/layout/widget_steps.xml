@@ -5,7 +5,7 @@
     android:layout_height="match_parent"
     android:background="@drawable/widget_background"
     android:orientation="vertical"
-    android:padding="12dp"
+    android:padding="10dp"
 >
 
     <TextView
@@ -16,7 +16,7 @@
         android:ellipsize="end"
         android:text="@string/widget_steps_label"
         android:textColor="@color/widget_muted"
-        android:textSize="14sp"
+        android:textSize="12sp"
     />
 
     <TextView
@@ -28,7 +28,32 @@
         android:fontFamily="@font/dseg7_classic_bold"
         android:text="@string/widget_unknown"
         android:textColor="@color/widget_accent"
-        android:textSize="18sp"
+        android:textSize="22sp"
+    />
+
+    <ProgressBar
+        android:id="@+id/steps_gauge"
+        style="@android:style/Widget.ProgressBar.Horizontal"
+        android:layout_width="match_parent"
+        android:layout_height="6dp"
+        android:layout_marginTop="4dp"
+        android:importantForAccessibility="no"
+        android:indeterminate="false"
+        android:max="100"
+        android:progress="0"
+        android:progressDrawable="@drawable/widget_gauge"
+    />
+
+    <TextView
+        android:id="@+id/steps_goal"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:maxLines="1"
+        android:ellipsize="end"
+        android:textColor="@color/widget_muted"
+        android:textSize="12sp"
+        android:visibility="gone"
     />
 
     <TextView

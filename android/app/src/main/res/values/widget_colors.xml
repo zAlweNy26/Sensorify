@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Fixed colours: a widget cannot follow the app theme on every Android version. Graphite and brand green from DESIGN.md. -->
+    <!-- Fixed colours: a widget cannot follow the app theme on every Android version. Graphite, ink and brand green from DESIGN.md. -->
     <color name="widget_background">#FF131714</color>
     <color name="widget_accent">#FF00E673</color>
-    <color name="widget_text">#FFFFFFFF</color>
-    <color name="widget_muted">#FFCBD2D9</color>
+    <color name="widget_text">#FFF4F6F4</color>
+    <color name="widget_muted">#FFA6ADA8</color>
+    <!-- Empty part of a gauge: a step lighter than the graphite background. -->
+    <color name="widget_track">#FF2A302C</color>
 </resources>

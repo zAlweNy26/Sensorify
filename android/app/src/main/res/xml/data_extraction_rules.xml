@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Backups and device transfers for Android 12 and later. The step baseline belongs to one device's counter. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="sharedpref" path="widget_steps.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="sharedpref" path="widget_steps.xml" />
+    </device-transfer>
+</data-extraction-rules>

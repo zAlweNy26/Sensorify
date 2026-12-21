@@ -248,15 +248,19 @@ Source: the Nuxt UI drift audit, `/home/dany/OpenBot/Shared/sensorify-nuxt-ui-au
 
 Owner approved on 2026-12-21. Widgets stay cheap on battery: no widget keeps a sensor, GPS, microphone or camera running.
 
-| Widget | Shows | Refresh | Status |
-|---|---|---|---|
-| Battery and storage | Battery %, storage % used | every 30 min, native APIs only | decided (owner, 2026-12-21) |
-| Steps today | Steps since the first reading of the day | every 30 min, one short step-counter read | decided (owner, 2026-12-21). Shows a dash until the owner grants activity recognition in the app |
-| Compass shortcut | Opens `/sensor/absoluteOrientation` | none | decided (owner, 2026-12-21) |
-| Level shortcut | Opens `/sensor/accelerometer` | none | decided (owner, 2026-12-21) |
+| Widget | Size | Shows | Refresh | Status |
+|---|---|---|---|---|
+| Battery and storage | 3x2 or larger | Battery %, storage % used, each with a gauge bar | every 30 min, native APIs only | decided (owner, 2026-12-21) |
+| Steps today | 2x2 or larger | Steps since the first reading of the day, gauge toward a 10,000-step goal | every 30 min, one short step-counter read | decided (owner, 2026-12-21). Shows `--` until the owner grants activity recognition in the app |
+| Compass shortcut | 1x1 | Opens `/sensor/absoluteOrientation` | none | decided (owner, 2026-12-21). 1x1 by owner request, 2026-12-21 |
+| Level shortcut | 1x1 | Opens `/sensor/accelerometer` | none | decided (owner, 2026-12-21). 1x1 by owner request, 2026-12-21 |
 
+- **Numbers:** drawn in DSEG7 Classic Bold, the only font for numbers. The font has no `%`, so the percent sign uses the system font. Words use the system font (Barlow is not bundled yet).
+- **Gauges:** a bar under each value. Unknown values show `--` and an empty bar.
+- **Steps after a reboot or a new day:** the count restarts from 0. A reboot is detected when the estimated boot time moves by more than 5 seconds; a large clock change at boot can therefore reset the day's count (known trade-off).
+- **Previews:** the widget picker shows a live preview on Android 12 and later, and a drawing on Android 8 to 11.
 - **Platform:** Android only. iOS widgets need a separate Xcode extension and are not planned yet.
-- **Deep links:** shortcuts use the `it.alwe.sensorify` scheme. The app accepts only the two sensor routes above.
+- **Deep links:** shortcuts use the `it.alwe.sensorify` scheme. The app accepts only the two sensor routes above, matched exactly.
 
 ---
 
