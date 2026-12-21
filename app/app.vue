@@ -43,7 +43,7 @@ useHead(() => ({
 
     <!-- The top ad banner is a native view over the app: move everything below it. -->
     <div
-      class="flex h-dvh w-full flex-col overflow-hidden bg-default pt-[calc(env(safe-area-inset-top)_+_var(--banner-offset,0px))] px-safe"
+      class="relative flex h-dvh w-full flex-col overflow-hidden bg-default pt-[calc(env(safe-area-inset-top)_+_var(--banner-offset,0px))] px-safe"
       :style="{ '--banner-offset': `${bannerOffset}px` }"
     >
       <NuxtRouteAnnouncer />
@@ -55,7 +55,7 @@ useHead(() => ({
         <main
           id="main"
           tabindex="0"
-          class="relative min-h-0 flex-1 overflow-hidden pb-0 md:pb-safe landscape:pb-safe"
+          class="relative isolate min-h-0 flex-1 overflow-hidden pb-0 md:pb-safe landscape:pb-safe"
         >
           <cap-router-outlet platform="auto" swipe-gesture="auto">
             <NuxtPage v-slot="{ Component, route: pageRoute }">
