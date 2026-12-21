@@ -244,6 +244,22 @@ Source: the Nuxt UI drift audit, `/home/dany/OpenBot/Shared/sensorify-nuxt-ui-au
 
 ---
 
+## Home screen widgets (Android)
+
+Owner approved on 2026-12-21. Widgets stay cheap on battery: no widget keeps a sensor, GPS, microphone or camera running.
+
+| Widget | Shows | Refresh | Status |
+|---|---|---|---|
+| Battery and storage | Battery %, storage % used | every 30 min, native APIs only | decided (owner, 2026-12-21) |
+| Steps today | Steps since the first reading of the day | every 30 min, one short step-counter read | decided (owner, 2026-12-21). Shows a dash until the owner grants activity recognition in the app |
+| Compass shortcut | Opens `/sensor/absoluteOrientation` | none | decided (owner, 2026-12-21) |
+| Level shortcut | Opens `/sensor/accelerometer` | none | decided (owner, 2026-12-21) |
+
+- **Platform:** Android only. iOS widgets need a separate Xcode extension and are not planned yet.
+- **Deep links:** shortcuts use the `it.alwe.sensorify` scheme. The app accepts only the two sensor routes above.
+
+---
+
 ## Open questions
 
 Decided topics so far (2026-12-18): rendering (SPA), target platforms (Android and iOS), local plugins (publish to npm), lint base (keep `@antfu/eslint-config`), formatting (ESLint only, remove `@prettier/plugin-xml`), warnings (non-blocking), types (stricter), TypeScript version (stay on 6), coverage (80%), test-first (required), e2e tests (later), CI branches (`master` only), deploy (artifact only), iOS CI (on `master` pushes), unsigned PR build (remove), file and function size (review guide), commits (conventional, in AGENTS.md), security tools (none for now).
