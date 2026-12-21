@@ -11,8 +11,8 @@
 @theme static {
   --breakpoint-xs: 30rem;
 
-  --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: 'Barlow', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'DSEG7 Classic', 'Barlow', ui-sans-serif, system-ui, sans-serif;
 
   --color-brand-50: oklch(0.97 0.02 151);
   --color-brand-100: oklch(0.94 0.04 151);
@@ -25,6 +25,28 @@
   --color-brand-800: oklch(0.295 0.075 155);
   --color-brand-900: oklch(0.23 0.05 157);
   --color-brand-950: oklch(0.16 0.03 159);
+}
+
+/*
+ * Self-hosted from the official DSEG release (v0.46, SIL OFL 1.1, licence in public/fonts/dseg7/).
+ * unicode-range limits DSEG7 to - . 0-9 : and °, so its crude seven-segment letters are never used.
+ */
+@font-face {
+  font-family: 'DSEG7 Classic';
+  src: url('/fonts/dseg7/DSEG7Classic-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+002D-002E, U+0030-003A, U+00B0;
+}
+
+@font-face {
+  font-family: 'DSEG7 Classic';
+  src: url('/fonts/dseg7/DSEG7Classic-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+002D-002E, U+0030-003A, U+00B0;
 }
 
 @theme inline {

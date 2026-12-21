@@ -136,7 +136,7 @@ function shareReading(): ShareReading {
       <div class="min-w-0">
         <div>
           <div class="flex items-end gap-3">
-            <div class="flex shrink-0 items-baseline gap-0.5 font-mono text-6xl leading-none font-semibold tracking-tighter text-primary tabular-nums">
+            <div class="flex shrink-0 items-baseline gap-0.5 pt-3 font-mono text-6xl leading-none font-semibold tracking-tighter text-primary tabular-nums">
               {{ $n(level ?? 0, 'integer') }}
               <span class="text-2xl font-medium text-muted">%</span>
             </div>

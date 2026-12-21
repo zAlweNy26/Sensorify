@@ -86,7 +86,7 @@ const dialRotation = computed(() => `rotate(${-(heading.value ?? 0)})`)
       </svg>
 
       <div class="flex items-baseline gap-3">
-        <span class="font-mono text-6xl leading-none font-semibold tracking-tighter text-primary tabular-nums">
+        <span class="pt-3 font-mono text-6xl leading-none font-semibold tracking-tighter text-primary tabular-nums">
           {{ headingText }}
         </span>
         <span class="text-2xl font-medium text-highlighted">{{ pointText }}</span>

@@ -47,8 +47,8 @@ function seriesColor(index: number): string {
 
 function fontOf(size: number, weight = 400, mono = false): string {
   return mono
-    ? `${weight} ${size}px "IBM Plex Mono", monospace`
-    : `${weight} ${size}px "IBM Plex Sans", sans-serif`
+    ? `${weight} ${size}px "DSEG7 Classic", "Barlow", sans-serif`
+    : `${weight} ${size}px "Barlow", sans-serif`
 }
 
 /** Draws text that shrinks to fit, and returns its width. */
@@ -136,7 +136,8 @@ function drawRow(context: CanvasRenderingContext2D, row: ShareCard['rows'][numbe
 }
 
 function drawValue(context: CanvasRenderingContext2D, { value = '', unit }: ShareCard, top: number) {
-  const baseline = top + 128
+  // DSEG7 digits are a full em tall with no descender, so the baseline sits low in the block.
+  const baseline = top + 158
   const unitWidth = hasText(unit)
     ? 260
     : 0

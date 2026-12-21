@@ -243,7 +243,7 @@ const specs = computed(() => {
             <div class="flex items-end gap-2">
               <span
                 v-if="readout !== null"
-                class="font-mono text-6xl leading-none font-semibold tracking-tighter tabular-nums"
+                class="pt-3 font-mono text-6xl leading-none font-semibold tracking-tighter tabular-nums"
                 :class="status === 'live' ? 'text-primary' : 'text-highlighted'"
               >{{ format(readout) }}</span>
               <USkeleton v-else class="h-15 w-36 rounded-md" />

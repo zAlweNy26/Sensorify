@@ -181,7 +181,7 @@ async function requestMicrophone(): Promise<boolean> {
         <div>
           <DemoBadge v-if="demo" class="mb-2" />
           <div class="flex items-baseline gap-2">
-            <span class="font-mono text-6xl leading-none font-semibold tracking-tighter text-primary tabular-nums">
+            <span class="pt-3 font-mono text-6xl leading-none font-semibold tracking-tighter text-primary tabular-nums">
               {{ noiseValue }}
             </span>
             <span class="font-mono text-lg font-medium text-muted">dB</span>
