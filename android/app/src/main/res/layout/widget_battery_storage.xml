@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_background"
+    android:orientation="vertical"
+    android:padding="12dp"
+>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/widget_battery_label"
+        android:textColor="@color/widget_muted"
+        android:textSize="12sp"
+    />
+
+    <TextView
+        android:id="@+id/battery_value"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/widget_unknown"
+        android:textColor="@color/widget_text"
+        android:textSize="22sp"
+        android:textStyle="bold"
+    />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="@string/widget_storage_label"
+        android:textColor="@color/widget_muted"
+        android:textSize="12sp"
+    />
+
+    <TextView
+        android:id="@+id/storage_value"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/widget_unknown"
+        android:textColor="@color/widget_text"
+        android:textSize="22sp"
+        android:textStyle="bold"
+    />
+
+</LinearLayout>

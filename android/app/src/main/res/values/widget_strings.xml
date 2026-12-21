@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_unknown" translatable="false">—</string>
+    <string name="widget_battery_storage_name">Battery and storage</string>
+    <string name="widget_battery_storage_description">Battery level and storage in use.</string>
+    <string name="widget_battery_label">Battery</string>
+    <string name="widget_storage_label">Storage used</string>
+    <string name="widget_steps_name">Steps today</string>
+    <string name="widget_steps_description">Steps taken today, updated about every 30 minutes.</string>
+    <string name="widget_steps_label">Steps today</string>
+    <string name="widget_compass_name">Compass</string>
+    <string name="widget_compass_description">Opens the compass in Sensorify.</string>
+    <string name="widget_compass_label">Compass</string>
+    <string name="widget_level_name">Level</string>
+    <string name="widget_level_description">Opens the bubble level in Sensorify.</string>
+    <string name="widget_level_label">Level</string>
+</resources>

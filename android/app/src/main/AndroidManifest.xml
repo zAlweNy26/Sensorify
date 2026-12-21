@@ -27,7 +27,66 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
+            <!-- Widget shortcuts open sensor pages through this scheme; the app accepts only the allowed routes. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="@string/custom_url_scheme" />
+            </intent-filter>
+
         </activity>
+
+        <receiver
+            android:name=".widget.BatteryStorageWidgetProvider"
+            android:exported="false"
+        >
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_battery_storage_info"
+            />
+        </receiver>
+
+        <receiver
+            android:name=".widget.StepsWidgetProvider"
+            android:exported="false"
+        >
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_steps_info"
+            />
+        </receiver>
+
+        <receiver
+            android:name=".widget.CompassWidgetProvider"
+            android:exported="false"
+        >
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_compass_info"
+            />
+        </receiver>
+
+        <receiver
+            android:name=".widget.LevelWidgetProvider"
+            android:exported="false"
+        >
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_level_info"
+            />
+        </receiver>
 
         <provider
             android:name="androidx.core.content.FileProvider"

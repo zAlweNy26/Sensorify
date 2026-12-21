@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_battery_storage_name">Batterie et stockage</string>
+    <string name="widget_battery_storage_description">Niveau de batterie et stockage utilisé.</string>
+    <string name="widget_battery_label">Batterie</string>
+    <string name="widget_storage_label">Stockage utilisé</string>
+    <string name="widget_steps_name">Pas aujourd\'hui</string>
+    <string name="widget_steps_description">Pas faits aujourd\'hui, mis à jour environ toutes les 30 minutes.</string>
+    <string name="widget_steps_label">Pas aujourd\'hui</string>
+    <string name="widget_compass_name">Boussole</string>
+    <string name="widget_compass_description">Ouvre la boussole dans Sensorify.</string>
+    <string name="widget_compass_label">Boussole</string>
+    <string name="widget_level_name">Niveau</string>
+    <string name="widget_level_description">Ouvre le niveau à bulle dans Sensorify.</string>
+    <string name="widget_level_label">Niveau</string>
+</resources>

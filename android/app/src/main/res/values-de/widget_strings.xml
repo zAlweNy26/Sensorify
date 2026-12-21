@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_battery_storage_name">Akku und Speicher</string>
+    <string name="widget_battery_storage_description">Akkustand und belegter Speicher.</string>
+    <string name="widget_battery_label">Akku</string>
+    <string name="widget_storage_label">Speicher belegt</string>
+    <string name="widget_steps_name">Schritte heute</string>
+    <string name="widget_steps_description">Heute gemachte Schritte, etwa alle 30 Minuten aktualisiert.</string>
+    <string name="widget_steps_label">Schritte heute</string>
+    <string name="widget_compass_name">Kompass</string>
+    <string name="widget_compass_description">Öffnet den Kompass in Sensorify.</string>
+    <string name="widget_compass_label">Kompass</string>
+    <string name="widget_level_name">Wasserwaage</string>
+    <string name="widget_level_description">Öffnet die Wasserwaage in Sensorify.</string>
+    <string name="widget_level_label">Wasserwaage</string>
+</resources>

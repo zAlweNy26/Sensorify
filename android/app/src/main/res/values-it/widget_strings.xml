@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_battery_storage_name">Batteria e spazio</string>
+    <string name="widget_battery_storage_description">Livello della batteria e spazio in uso.</string>
+    <string name="widget_battery_label">Batteria</string>
+    <string name="widget_storage_label">Spazio usato</string>
+    <string name="widget_steps_name">Passi di oggi</string>
+    <string name="widget_steps_description">Passi fatti oggi, aggiornati circa ogni 30 minuti.</string>
+    <string name="widget_steps_label">Passi di oggi</string>
+    <string name="widget_compass_name">Bussola</string>
+    <string name="widget_compass_description">Apre la bussola in Sensorify.</string>
+    <string name="widget_compass_label">Bussola</string>
+    <string name="widget_level_name">Livella</string>
+    <string name="widget_level_description">Apre la livella a bolla in Sensorify.</string>
+    <string name="widget_level_label">Livella</string>
+</resources>
