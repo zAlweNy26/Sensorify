@@ -20,33 +20,33 @@ colors:
   state-danger: "oklch(0.52 0.17 25)"
 typography:
   display:
-    fontFamily: "IBM Plex Mono, ui-monospace, monospace"
+    fontFamily: "DSEG7 Classic, Barlow, ui-sans-serif, system-ui, sans-serif"
     fontSize: "60px"
-    fontWeight: 600
+    fontWeight: 700
     lineHeight: 1
     letterSpacing: "-0.05em"
   headline:
-    fontFamily: "IBM Plex Sans, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Barlow, ui-sans-serif, system-ui, sans-serif"
     fontSize: "18px"
     fontWeight: 600
     lineHeight: 1.3
   title:
-    fontFamily: "IBM Plex Sans, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Barlow, ui-sans-serif, system-ui, sans-serif"
     fontSize: "16px"
     fontWeight: 600
     lineHeight: 1.35
   body:
-    fontFamily: "IBM Plex Sans, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Barlow, ui-sans-serif, system-ui, sans-serif"
     fontSize: "16px"
     fontWeight: 400
     lineHeight: 1.5
   label:
-    fontFamily: "IBM Plex Sans, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Barlow, ui-sans-serif, system-ui, sans-serif"
     fontSize: "14px"
     fontWeight: 500
     lineHeight: 1.3
   data:
-    fontFamily: "IBM Plex Mono, ui-monospace, monospace"
+    fontFamily: "DSEG7 Classic, Barlow, ui-sans-serif, system-ui, sans-serif"
     fontSize: "14px"
     fontWeight: 500
     lineHeight: 1.4
@@ -85,9 +85,19 @@ components:
   readout:
     textColor: "{colors.ink-dark}"
     typography: "{typography.display}"
-  nav-active:
-    textColor: "{colors.signal-green-deep}"
+  sensor-row:
+    textColor: "{colors.ink-dark}"
+    height: "56px"
+  nav-bar:
+    backgroundColor: "color-mix(in oklab, {colors.paper-surface} 50%, transparent)"
+    backdropFilter: "blur(12px)"
+    rounded: "999px"
     height: "64px"
+  nav-active:
+    backgroundColor: "color-mix(in oklch, {colors.signal-green-deep} 10%, transparent)"
+    textColor: "{colors.signal-green-deep}"
+    rounded: "999px"
+    height: "52px"
 ---
 
 # Design System: Sensorify
@@ -102,18 +112,19 @@ units, a thin chart, and quiet hairlines. Every screen answers "what is this
 device doing right now, and how do I know?" before it asks for attention.
 
 The system is dense but orderly. It uses one accent at a time, flat tonal
-layering instead of cards, and a single superfamily across UI (IBM Plex Sans)
-and data (IBM Plex Mono). It explicitly rejects the generic AI dashboard
+layering instead of cards, Barlow for every word, and a seven-segment face
+(DSEG7 Classic) for every number, like the digits on a bench meter. It
+explicitly rejects the generic AI dashboard
 (identical card grids, gradient text, glass), the cluttered dev tool (walls of
 monospace JSON), corporate SaaS sheen, and neon-on-black hacker styling.
 
 **Key Characteristics:**
 
 - Green is signal; amber is state; everything else is graphite or paper.
-- Numbers are always mono and tabular; units always explicit.
+- Numbers are always seven-segment and fixed-width; units always explicit.
 - Rows and hairlines carry structure; cards are the exception, not the layout.
 - Flat by default; depth comes from tonal steps, not shadows.
-- Adaptive shell: bottom tabs on portrait phones, a left navigation rail on
+- Adaptive shell: a floating pill tab bar on portrait phones, a left navigation rail on
   landscape and wide layouts; full-bleed across the viewport and safe-area aware.
 
 ## 2. Colors
@@ -125,10 +136,12 @@ back for charging and warnings.
 
 - **Signal Green** (bright `#00E673` / oklch(0.809 0.217 151.2); deep
   oklch(0.505 0.14 151)): the original Sensorify green, carried by live state,
-  active tab and segment selection, section headings, live readouts, sensor
+  the active tab pill and segment selection, section headings, live readouts, sensor
   icon tiles, progress fills, and primary actions. Light mode uses the deep
-  step (the original dark green tuned slightly deeper for AA: 4.98:1 on paper);
-  dark mode uses the bright original green on graphite (11.6:1).
+  step (the original dark green tuned slightly deeper for AA: 4.98:1 on paper;
+  `brand-500`); dark mode uses the bright original green on graphite (11.6:1;
+  `brand-400`). Nuxt UI's `primary` maps to exactly these two steps, so every
+  accent role uses `primary`, never a hard-coded color.
 
 ### Secondary
 
@@ -149,7 +162,7 @@ back for charging and warnings.
 ### Named Rules
 
 **The Brand Green Rule.** Green marks what is live, selected, or primary:
-section headings, the display readout, active tab and segment, sensor icon
+section headings, the display readout, the active tab pill and segment, sensor icon
 tiles, progress fills, and primary actions. One brand green per theme: deep on
 paper, bright original green on graphite. Status amber and danger red stay out
 of that lane.
@@ -160,26 +173,43 @@ icon, never color alone.
 
 ## 3. Typography
 
-**Display Font:** IBM Plex Mono (with ui-monospace fallback)
-**Body Font:** IBM Plex Sans (with system-ui fallback)
-**Label/Mono Font:** IBM Plex Mono
+**Text Font:** Barlow (SIL OFL 1.1, via `@nuxt/fonts` from Google Fonts at 400,
+500, 600 and 700, licence in `public/fonts/barlow/`, with system-ui fallback):
+headlines, body, labels, buttons (`--font-sans`; headings inherit it from
+`body`)
+**Number Font:** DSEG7 Classic (SIL OFL, self-hosted in `public/fonts/dseg7/`
+with its licence; Barlow fallback): every number (`--font-mono` and
+`font-mono`)
 
-**Character:** One superfamily split by job: Sans carries language, Mono
-carries measurement. The pairing reads technical and calm without turning
-into a terminal.
+**Character:** Two faces, two jobs: Barlow carries every word, DSEG7 draws
+every number like an instrument display. Barlow's slightly rounded, narrow
+grotesque shapes echo road signs and gauges, so the pairing reads technical and
+calm without turning into a terminal.
+
+**Glyph coverage.** DSEG7 has digits but no real alphabet and few symbols, so
+its `@font-face` rules carry `unicode-range: U+002D-002E, U+0030-003A, U+00B0`:
+only `-` `.` `0-9` `:` and `°` are drawn seven-segment. Every other character in
+a number run (letters, units such as `m/s²`, `%`, `/`, the comma decimal
+separator, spaces and thousands separators, the `−` minus sign) falls back to
+Barlow one character at a time. Barlow ships the Italian accents (à è é ì ò ù),
+`°`, `²`, `%`, `µ` and `±`. Never draw or fake missing glyphs.
 
 ### Hierarchy
 
-- **Display** (Plex Mono 600, 60px/1, −0.05em / `text-6xl tracking-tighter`): the
-  live resultant or level; one per screen.
-- **Title** (Plex Sans 600, 16px / `text-base`): section headings and data
-  values.
-- **Body** (Plex Sans 400, 16px/1.5 / `text-base`): rows, prose, descriptions;
+- **Headline** (Barlow 600): the page `h1` and section headings (`h2`, 16px /
+  `text-base`). They inherit `--font-sans` from `body`; smaller group labels
+  (`h3`) use the same face at label size.
+- **Display** (DSEG7 Classic 700, 60px/1, −0.05em / `font-mono text-6xl
+  tracking-tighter`): the live resultant, level, or timer readout; one per screen.
+  DSEG7 ships only 400 and 700, so 600 renders as 700.
+- **Title** (Barlow 600, 16px / `text-base`): data values.
+- **Body** (Barlow 400, 16px/1.5 / `text-base`): rows, prose, descriptions;
   prose is capped at `max-w-prose` (65ch).
-- **Label** (Plex Sans 500, 14px / `text-sm`): field labels, group markers,
+- **Label** (Barlow 500, 14px / `text-sm`): field labels, group markers,
   captions.
-- **Data** (Plex Mono 500, 14px / `text-sm`, tnum): every changing number,
-  table header, and unit; tabular numerals are mandatory.
+- **Data** (DSEG7 Classic 400, 14px / `font-mono text-sm`, tnum): every changing
+  number, table header, and unit; digits are fixed-width, and units fall back to
+  Barlow.
 
 ### Named Rules
 
@@ -195,16 +225,22 @@ arbitrary utilities are the framework's page-transition/motion CSS,
 (`text-app-ok|warn|danger`).
 
 **The Tabular Rule.** Any value that can change while the user watches is set
-in Plex Mono with `font-variant-numeric: tabular-nums`. Never set changing
-numbers in the sans.
+in DSEG7 Classic (`font-mono`) with `tabular-nums`. DSEG7
+digits are already fixed-width, so readouts never jitter. Never set changing
+numbers in Barlow alone.
+
+**The Display Type Rule.** DSEG7 Classic is for numbers only: readouts, tabular
+values, and the units beside them (whose letters fall back to Barlow).
+Never use it for words, labels, buttons, or headings, even where the font
+has a letter shape. Barlow sets all other text.
 
 **The Unit Rule.** A measurement without its unit is a bug. Units sit next to
 the value in a muted step, never inferred.
 
 ## 4. Elevation
 
-The system is flat. Depth is tonal: the page sits on `bg`, modules and status
-strips use `bg-elevated`, pressed/selected states use `bg-accented`. Hairline
+The system is flat and has no card grids. Depth is tonal: the page sits on `bg`,
+modules, status strips and the tab bar use `bg-elevated`, pressed/selected states use `bg-accented`. Hairline
 borders (`1px` at `--ui-border-muted` / `--ui-border`) separate rows and
 regions. There are no decorative drop shadows; the only animation of depth is
 the theme cross-fade view-transition, and it is disabled under
@@ -212,7 +248,7 @@ the theme cross-fade view-transition, and it is disabled under
 
 ### Shadow Vocabulary
 
-- **None at rest** (`box-shadow: none`): every card, row, and panel.
+- **None at rest** (`box-shadow: none`): every row, panel, and the tab bar.
 - **View-transition only**: the theme cross-fade, not a shadow.
 
 ### Named Rules
@@ -256,18 +292,33 @@ legend/readout content.
 ### Rows / Data lists
 
 - **Corner Style:** none; rows are full-width.
-- **Background:** transparent on the page; hover `bg-elevated`.
-- **Border:** 1px hairline between rows, inset by the content padding.
+- **Background:** transparent on the page; hover `bg-elevated`, pressed `bg-accented`.
+- **Border:** 1px hairline between rows (`divide-muted`); a navigable list also
+  has a hairline above and below it.
 - **Height:** 40px data rows (`min-h-10`); 56px navigable sensor rows (`min-h-14`).
 - **Internal Padding:** 16px horizontal; label left, value right in mono.
+- **Sensor rows** (`SensorGrid`): the sensor list is a hairline-separated row
+  list, never a grid of bordered tiles. Each row: a 32px green icon tile, the
+  title (16px medium) over a one-line muted description (14px, truncated), and
+  the unit right-aligned in mono.
 
 ### Navigation
 
 - **No app bar:** pages start at the content, below the safe-area top padding. The
   page title is a screen-reader-only `h1`; theme is changed in Settings.
-- **Bottom tabs:** 64px + safe-area bottom, shown on portrait phones; three tabs
-  (Home, Missing, Settings); 20px icons (`size-5`); 14px labels (`text-sm`);
-  active state is green with a 20×2px top marker and `aria-current="page"`.
+- **Bottom tabs:** a floating pill-shaped bar, shown on portrait phones: 64px tall
+  (`h-16`), fully rounded, translucent `bg-elevated/50` with `backdrop-blur-md` (12px)
+  and a hairline border, positioned over the page 12px from the sides and 12px
+  above the safe-area bottom (`absolute inset-x-safe-offset-3
+  bottom-safe-offset-3`). Pages scroll behind it to the screen edge; the default
+  layout pads the end of the scroll (`pb-safe-offset-26`, 24px at `md` and in
+  landscape) so the last row clears the bar. The blur keeps labels legible over
+  content; it is functional, not decorative glass. The bar stays fixed across
+  page transitions: `<main>` carries `isolate`, so the transition layers stack
+  below it. Three
+  tabs (Home, Missing, Settings); 20px icons (`size-5`); 14px labels (`text-sm`).
+  The active tab is a green pill inside the bar (`bg-primary/10`, green text,
+  inset 6px) with `aria-current="page"`; inactive tabs are dimmed.
 - **Side rail:** 112px (`w-28`), `bg-elevated` with a right hairline, shown in
   landscape or at `md` and wider; three 80px items stacked vertically with 20px
   icons, 12px labels, and a green 2×20px inline-start marker on the active item.
@@ -307,8 +358,9 @@ legend/readout content.
 
 ### Do:
 
-- **Do** set every changing number in IBM Plex Mono with tabular numerals and
-  an explicit unit.
+- **Do** set every changing number in DSEG7 Classic (`font-mono`) with tabular
+  numerals and an explicit unit; let characters DSEG7 lacks fall back to
+  Barlow.
 - **Do** use green for live state, live readouts, section headings, active
   selection, sensor icon tiles, and primary actions; keep amber and danger red
   for state only.
@@ -330,6 +382,8 @@ legend/readout content.
 
 - **Don't** build generic AI dashboard layouts: no identical card grids, no
   gradient text, no decorative glassmorphism.
+- **Don't** lay out lists of sensors or items as grids of bordered tiles; use
+  the hairline row list.
 - **Don't** ship cluttered dev-tool output: no raw JSON dumps or walls of
   monospace.
 - **Don't** use corporate SaaS styling or salesy copy.
@@ -338,7 +392,12 @@ legend/readout content.
 - **Don't** encode chart series or states by color alone.
 - **Don't** put tiny uppercase tracked eyebrows above sections; group labels
   are sentence case, 14px, muted.
-- **Don't** use display type in UI labels, buttons, or data.
+- **Don't** use DSEG7 Classic for words: never in UI labels, buttons, headings,
+  or status text, and never widen its `unicode-range` to its crude
+  seven-segment letters. Don't add glyphs DSEG7 does not ship.
+- **Don't** bring back a third typeface; Barlow and DSEG7 Classic cover
+  every role. Don't load Barlow weights the app does not use (it uses 400, 500,
+  600 and 700).
 - **Don't** add decorative motion; motion only conveys state change.
 - **Don't** invent status colors outside the semantic tokens.
 - **Don't** write custom CSS classes or arbitrary pixel utilities

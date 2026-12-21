@@ -31,9 +31,7 @@ export default defineNuxtConfig({
   css: ['~/assets/main.css'],
 
   typescript: {
-    // Types `.vue` imports for type-aware ESLint. vue-tsc still reads the real components.
     shim: true,
-    // Set here, not in tsconfig.json, so the app, server, node and shared tsconfigs all get it.
     tsConfig: {
       compilerOptions: {
         noUncheckedIndexedAccess: true,
@@ -90,7 +88,6 @@ export default defineNuxtConfig({
   },
 
   icon: {
-    // Icons ship with the app: it has to work offline and never call the Iconify API.
     provider: 'none',
     fallbackToApi: false,
     clientBundle: {

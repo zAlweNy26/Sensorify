@@ -40,10 +40,8 @@ useHead(() => ({
     >
       {{ t('nav.skip') }}
     </a>
-
-    <!-- The top ad banner is a native view over the app: move everything below it. -->
     <div
-      class="relative flex h-dvh w-full flex-col overflow-hidden bg-default pt-[calc(env(safe-area-inset-top)_+_var(--banner-offset,0px))] px-safe"
+      class="relative flex h-dvh w-full flex-col overflow-hidden bg-default pt-[calc(env(safe-area-inset-top)+var(--banner-offset,0px))] px-safe"
       :style="{ '--banner-offset': `${bannerOffset}px` }"
     >
       <NuxtRouteAnnouncer />
